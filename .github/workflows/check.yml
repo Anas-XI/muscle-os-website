@@ -1,0 +1,17 @@
+name: Check for private files
+
+# Runs on every upload, so a mistake shows at once and not only at night.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stop if a paid book or client file is here
+        run: python3 checks/check_public.py

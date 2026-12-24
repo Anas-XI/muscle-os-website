@@ -24,6 +24,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Stop if a paid book or client file is here
+        run: python3 checks/check_public.py
       - name: Setup Pages
         uses: actions/configure-pages@v5
         with:
