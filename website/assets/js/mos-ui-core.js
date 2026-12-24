@@ -221,10 +221,10 @@
       '  <!-- Main Line -->',
       '  <path d="' + lineD + '" fill="none" stroke="' + color + '" stroke-width="2.5" stroke-linecap="round" />',
       '  <!-- Axes Labels -->',
-      '  <text x="' + (padLeft - 8) + '" y="' + (padTop + 4) + '" fill="rgba(250,250,248,0.4)" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="end">' + Math.round(maxY) + '</text>',
-      '  <text x="' + (padLeft - 8) + '" y="' + (padTop + chartH) + '" fill="rgba(250,250,248,0.4)" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="end">' + Math.round(minY) + '</text>',
-      '  <text x="' + padLeft + '" y="' + (height - 4) + '" fill="rgba(250,250,248,0.4)" font-family="JetBrains Mono, monospace" font-size="9">' + (data[0].x || '') + '</text>',
-      '  <text x="' + (width - padRight) + '" y="' + (height - 4) + '" fill="rgba(250,250,248,0.4)" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="end">' + (data[data.length - 1].x || '') + '</text>',
+      '  <text x="' + (padLeft - 8) + '" y="' + (padTop + 4) + '" fill="rgba(250,250,248,0.4)" font-family="Archivo, sans-serif" font-size="9" text-anchor="end">' + Math.round(maxY) + '</text>',
+      '  <text x="' + (padLeft - 8) + '" y="' + (padTop + chartH) + '" fill="rgba(250,250,248,0.4)" font-family="Archivo, sans-serif" font-size="9" text-anchor="end">' + Math.round(minY) + '</text>',
+      '  <text x="' + padLeft + '" y="' + (height - 4) + '" fill="rgba(250,250,248,0.4)" font-family="Archivo, sans-serif" font-size="9">' + (data[0].x || '') + '</text>',
+      '  <text x="' + (width - padRight) + '" y="' + (height - 4) + '" fill="rgba(250,250,248,0.4)" font-family="Archivo, sans-serif" font-size="9" text-anchor="end">' + (data[data.length - 1].x || '') + '</text>',
       '</svg>',
       '<div class="bklit-tooltip" style="opacity: 0;"></div>'
     ].join('');
@@ -334,16 +334,16 @@
       '  <polygon points="' + polygonCoords + '" fill="url(#' + radarGradId + ')" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round" filter="url(#radarGlow)" />',
       '  <!-- Interactive Vertices -->',
       dataPts.map(function (p) {
-        return '<circle class="radar-vertex" cx="' + p.x + '" cy="' + p.y + '" r="4" fill="#FFFFFF" stroke="#08090C" stroke-width="1.8" style="cursor:pointer;transition:transform 0.2s;" data-tip="' + p.group.name + ': ' + (p.group.sets || 14) + ' sets/wk" />';
+        return '<circle class="radar-vertex" cx="' + p.x + '" cy="' + p.y + '" r="4" fill="#FFFFFF" stroke="#0E1C22" stroke-width="1.8" style="cursor:pointer;transition:transform 0.2s;" data-tip="' + p.group.name + ': ' + (p.group.sets || 14) + ' sets/wk" />';
       }).join(''),
       '  <!-- Axis Labels -->',
       labels.map(function (l) {
-        return '<text x="' + l.x + '" y="' + l.y + '" fill="#FAFAF8" font-family="Oswald, sans-serif" font-size="10.5" font-weight="600" text-anchor="middle" dominant-baseline="central" letter-spacing="0.5">' +
-               l.text + ' <tspan fill="#94A3B8" font-size="9" font-family="JetBrains Mono, monospace">(' + l.sets + ')</tspan></text>';
+        return '<text x="' + l.x + '" y="' + l.y + '" fill="#FAFAF8" font-family="Archivo, sans-serif" font-size="10.5" font-weight="600" text-anchor="middle" dominant-baseline="central" letter-spacing="0.5">' +
+               l.text + ' <tspan fill="#94A3B8" font-size="9" font-family="Archivo, sans-serif">(' + l.sets + ')</tspan></text>';
       }).join(''),
       '</svg>',
-      '<div id="radarTooltip" style="position:absolute;display:none;background:#161822;border:1px solid rgba(226,232,240,0.3);border-radius:6px;padding:4px 8px;font-size:0.7rem;font-family:JetBrains Mono,monospace;color:#FFF;pointer-events:none;z-index:10;box-shadow:0 4px 12px rgba(0,0,0,0.6);white-space:nowrap;"></div>',
-      '<div style="display:flex;justify-content:center;gap:14px;margin-top:10px;font-family:JetBrains Mono,monospace;font-size:0.68rem;color:#94A3B8;">',
+      '<div id="radarTooltip" style="position:absolute;display:none;background:#161822;border:1px solid rgba(226,232,240,0.3);border-radius:6px;padding:4px 8px;font-size:0.7rem;font-family:Archivo,monospace;color:#FFF;pointer-events:none;z-index:10;box-shadow:0 4px 12px rgba(0,0,0,0.6);white-space:nowrap;"></div>',
+      '<div style="display:flex;justify-content:center;gap:14px;margin-top:10px;font-family:Archivo,monospace;font-size:0.68rem;color:#94A3B8;">',
       '  <span style="color:#94A3B8;">⬡ MEV: ' + (groups[0].mev || 8) + '+</span>',
       '  <span style="color:#FFFFFF;font-weight:700;">★ MAV Peak: ' + (groups[0].mav || 16) + '</span>',
       '  <span style="color:#EF4444;">▲ MRV Cap: ' + (groups[0].mrv || 22) + '</span>',
@@ -450,7 +450,7 @@
         '  <!-- Header -->',
         '  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">',
         '    <div>',
-        '      <div style="font-family:Oswald,sans-serif; font-size:1.15rem; font-weight:700; text-transform:uppercase; color:#fff; display:flex; align-items:center; gap:8px;">',
+        '      <div style="font-family:Archivo,sans-serif; font-size:1.15rem; font-weight:700; text-transform:uppercase; color:#fff; display:flex; align-items:center; gap:8px;">',
         '        <span><svg class="mos-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M2 8h12" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="4" width="2.5" height="8" rx=".5" fill="currentColor"/><rect x="10.5" y="4" width="2.5" height="8" rx=".5" fill="currentColor"/></svg></span>',
         '        Olympic Plate Math',
         '      </div>',
@@ -463,13 +463,13 @@
         '  <div class="mos-plate-barbell">',
         '    <div style="width:14px; height:48px; background:#475569; border-radius:3px; margin-right:4px; border:1px solid #64748B;" title="Barbell Collar"></div>',
         '    <div style="width:8px; height:24px; background:#334155; margin-right:4px;"></div>',
-        data.loaded.length ? platesHtml : '<span style="color:#94A3B8; font-family:JetBrains Mono, monospace; font-size:0.85rem;">Empty Bar (20 kg / 45 lbs)</span>',
+        data.loaded.length ? platesHtml : '<span style="color:#94A3B8; font-family:Archivo, monospace; font-size:0.85rem;">Empty Bar (20 kg / 45 lbs)</span>',
         '  </div>',
         '',
         '  <!-- Plate Count & Breakdown Badge -->',
         '  <div class="mos-plate-count-badge">',
         '    <div>',
-        '      <div style="font-weight:700; font-family:JetBrains Mono, monospace; color:#FFFFFF;">',
+        '      <div style="font-weight:700; font-family:Archivo, monospace; color:#FFFFFF;">',
         '        ' + data.totalPlatesBar + ' Plates Total <span style="color:#94A3B8; font-weight:400;">(' + data.totalPlatesSide + ' per side)</span>',
         '      </div>',
         '      <div style="font-size:0.7rem; color:#94A3B8; margin-top:2px;">',
@@ -477,7 +477,7 @@
         '      </div>',
         '    </div>',
         '    <div style="text-align:right;">',
-        '      <span style="font-family:JetBrains Mono, monospace; font-size:1.15rem; font-weight:700; color:#E2E8F0;">' + curWeight + ' kg</span>',
+        '      <span style="font-family:Archivo, monospace; font-size:1.15rem; font-weight:700; color:#E2E8F0;">' + curWeight + ' kg</span>',
         '      <div style="font-size:0.68rem; color:#94A3B8;">~' + lbsVal + ' lbs</div>',
         '    </div>',
         '  </div>',
@@ -485,10 +485,10 @@
         '  <!-- Interactive Steppers & Controls -->',
         '  <div class="mos-plate-controls">',
         '    <div class="mos-plate-input-row">',
-        '      <span style="font-family:Oswald,sans-serif; font-size:0.8rem; text-transform:uppercase; letter-spacing:0.5px; color:#94A3B8;">Direct Target:</span>',
+        '      <span style="font-family:Archivo,sans-serif; font-size:0.8rem; text-transform:uppercase; letter-spacing:0.5px; color:#94A3B8;">Direct Target:</span>',
         '      <div class="mos-plate-input-wrap">',
         '        <input type="number" id="mos-plate-num" class="mos-plate-input" value="' + curWeight + '" step="2.5" min="20" max="500">',
-        '        <span style="font-family:JetBrains Mono, monospace; font-size:0.8rem; color:#94A3B8;">kg</span>',
+        '        <span style="font-family:Archivo, monospace; font-size:0.8rem; color:#94A3B8;">kg</span>',
         '      </div>',
         '    </div>',
         '',

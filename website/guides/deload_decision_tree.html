@@ -1,262 +1,239 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
+<meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client https://accounts.google.com https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style https://www.gstatic.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: https://*.googleusercontent.com https://accounts.google.com https://www.gstatic.com https://ssl.gstatic.com; frame-src 'self' https://accounts.google.com/gsi/ https://accounts.google.com; connect-src 'self' https://muscleos-access-control.muscleos.workers.dev https://accounts.google.com/gsi/ https://accounts.google.com; frame-ancestors 'self'; base-uri 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Deload Decision Tree — Coach Anas Mo'men | Muscle OS</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
- <meta name="description" content="Deload decision tree by Coach Anas Mo'men — know exactly when and how to deload based on fatigue, performance, and recovery markers.">
- <meta property="og:title" content="Deload Decision Tree — Coach Anas Mo'men | Muscle OS">
- <meta property="og:description" content="Deload decision tree by Coach Anas Mo'men — know exactly when and how to deload based on fatigue, performance, and recovery markers.">
- <meta property="og:image" content="https://muscleos.is-a.dev/assets/img/coach.jpg">
- <meta property="og:image:width" content="1200">
- <meta property="og:image:height" content="1200">
- <meta property="og:type" content="website">
- <meta property="og:url" content="https://muscleos.is-a.dev/guides/deload_decision_tree.html">
- <meta name="twitter:card" content="summary_large_image">
- <meta name="twitter:title" content="Deload Decision Tree — Coach Anas Mo'men | Muscle OS">
- <meta name="twitter:description" content="Deload decision tree by Coach Anas Mo'men — know exactly when and how to deload based on fatigue, performance, and recovery markers.">
- <meta name="twitter:image" content="https://muscleos.is-a.dev/assets/img/coach.jpg">
-<link rel="stylesheet" href="../assets/css/tokens.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do you need a deload? Three-question check | Anas Mo'men</title>
+<meta name="description" content="Answer up to three questions about your lifts, joints and sleep to find out if you need a deload, and how to do it. Free, from Coach Anas Mo'men.">
+<meta name="theme-color" content="#10222A">
+<link rel="canonical" href="https://anas-xi.github.io/muscle-os-website/guides/deload_decision_tree.html">
+<meta property="og:title" content="Do you need a deload? Three-question check | Anas Mo'men">
+<meta property="og:description" content="Answer up to three questions about your lifts, joints and sleep to find out if you need a deload, and how to do it. Free, from Coach Anas Mo'men.">
+<meta property="og:image" content="https://anas-xi.github.io/muscle-os-website/assets/photos/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://anas-xi.github.io/muscle-os-website/guides/deload_decision_tree.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/mos-consent.css">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Inter',sans-serif;font-size:10pt;line-height:1.7;color:#14151A;background:#FAFAF8}
-@page{size:A4 landscape;margin:0}
-.page{width:297mm;height:210mm;background:#FAFAF8;display:flex;flex-direction:column;position:relative;overflow:hidden}
-.top-bar{background:#08090C;padding:10px 20px;display:flex;align-items:center;justify-content:space-between}
-.top-bar h1{font-family:'Inter',sans-serif;font-weight:600;font-size:16pt;color:#E2E8F0;letter-spacing:1px;text-transform:uppercase}
-.top-bar .sub{font-family:'Inter',sans-serif;font-size:7pt;color:rgba(255,255,255,0.5);letter-spacing:2px;text-transform:uppercase}
-.content{flex:1;padding:14px 20px;display:flex;gap:14px;overflow:hidden}
-.flow{flex:1;display:flex;flex-direction:column;gap:6px}
-.row{display:flex;gap:8px;align-items:stretch}
-.row-center{justify-content:center}
-.node{border:2px solid #14151A;border-radius:6px;padding:8px 14px;text-align:center;min-width:100px}
-.node-title{font-family:'Inter',sans-serif;font-weight:600;font-size:9pt;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:3px}
-.node-desc{font-size:7.5pt;line-height:1.4;color:#555}
-.node .q{font-family:'Courier New',Courier,monospace;font-size:8pt;font-weight:600;color:#E2E8F0;background:#08090C;display:inline-block;padding:1px 6px;border-radius:2px;margin-bottom:3px}
-.start-node{background:#08090C;border-color:#14151A}
-.start-node .node-title{color:#E2E8F0}
-.start-node .node-desc{color:rgba(255,255,255,0.7)}
-.start-node .q{background:#E2E8F0;color:#14151A}
-.decision-node{background:#fff;border-color:#E2E8F0;border-width:2px}
-.decision-node .node-title{color:#14151A}
-.action-node{background:#f0f0ee;border-color:#ccc}
-.action-node .node-title{color:#14151A}
-.end-node{background:#08090C;border-color:#14151A}
-.end-node .node-title{color:#E2E8F0}
-.end-node .node-desc{color:rgba(255,255,255,0.7)}
-.arrow-down{text-align:center;font-size:10pt;color:#14151A;line-height:1;padding:1px 0}
-.arrow-branch{display:flex;justify-content:space-around;font-size:8pt;color:#888;padding:1px 0}
-.arrow-branch span{font-family:'Courier New',Courier,monospace;font-weight:600}
-.arrow-branch .yes{color:#14151A}
-.arrow-branch .no{color:#999}
-.branch{display:flex;gap:8px;flex:1}
-.branch-side{flex:1}
-.branch-side .branch-label{font-family:'Inter',sans-serif;font-size:7pt;text-transform:uppercase;letter-spacing:1px;color:#999;text-align:center;margin-bottom:3px}
-.notes-section{width:195px;border-left:1px solid #e0e0dd;padding-left:14px;display:flex;flex-direction:column;gap:6px}
-.notes-section .notes-title{font-family:'Inter',sans-serif;font-weight:600;font-size:9pt;color:#14151A;text-transform:uppercase;letter-spacing:0.5px}
-.note-card{background:#fff;border:1px solid #e0e0dd;border-radius:4px;padding:6px 10px}
-.note-card .note-label{font-family:'Inter',sans-serif;font-weight:600;font-size:7.5pt;color:#E2E8F0;text-transform:uppercase;letter-spacing:0.3px;background:#08090C;display:inline-block;padding:1px 5px;border-radius:2px;margin-bottom:2px}
-.note-card p{font-size:7pt;line-height:1.4;color:#555}
-.footer{background:#08090C;padding:8px 20px;display:flex;justify-content:space-between;align-items:center}
-.footer span{font-size:7pt;color:var(--mos-text-muted, #8B95A7)}
-.footer a{font-family:'Courier New',Courier,monospace;font-size:7.5pt;color:#E2E8F0;text-decoration:none}
-.mos-nav{position:sticky;top:0;z-index:999;background:rgba(20,21,26,.95);backdrop-filter:blur(8px);border-bottom:1px solid #2C2E37;font-family:'Inter',sans-serif}
-.mos-nav-inner{max-width:1180px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between}
-.mos-brand{font-family:'Inter',sans-serif;font-weight:700;font-size:15px;letter-spacing:.5px;text-transform:uppercase;color:#fff;text-decoration:none}
-.mos-brand span{color:#E2E8F0}
-.mos-nav-links{display:flex;gap:20px;font-size:11px;font-weight:600;letter-spacing:.3px;text-transform:uppercase}
-.mos-nav-links a{color:#C7C9D0;text-decoration:none;transition:color .2s}
-.mos-nav-links a:hover{color:#E2E8F0}
-@media(max-width:600px){.mos-nav-links{gap:10px;font-size:9px}.mos-nav-inner{padding:8px 16px}.mos-brand{font-size:12px}}
-@media print{.mos-nav{display:none!important}.mos-footer{display:none!important}}
-.mos-footer{padding:20px 24px;background:#08090C;border-top:1px solid #2C2E37;font-family:'Inter',sans-serif;text-align:center}
-.mos-footer-inner{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
-.mos-fbrand{font-family:'Inter',sans-serif;font-weight:700;font-size:13px;letter-spacing:.5px;text-transform:uppercase;color:#fff}
-.mos-fbrand span{color:#E2E8F0}
-.mos-fnav a{color:rgba(250,250,248,.5);text-decoration:none;margin:0 8px;font-size:11px;font-weight:500}
-.mos-fnav a:hover{color:#E2E8F0}
-.mos-fsocial a{color:#E2E8F0;text-decoration:none;margin:0 8px;font-size:11px}
-.mos-fcopy{font-size:10px;color:var(--mos-text-muted, #8B95A7);margin-top:6px}
-.guide-intro{background:#08090C;color:#FAFAF8;padding:14pt 18pt;margin:0 0 16pt 0;border-left:3px solid #E2E8F0;border-radius:0 2px 2px 0;font-family:'Inter',sans-serif;font-size:10.5pt;line-height:1.65}
-.guide-intro strong{color:#E2E8F0}
-.guide-intro .book-ref{display:block;margin-top:6pt;font-size:9pt;color:rgba(250,250,248,.5);font-style:italic;border-top:1px solid rgba(226, 232, 240,.15);padding-top:6pt}
-.book-callout{background:rgba(226, 232, 240,.06);border:1px solid rgba(226, 232, 240,.2);border-left:3px solid #E2E8F0;border-radius:2px;padding:8pt 12pt;margin:12pt 0;font-family:'Inter',sans-serif;font-size:9.5pt;color:rgba(250,250,248,.7);line-height:1.5}
-.book-callout strong{color:#E2E8F0}
-.guide-upsell{background:#08090C;margin:28pt 0 16pt;border-radius:4px;border:1px solid rgba(226, 232, 240,.25)}
-.guide-upsell-inner{padding:18pt 20pt;text-align:center}
-.guide-upsell h3{font-family:'Inter',sans-serif;font-size:16pt;font-weight:700;color:#E2E8F0;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8pt}
-.guide-upsell p{font-family:'Inter',sans-serif;font-size:10pt;color:rgba(250,250,248,.65);line-height:1.6;max-width:460px;margin:0 auto 14pt}
-.guide-upsell-cta{display:inline-block;background:linear-gradient(135deg, #FFFFFF, #CBD5E1);color:#08090C;font-family:'Inter',sans-serif;font-size:10pt;font-weight:700;text-transform:uppercase;letter-spacing:1px;padding:10pt 24pt;border-radius:3px;text-decoration:none;transition:opacity .2s}
-.guide-upsell-cta:hover{opacity:.85}
-.styled-table{width:100%;border-collapse:collapse;margin:10pt 0;font-family:'Inter',sans-serif;font-size:9.5pt}
-.styled-table thead{background:#E2E8F0;color:#08090C}
-.styled-table th{padding:8pt 10pt;text-align:left;font-weight:700;text-transform:uppercase;letter-spacing:.5px;font-size:8.5pt}
-.styled-table td{padding:6pt 10pt;border-bottom:.5px solid rgba(250,250,248,.08)}
-.styled-table tbody tr:nth-child(even){background:rgba(250,250,248,.02)}
-.styled-table tbody tr:hover{background:rgba(226, 232, 240,.05)}
-</style>
-<link rel="stylesheet" href="../assets/css/reader-shell.css">
-</head>
-<body>
-<div class="mos-read-progress" id="mosReadProgress" aria-hidden="true"></div>
-<nav class="mos-nav"><div class="mos-nav-inner"><a href="../index.html" class="mos-brand">ANAS MO'MEN <span>COACHING</span></a><div class="mos-nav-links"><a href="../index.html">Home</a><a href="../tools/">Tools</a><a href="../guides/">Guides</a><a href="../books/">Books</a><a href="../index.html#packages">Coaching</a></div></div></nav>
-<div class="guide-intro" style="margin:10px 20px;max-width:277mm;">
- <strong>Deloading</strong> is planned recovery that prevents burnout, reduces injury risk, and keeps you progressing long-term. This decision tree helps you determine when a deload is needed and which type is right for your current situation — based on performance trends, soreness, sleep quality, and motivation markers.
- <span class="book-ref">This and related topics are covered in depth in the Training &amp; Programming Book.</span>
-</div>
-<div class="page">
- <div class="top-bar">
- <h1>Deload Decision Tree</h1>
- <span class="sub">Coach Anas Mo'men</span>
- </div>
- <div class="content">
- <div class="flow">
- <!-- Step 0: When to check -->
- <div class="row row-center">
- <div class="node start-node">
- <div class="q">TRIGGER</div>
- <div class="node-title">Has It Been 4-8 Weeks?</div>
- <div class="node-desc">Deload every 4-8 weeks depending on training phase, volume, and intensity</div>
- </div>
- </div>
- <div class="arrow-branch">
- <span class="yes">&#9660; Yes, time to assess</span>
- </div>
-
- <!-- Step 1: Performance trend -->
- <div class="row row-center">
- <div class="node decision-node">
- <div class="q">STEP 1</div>
- <div class="node-title">Check Performance Trend</div>
- <div class="node-desc">Are your main lifts progressing, stalling, or regressing?<br>Compare current vs. 2-3 weeks ago.</div>
- </div>
- </div>
- <div class="arrow-branch">
- <span class="no">&#9660; Progressing &rarr; No deload needed</span>
- <span class="yes">&#9660; Stalled or regressed &rarr; Continue</span>
- </div>
-
- <!-- Step 2a: No deload needed path -->
- <div class="row">
- <div class="branch">
- <div class="branch-side">
- <div class="node end-node">
- <div class="node-title">Continue Training</div>
- <div class="node-desc">Stay the course. Reassess in 2-3 weeks. If no progression for 6+ weeks, deload anyway.</div>
- </div>
- </div>
- <div class="branch-side">
- <div class="node decision-node">
- <div class="q">STEP 2</div>
- <div class="node-title">Soreness &amp; Joint Pain Check</div>
- <div class="node-desc">Persistent joint pain?<br>Muscle soreness lasting &gt;72 hours?<br>Any sharp pain during movement?</div>
- </div>
- </div>
- </div>
- </div>
- <div class="arrow-branch">
- <span></span>
- <span class="yes">&#9660; Yes &rarr; Full deload or active rest</span>
- <span class="no">&#9660; No &rarr; Continue</span>
- </div>
-
- <!-- Step 3: Systemic markers -->
- <div class="row row-center">
- <div class="node decision-node">
- <div class="q">STEP 3</div>
- <div class="node-title">Sleep, HRV &amp; Motivation</div>
- <div class="node-desc">Sleep quality &lt;6.5h avg? Resting HR elevated?<br>Dreading training? Loss of appetite?</div>
- </div>
- </div>
- <div class="arrow-branch">
- <span class="yes">&#9660; Yes, multiple markers &rarr; Deload</span>
- <span class="no">&#9660; No &rarr; Continue</span>
- </div>
-
- <!-- Step 4 -->
- <div class="row">
- <div class="branch">
- <div class="branch-side">
- <div class="node action-node">
- <div class="q">FULL DELOAD</div>
- <div class="node-title">Full Deload</div>
- <div class="node-desc">Reduce volume 40-60%, keep intensity moderate<br>Duration: 5-7 days</div>
- </div>
- </div>
- <div class="branch-side">
- <div class="node action-node">
- <div class="q">PARTIAL</div>
- <div class="node-title">Partial Deload</div>
- <div class="node-desc">Reduce volume 20-30%, keep intensity<br>Duration: 5-7 days</div>
- </div>
- </div>
- </div>
- </div>
- <div class="arrow-branch">
- <span class="yes">&#9660; After deload</span>
- <span class="yes">&#9660; After deload</span>
- </div>
-
- <!-- Step 5: Reassess -->
- <div class="row row-center">
- <div class="node end-node">
- <div class="node-title">Reassess After Deload</div>
- <div class="node-desc">If performance returns: resume normal programming<br>If not: extend deload to 10-14 days or consult medical professional</div>
- </div>
- </div>
- </div>
-
- <!-- Population-Specific Notes -->
- <div class="notes-section">
- <div class="notes-title">Population Notes</div>
- <div class="note-card">
- <div class="note-label">Novice Lifters</div>
- <p>Deload less often — every 6-10 weeks. Progress is rapid and recovery capacity is high. A single reduced-volume week is sufficient. No need for full rest weeks.</p>
- </div>
- <div class="note-card">
- <div class="note-label">Advanced / High-Frequency</div>
- <p>Deload every 4-6 weeks. Higher training density creates more accumulated fatigue. Consider "active recovery" deload: 50% volume at 60-70% intensity with movement-focused exercises.</p>
- </div>
- <div class="note-card">
- <div class="note-label">Powerlifting Pre-Comp</div>
- <p>Pre‑competition taper (1-2 weeks): reduce volume 40-60% while maintaining intensity at 85-95%. This is NOT a deload — it is a programmed peak. Mid-cycle deload: every 4-5 weeks, take volume to 60% and intensity to 70%.</p>
- </div>
- <div class="note-card">
- <div class="note-label">Return from Injury</div>
- <p>Re-entry after injury requires an extended deload period (2-4 weeks). Start at 50% of pre-injury volume, progress by feel. Use RPE as the primary guide, not percentages.</p>
- </div>
- <div class="book-callout" style="margin:6pt 0 0;">
- <strong>Full deload protocols, fatigue management systems, and population-specific programming in the Training &amp; Programming Book.</strong>
- </div>
- </div>
- </div>
- <div class="guide-upsell" style="margin:0 20px 10px;max-width:277mm;">
- <div class="guide-upsell-inner">
- <h3>Ready to go deeper?</h3>
- <p>This quick-start gives you the essentials. The full Training &amp; Programming Book delivers 27 chapters of periodisation, exercise selection, fatigue management, autoregulation, and programme design — with 43 scientific references.</p>
- <a href="../books/muscle_os_training_book.html" class="guide-upsell-cta">Read the Full Reference Book &rarr;</a>
- </div>
- </div>
- <footer class="mos-footer"><div class="mos-footer-inner"><div class="mos-fbrand">ANAS MO'MEN <span>COACHING</span></div><div class="mos-fnav"><a href="../index.html">Home</a><a href="../tools/">Tools</a><a href="../guides/">Guides</a><a href="../books/">Books</a></div><div class="mos-fsocial"><a href="https://wa.me/201040796017">WhatsApp</a><a href="https://instagram.com/anas_moamen1">Instagram</a></div></div><div class="mos-fcopy">muscleos.coach — Coach Anas Mo'men</div></footer>
-</div>
-<script>
-(function(){
-  var bar = document.getElementById('mosReadProgress');
-  if(!bar) return;
-  function upd(){
-    var st = window.pageYOffset || document.documentElement.scrollTop || 0;
-    var sh = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-    bar.style.width = (sh > 0 ? Math.min(100, (st / sh) * 100) : 0) + '%';
+.guide { display: grid; grid-template-columns: 230px minmax(0,1fr); gap: clamp(32px,6vw,88px); align-items: start; }
+  .toc { position: sticky; top: 100px; }
+  .toc a { display: block; padding: 10px 0; border-bottom: 1px solid var(--rule); text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .site .prose > section:first-child > h2 { margin-top: 0; }
+  .prose section > * + * { margin-top: 1.1em; }
+  @media (max-width: 560px) { .site .prose th, .site .prose td { padding-right: 10px; } }
+  .prose .notice p + p { margin-top: .6em; }
+  .next .lead { margin-top: 14px; }
+  .next .actions { margin-top: 26px; }
+  @media (max-width: 860px) { .guide { grid-template-columns: minmax(0,1fr); } .toc { position: static; } .toc a { padding: 12px 0; } .toc-short { display: none; } }
+  .step { padding: 26px 0; border-top: 2px solid var(--iron); }
+  .prose .step + .step { margin-top: 0; }
+  .site .prose .step h3 { margin-top: 0; font-size: 1.45rem; }
+  .step h3:focus { outline-offset: 6px; }
+  .step ul { margin-top: .8em; }
+  .answers { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin-top: 22px; }
+  .site .answers .btn[aria-current] { background: var(--iron); border-color: var(--iron); color: var(--white); }
+  .result { padding: 24px; border: 0; border-radius: 10px; background: var(--chalk); }
+  .prose .step + .result { margin-top: 4px; margin-bottom: 12px; }
+  .off { display: none; }
+  .print-only { display: none; }
+  @media (max-width: 560px) { .answers { grid-template-columns: minmax(0,1fr); } }
+  @page { margin: 16mm; }
+  @media print {
+    body.site, .site .hero-plain, .site .band, .site .notice, .site .panel { background: #fff; color: #000; }
+    .site .hero-plain .lead, .site .muted { color: #000; }
+    .site .hero-plain, .site .band { padding-block: 0 12pt; }
+    .site .wrap { padding-inline: 0; }
+    .guide { display: block; }
+    .toc, .next, .actions, .noprint { display: none !important; }
+    .site h1 { font-size: 24pt; } .site .prose h2 { font-size: 16pt; margin-top: 18pt; }
+    .site .prose { max-width: none; font-size: 11pt; line-height: 1.5; }
+    .site .notice, .site .panel { border: 1px solid #000; border-radius: 0; }
+    .site h2, .site h3 { break-after: avoid; }
+    .site tr, .site li, .site p, .notice, .panel, .field { break-inside: avoid; }
+    .new-page { break-before: page; }
   }
-  window.addEventListener('scroll', upd, {passive: true});
-  upd();
+  @media print {
+    .off { display: block; } .print-only { display: inline; }
+    .step, .result { break-inside: avoid; padding: 10pt 0; background: #fff; border-top: 1px solid #000; border-radius: 0; }
+    .answers { display: block; margin-top: 6pt; }
+    .site .answers .btn, .site .answers .btn[aria-current] { display: block; min-height: 0; padding: 2pt 0; border: 0; background: none; color: #000; text-align: left; }
+  }
+</style>
+</head>
+<body class="site">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- SITE HEADER: same on every page, only the ../ depth and aria-current change -->
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Anas Mo'men</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html#coaching">Coaching</a>
+      <a href="../app.html">App</a>
+      <a href="../books/index.html">Books</a>
+      <a href="../tools/index.html">Free tools</a>
+    </nav>
+    <a class="login" href="../portal.html">Log in</a>
+    <a class="btn btn-line btn-sm" href="https://wa.me/201040796017?text=Hi%20Coach%20Anas%2C%20I%20want%20to%20apply%20for%201-on-1%20coaching." target="_blank" rel="noopener noreferrer">Apply for coaching</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteMenu">Menu</button>
+  </div>
+  <div class="site-menu" id="siteMenu">
+    <a href="../index.html#coaching">Coaching</a>
+    <a href="../app.html">App</a>
+    <a href="../books/index.html">Books</a>
+    <a href="../tools/index.html">Free tools</a>
+    <a href="../guides/index.html">Free guides</a>
+    <a href="../portal.html">Log in</a>
+    <a class="btn btn-primary btn-lg" href="https://wa.me/201040796017?text=Hi%20Coach%20Anas%2C%20I%20want%20to%20apply%20for%201-on-1%20coaching." target="_blank" rel="noopener noreferrer">Apply for coaching</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero-plain">
+  <div class="wrap">
+    <h1>Do you need a deload?</h1>
+    <p class="lead">A deload is a planned easier week. It prevents burnout, reduces injury risk and keeps you progressing long-term.</p>
+    <div class="actions"><button class="btn btn-line" type="button" onclick="window.print()">Print this guide</button><a class="link" href="index.html">All free guides</a></div>
+  </div>
+</section>
+
+<section class="band band-white">
+  <div class="wrap guide">
+    <nav class="toc toc-short" aria-label="In this guide">
+      <a href="#check">The check</a>
+      <a href="#after">After the deload</a>
+      <a href="#you">Your situation</a>
+    </nav>
+    <div class="prose">
+<section id="check">
+<h2>Answer up to three questions</h2>
+<p>Check every 4-8 weeks, depending on training phase, volume, and intensity. Volume means your hard sets. Intensity means the weight on the bar.</p>
+<div id="flow">
+<section class="step" id="q1">
+<h3>1. Are your main lifts progressing, stalling, or regressing?</h3>
+<p>Compare current vs. 2-3 weeks ago.</p>
+<div class="answers"><a class="btn btn-line" href="#keep-training">Progressing<span class="print-only">: continue training</span></a><a class="btn btn-line" href="#q2">Stalled or regressed<span class="print-only">: go to question 2</span></a></div>
+</section>
+<section class="step result" id="keep-training">
+<h3>Continue training</h3>
+<p>No deload needed. Stay the course. Reassess in 2-3 weeks. If no progression for 6+ weeks, deload anyway.</p>
+</section>
+<section class="step" id="q2">
+<h3>2. Do you have any of these?</h3>
+<ul><li>Persistent joint pain</li><li>Muscle soreness lasting &gt;72 hours</li><li>Any sharp pain during movement</li></ul>
+<div class="answers"><a class="btn btn-line" href="#full">Yes<span class="print-only">: full deload or active rest</span></a><a class="btn btn-line" href="#q3">No<span class="print-only">: go to question 3</span></a></div>
+</section>
+<section class="step" id="q3">
+<h3>3. Do several of these sound like you?</h3>
+<ul><li>Sleep quality &lt;6.5h average</li><li>Resting heart rate elevated</li><li>Dreading training</li><li>Loss of appetite</li></ul>
+<div class="answers"><a class="btn btn-line" href="#full">Yes, more than one<span class="print-only">: full deload</span></a><a class="btn btn-line" href="#partial">No<span class="print-only">: partial deload</span></a></div>
+</section>
+<section class="step result" id="full">
+<h3>Take a full deload</h3>
+<p>Reduce volume 40-60%, keep intensity moderate. Duration: 5-7 days.</p><p>If joint pain, soreness or sharp pain brought you here, active rest is the other option: light movement only, such as light cardio and mobility.</p>
+</section>
+<section class="step result" id="partial">
+<h3>Take a partial deload</h3>
+<p>Reduce volume 20-30%, keep intensity. Duration: 5-7 days.</p>
+</section>
+</div>
+<p class="noprint"><button class="btn btn-line off" type="button" id="again">Start again</button></p>
+</section>
+<section id="after">
+<h2>After the deload</h2>
+<p><strong>If performance returns:</strong> resume normal programming.</p>
+<p><strong>If not:</strong> extend the deload to 10-14 days or consult a medical professional.</p>
+</section>
+<section id="you">
+<h2>Adjust it to your situation</h2>
+<h3>Novice lifters</h3>
+<p>Deload less often, every 6-10 weeks. Progress is rapid and recovery capacity is high. A single reduced-volume week is sufficient. No need for full rest weeks.</p>
+<h3>Advanced or high-frequency lifters</h3>
+<p>Deload every 4-6 weeks. Higher training density creates more accumulated fatigue. Consider an "active recovery" deload: 50% volume at 60-70% intensity with movement-focused exercises.</p>
+<h3>Powerlifters before a competition</h3>
+<p>Pre-competition taper (1-2 weeks): reduce volume 40-60% while maintaining intensity at 85-95%. This is NOT a deload. It is a programmed peak. Mid-cycle deload: every 4-5 weeks, take volume to 60% and intensity to 70%.</p>
+<h3>Coming back from an injury</h3>
+<p>Re-entry after injury requires an extended deload period (2-4 weeks). Start at 50% of pre-injury volume, progress by feel. Use RPE (how hard a set feels out of 10) as the primary guide, not percentages.</p>
+</section>
+    </div>
+  </div>
+</section>
+
+<section class="band band-tight band-plate next">
+  <div class="wrap">
+    <h2>Learn to read your fatigue</h2>
+    <p class="lead">The first chapter of my recovery book is free. No sign-up.</p>
+    <div class="actions"><a class="btn btn-primary btn-lg" data-main-cta href="../books/sample_recovery.html">Read the free chapter</a><span>Want a plan written for you? <a class="link" href="https://wa.me/201040796017?text=Hi%20Coach%20Anas%2C%20I%20want%20to%20apply%20for%201-on-1%20coaching." target="_blank" rel="noopener noreferrer">Apply for coaching</a></span></div>
+  </div>
+</section>
+</main>
+
+<!-- SITE FOOTER: same on every page -->
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div class="stack">
+        <a class="brand" href="../index.html">Anas Mo'men</a>
+        <p>Strength and muscle coaching, the Muscle OS app and books.</p>
+        <p><a href="https://wa.me/201040796017" target="_blank" rel="noopener noreferrer">WhatsApp</a> &nbsp; <a href="https://instagram.com/anas_moamen1" target="_blank" rel="noopener noreferrer">Instagram</a></p>
+      </div>
+      <div><h3>Train</h3><ul>
+        <li><a href="../index.html#coaching">Coaching</a></li><li><a href="../app.html">Muscle OS app</a></li><li><a href="../books/index.html">Books</a></li><li><a href="../order.html">Order</a></li></ul></div>
+      <div><h3>Free</h3><ul>
+        <li><a href="../tools/index.html">Calculators</a></li><li><a href="../guides/index.html">Guides</a></li><li><a href="../books/muscle_os_sample.html">Book sample</a></li><li><a href="../knowledge-hub/index.html">Knowledge hub</a></li></ul></div>
+      <div><h3>Your account</h3><ul>
+        <li><a href="../portal.html">Log in</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li><li><a href="../refund.html">Refunds</a></li></ul></div>
+    </div>
+    <div class="legal">
+      <p>For education, not medical advice. Talk to a doctor before you change your training or diet if you have a health condition.</p>
+      <button type="button" onclick="openMosCookiePreferences()">Cookie options</button>
+      <span>&copy; 2026 Anas Mo'men</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/shell.js"></script>
+<script src="../assets/js/mos-consent.js"></script>
+<script src="../assets/tracking.js"></script>
+<script>
+/* One question at a time. Without this script every step shows and the answers are plain links. */
+(function () {
+  var flow = document.getElementById('flow');
+  var steps = Array.prototype.slice.call(flow.querySelectorAll('.step'));
+  var again = document.getElementById('again');
+  function clearFrom(i) {
+    steps.forEach(function (s, n) {
+      if (n >= i) s.querySelectorAll('[aria-current]').forEach(function (a) { a.removeAttribute('aria-current'); });
+      if (n > i) s.classList.add('off');
+    });
+  }
+  function go(step) {
+    step.classList.remove('off');
+    var h = step.querySelector('h3');
+    h.tabIndex = -1;
+    h.focus({ preventScroll: true });
+    step.scrollIntoView({ block: 'start' });
+  }
+  clearFrom(0);
+  flow.addEventListener('click', function (e) {
+    var a = e.target.closest('.answers a');
+    if (!a) return;
+    e.preventDefault();
+    clearFrom(steps.indexOf(a.closest('.step')));
+    a.setAttribute('aria-current', 'true');
+    again.classList.remove('off');
+    go(document.getElementById(a.hash.slice(1)));
+  });
+  again.addEventListener('click', function () { clearFrom(0); again.classList.add('off'); go(steps[0]); });
 })();
 </script>
 </body>

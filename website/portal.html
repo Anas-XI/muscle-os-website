@@ -1,417 +1,347 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client https://accounts.google.com https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style https://www.gstatic.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: https://*.googleusercontent.com https://accounts.google.com https://www.gstatic.com https://ssl.gstatic.com; frame-src 'self' https://accounts.google.com/gsi/ https://accounts.google.com; connect-src 'self' https://muscleos-access-control.muscleos.workers.dev https://accounts.google.com/gsi/ https://accounts.google.com; frame-ancestors 'self'; base-uri 'self'">
-  <title>Muscle OS &mdash; Client Portal &amp; Access Unlock</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/tokens.css">
-  <script src="assets/js/mos-icons.js" defer></script>
-  <script async defer src="https://accounts.google.com/gsi/client"></script>
-  <style>
-    :root {
-      --bg: var(--mos-bg, #08090C);
-      --surface: var(--mos-surface, #14151A);
-      --surface-2: var(--mos-card-elevated, #1E212B);
-      --border: var(--mos-border-subtle, rgba(255, 255, 255, 0.08));
-      --border-focus: var(--mos-accent, #E2E8F0);
-      --text: var(--mos-text, #FAFAF8);
-      --text-muted: var(--mos-text-muted, #8B95A7);
-      --red: var(--mos-danger, #EF4444);
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      background: radial-gradient(circle at 50% 20%, #1c1e27 0%, #08090C 65%);
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: 'Inter', sans-serif;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      padding: 24px 20px;
-    }
-    .portal-container {
-      width: 100%;
-      max-width: 440px;
-      padding: 38px 32px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      box-shadow: 0 16px 45px rgba(0,0,0,0.6);
-      text-align: center;
-      position: relative;
-    }
-    .brand {
-      font-family: 'Oswald', sans-serif;
-      font-size: 2.2rem;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-    .brand span { color: var(--mos-accent, #E2E8F0); text-shadow: 0 0 12px var(--mos-accent-glow, rgba(226, 232, 240, 0.28)); }
-    .subtitle {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      margin-bottom: 28px;
-      line-height: 1.5;
-    }
-    .input-group {
-      margin-bottom: 18px;
-      text-align: left;
-    }
-    .input-group label {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin-bottom: 8px;
-      color: var(--text-muted);
-      font-family: 'JetBrains Mono', monospace;
-    }
-    input[type="text"] {
-      width: 100%;
-      padding: 13px 16px;
-      background: rgba(0, 0, 0, 0.4);
-      border: 1.5px solid var(--border);
-      border-radius: 8px;
-      color: var(--text);
-      font-size: 1rem;
-      font-family: 'JetBrains Mono', monospace;
-      text-transform: uppercase;
-      transition: all 0.2s ease;
-      letter-spacing: 1px;
-    }
-    input[type="text"]:focus {
-      outline: none;
-      border-color: var(--border-focus);
-      box-shadow: 0 0 0 3px rgba(226, 232, 240, 0.2);
-    }
-    .btn-unlock {
-      width: 100%;
-      padding: 14px;
-      background: linear-gradient(135deg, #FFFFFF, #CBD5E1); color: #08090C;
-      color: #0A0B0E;
-      border: none;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      font-weight: 800;
-      font-family: 'Oswald', sans-serif;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      box-shadow: 0 4px 15px var(--mos-accent-glow, rgba(226, 232, 240, 0.28));
-    }
-    .btn-unlock:hover { background: #fff; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(255,255,255,0.4); }
-    .btn-unlock:active { transform: scale(0.98); }
-    .btn-unlock:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
-    
-    .error-msg {
-      color: var(--red);
-      font-size: 0.85rem;
-      margin-top: 12px;
-      display: none;
-      background: rgba(255, 82, 82, 0.1);
-      border: 1px solid rgba(255, 82, 82, 0.25);
-      padding: 8px 12px;
-      border-radius: 6px;
-    }
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      20%, 60% { transform: translateX(-6px); }
-      40%, 80% { transform: translateX(6px); }
-    }
-    .shake { animation: shake 0.35s ease; }
-
-    .get-access {
-      display: inline-block;
-      margin-top: 22px;
-      font-size: 0.88rem;
-      color: var(--mos-accent, #E2E8F0);
-      font-weight: 600;
-      text-decoration: underline;
-    }
-    .get-access:hover { color: #fff; }
-    .trust-badges {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px 14px;
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 24px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
-    }
-    .trust-badge-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .trust-badge-item svg { color: var(--mos-emerald, #10B981); }
-    .gsi-host {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      margin-bottom: 12px;
-      min-height: 52px;
-      padding: 6px 10px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client https://accounts.google.com https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style https://www.gstatic.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: https://*.googleusercontent.com https://accounts.google.com https://www.gstatic.com https://ssl.gstatic.com; frame-src 'self' https://accounts.google.com/gsi/ https://accounts.google.com; connect-src 'self' https://muscleos-access-control.muscleos.workers.dev https://accounts.google.com/gsi/ https://accounts.google.com; frame-ancestors 'self'; base-uri 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log in | Coach Anas Mo'men</title>
+<meta name="description" content="Enter your code to open the Muscle OS books or app you bought.">
+<link rel="canonical" href="https://anas-xi.github.io/muscle-os-website/portal.html">
+<meta name="theme-color" content="#10222A">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/mos-consent.css">
+<script async defer src="https://accounts.google.com/gsi/client"></script>
+<style>
+  .login-grid { display: grid; gap: 28px; }
+  .login-grid h1 { font-size: clamp(2.1rem, 4.6vw, 3.6rem); }
+  .login-grid .lead { margin-top: 14px; }
+  .login-grid h2 { font-size: 1.3rem; }
+  .form .notice { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 24px; }
+  #accessCode { text-transform: uppercase; font-size: 1.15rem; font-weight: 600; }
+  #accessCode[aria-invalid] { border-color: var(--bad); }
+  .form .error { margin-top: 10px; }
+  .stay { display: flex; align-items: center; gap: 12px; min-height: 44px; margin: 12px 0; cursor: pointer; }
+  .stay input { width: 22px; height: 22px; margin: 0; accent-color: var(--iron); }
+  #googleBox { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--rule); }
+  #googleSignInBtn { margin-top: 12px; min-height: 44px; }
+  .help { display: grid; gap: 28px; margin-top: 8px; }
+  .help p { margin: 8px 0 14px; }
+  .help .link { padding: 8px 0; }
+  @media (min-width: 861px) {
+    .login-grid { grid-template-columns: minmax(0,1fr) minmax(0,480px); grid-template-rows: auto 1fr; gap: 44px clamp(40px, 7vw, 100px); }
+    .form { grid-column: 2; grid-row: 1 / 3; align-self: start; }
+    .help { grid-template-columns: 1fr 1fr; align-content: start; padding-top: 28px; border-top: 2px solid currentColor; }
+  }
+</style>
 </head>
-<body>
+<body class="site">
+<a class="skip" href="#main">Skip to content</a>
 
-  <div class="portal-container" id="portalCard">
-    <div class="brand">MUSCLE<span>OS</span></div>
-    <div class="subtitle">Client portal and pro suite activation.</div>
-    
-    <div id="googleSignInBtn" class="gsi-host"></div>
-    
-    <div style="display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:20px; font-size:0.82rem; color:var(--text-muted); cursor:pointer;">
-      <input type="checkbox" id="staySignedIn" checked style="accent-color:var(--mos-accent, #E2E8F0); width:16px; height:16px; cursor:pointer;">
-      <label for="staySignedIn" style="cursor:pointer; margin:0; text-transform:none; font-weight:400;">Keep me signed in</label>
+<!-- SITE HEADER: same on every page, only the ../ depth and aria-current change -->
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html">Anas Mo'men</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html#coaching">Coaching</a>
+      <a href="app.html">App</a>
+      <a href="books/index.html">Books</a>
+      <a href="tools/index.html">Free tools</a>
+    </nav>
+    <a class="login" href="portal.html" aria-current="page">Log in</a>
+    <a class="btn btn-line btn-sm" href="https://wa.me/201040796017?text=Hi%20Coach%20Anas%2C%20I%20want%20to%20apply%20for%201-on-1%20coaching." target="_blank" rel="noopener noreferrer">Apply for coaching</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteMenu">Menu</button>
+  </div>
+  <div class="site-menu" id="siteMenu">
+    <a href="index.html#coaching">Coaching</a>
+    <a href="app.html">App</a>
+    <a href="books/index.html">Books</a>
+    <a href="tools/index.html">Free tools</a>
+    <a href="guides/index.html">Free guides</a>
+    <a href="portal.html" aria-current="page">Log in</a>
+    <a class="btn btn-primary btn-lg" href="https://wa.me/201040796017?text=Hi%20Coach%20Anas%2C%20I%20want%20to%20apply%20for%201-on-1%20coaching." target="_blank" rel="noopener noreferrer">Apply for coaching</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="band band-tight">
+  <div class="wrap login-grid">
+    <div class="intro">
+      <h1>Open what you bought</h1>
+      <p class="lead">Enter the code from your order. It's in my WhatsApp message to you, or on the order page if you paid by card.</p>
     </div>
 
-    <div style="display:flex; align-items:center; text-align:center; color:var(--text-muted); font-size:11px; margin-bottom: 22px; text-transform:uppercase; letter-spacing:1px;">
-      <span style="flex:1; border-bottom:1px solid var(--border); margin-right:12px;"></span>
-      OR UNLOCK WITH ACCESS CODE
-      <span style="flex:1; border-bottom:1px solid var(--border); margin-left:12px;"></span>
+    <div class="panel panel-line form" id="portalCard">
+      <div class="notice" id="loggedIn" hidden>
+        <p>You're already logged in on this device.</p>
+        <button type="button" class="btn btn-line btn-sm" id="openAgain">Open it again</button>
+      </div>
+      <form id="codeForm" novalidate>
+        <div class="field">
+          <label for="accessCode">Your code</label>
+          <input type="text" id="accessCode" placeholder="OH-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="errorMsg">
+        </div>
+        <p id="errorMsg" class="error" role="alert" hidden></p>
+        <label class="stay" for="staySignedIn"><input type="checkbox" id="staySignedIn" checked> Keep me logged in on this device</label>
+        <button type="submit" id="unlockBtn" class="btn btn-primary btn-lg btn-block" data-main-cta>Open my purchase</button>
+      </form>
+      <div id="googleBox" hidden>
+        <p>Or use the Google account your purchase is linked to.</p>
+        <div id="googleSignInBtn"></div>
+      </div>
     </div>
 
-    <div class="input-group">
-      <label for="accessCode">Pro Access Code</label>
-      <input type="text" id="accessCode" placeholder="OH-XXXX-XXXX" autocomplete="off" aria-describedby="codeHelp">
-      <div id="codeHelp" style="font-size:0.75rem; color:var(--text-muted); margin-top:6px;">Receive your code on WhatsApp after activation, or use Google Sign-In above.</div>
-    </div>
-    
-    <button id="unlockBtn" class="btn-unlock">UNLOCK SUITE ACCESS</button>
-    <div id="errorMsg" class="error-msg" role="alert" aria-live="polite">Invalid access code. Please check and try again.</div>
-
-    <div style="margin-top: 18px; padding:12px 14px; background:rgba(226,232,240,0.06); border:1px solid rgba(226,232,240,0.22); border-radius:10px; display:flex; flex-direction:column; gap:6px;">
-      <a href="order.html" style="font-size: 13.5px; font-weight:700; color: #F8FAFC; text-decoration: none;">Need an Access Code? Visit Storefront Checkout &rarr;</a>
-      <a href="app.html" style="font-size: 12px; font-weight:600; color: #10B981; text-decoration: none;">Explore Muscle OS Mobile App (7-Day In-App Trial) &rarr;</a>
-    </div>
-
-    <a href="books/index.html" class="get-access">Browse 6-Pillar Reference Books &amp; Free Samples &rarr;</a>
-    
-    <div class="trust-badges">
-      <span class="trust-badge-item"><span data-lucide="lock"></span> Encrypted Access</span>
-      <span>&middot;</span>
-      <span class="trust-badge-item"><span data-lucide="zap"></span> Instant Sync</span>
-      <span>&middot;</span>
-      <span class="trust-badge-item"><span data-lucide="smartphone"></span> PWA Ready</span>
-    </div>
-
-    <div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 0.76rem; color: var(--text-muted);">
-      <a href="index.html" style="color: var(--text-muted); margin: 0 6px;">Home</a> &middot;
-      <a href="privacy.html" style="color: var(--text-muted); margin: 0 6px;">Privacy</a> &middot;
-      <a href="terms.html" style="color: var(--text-muted); margin: 0 6px;">Terms</a> &middot;
-      <a href="refund.html" style="color: var(--text-muted); margin: 0 6px;">Refunds</a>
+    <div class="help">
+      <div>
+        <h2>Lost your code?</h2>
+        <p>Send me your name and what you bought, and I'll look it up.</p>
+        <a class="btn btn-line" href="https://wa.me/201040796017?text=Hi%20Coach%20Anas%2C%20I%20lost%20my%20Muscle%20OS%20code.%20My%20name%20is%20" target="_blank" rel="noopener noreferrer">Message me on WhatsApp</a>
+      </div>
+      <div>
+        <h2>Haven't bought yet?</h2>
+        <p>Every book has a free first chapter, and the app is free for 7 days.</p>
+        <p class="actions"><a class="link" href="books/index.html">See the books</a> <a class="link" href="app.html">See the app</a></p>
+      </div>
     </div>
   </div>
+</section>
+</main>
 
-  <script>
-    (function(){
-      var SUB_KEY = 'mos_subscription';
-      var API = 'https://muscleos-access-control.muscleos.workers.dev/api/verify-code';
-      
-      var btn = document.getElementById('unlockBtn');
-      var input = document.getElementById('accessCode');
-      var err = document.getElementById('errorMsg');
-      var portalCard = document.getElementById('portalCard');
-      var staySignedInEl = document.getElementById('staySignedIn');
+<!-- SITE FOOTER: same on every page -->
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div class="stack">
+        <a class="brand" href="index.html">Anas Mo'men</a>
+        <p>Strength and muscle coaching, the Muscle OS app and books.</p>
+        <p><a href="https://wa.me/201040796017" target="_blank" rel="noopener noreferrer">WhatsApp</a> &nbsp; <a href="https://instagram.com/anas_moamen1" target="_blank" rel="noopener noreferrer">Instagram</a></p>
+      </div>
+      <div><h3>Train</h3><ul>
+        <li><a href="index.html#coaching">Coaching</a></li><li><a href="app.html">Muscle OS app</a></li><li><a href="books/index.html">Books</a></li><li><a href="order.html">Order</a></li></ul></div>
+      <div><h3>Free</h3><ul>
+        <li><a href="tools/index.html">Calculators</a></li><li><a href="guides/index.html">Guides</a></li><li><a href="books/muscle_os_sample.html">Book sample</a></li><li><a href="knowledge-hub/index.html">Knowledge hub</a></li></ul></div>
+      <div><h3>Your account</h3><ul>
+        <li><a href="portal.html">Log in</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><a href="refund.html">Refunds</a></li></ul></div>
+    </div>
+    <div class="legal">
+      <p>For education, not medical advice. Talk to a doctor before you change your training or diet if you have a health condition.</p>
+      <button type="button" onclick="openMosCookiePreferences()">Cookie options</button>
+      <span>&copy; 2026 Anas Mo'men</span>
+    </div>
+  </div>
+</footer>
 
-      var ERR_MSGS = {
-        invalid_code: 'Wrong code. Please check your order confirmation.',
-        wrong_product: 'This code belongs to a different Muscle OS tool.',
-        code_used_by_other: 'This code is already linked to another account.',
-        code_exhausted: 'This code has reached maximum activations.',
-        code_revoked: 'This access code has been revoked.',
-        code_expired: 'This access code has expired.',
-        network: 'Network connection issue. Please retry.'
-      };
+<script>
+(function(){
+  var SUB_KEY = 'mos_subscription';
+  var API = 'https://muscleos-access-control.muscleos.workers.dev/api/verify-code';
+  
+  var btn = document.getElementById('unlockBtn');
+  var input = document.getElementById('accessCode');
+  var err = document.getElementById('errorMsg');
+  var form = document.getElementById('codeForm');
+  var LABEL = btn.textContent;
+  var staySignedInEl = document.getElementById('staySignedIn');
 
-      var BOOK_ROUTES = {
-        training_book: 'books/muscle_os_training_book.html',
-        training_bundle: 'books/muscle_os_training_book.html',
-        nutrition_book: 'books/muscle_os_nutrition_book.html',
-        nutrition_bundle: 'books/muscle_os_nutrition_book.html',
-        strength_book: 'books/muscle_os_strength.html',
-        recovery_book: 'books/muscle_os_recovery.html',
-        sleep_book: 'books/muscle_os_sleep.html',
-        hormonal_book: 'books/muscle_os_hormonal_book.html',
-        master_book: 'books/muscle_os_master_book.html',
-        both_books: 'books/index.html'
-      };
+  var ERR_MSGS = {
+    invalid_code: "That code isn't right. Check it against your order message, dashes included, and try again.",
+    wrong_product: 'This code is for a different Muscle OS product. Check your order message, or message me on WhatsApp.',
+    code_used_by_other: 'This code is already linked to another account. Sign in with that account, or message me on WhatsApp.',
+    code_exhausted: 'This code has already been used the maximum number of times. Message me on WhatsApp.',
+    code_revoked: 'This code has been cancelled. If you think that is a mistake, message me on WhatsApp.',
+    code_expired: 'This code has expired. Order again to keep your access, or message me on WhatsApp.',
+    rate_limited: 'Too many tries. Wait a few minutes, then try again.',
+    server: 'The server has a problem, so your code was not checked. Try again in a few minutes.',
+    network: "I couldn't check your code. Check your internet connection and try again."
+  };
+  ERR_MSGS.code_used_by_another_account = ERR_MSGS.code_used_by_other;
 
-      function routeProduct(productId) {
-        if (BOOK_ROUTES[productId]) {
-          window.location.href = BOOK_ROUTES[productId];
-        } else if (productId === 'omni_hub' || productId === 'all_access' || productId === 'mobile_pro_monthly' || productId === 'mobile_pro_annual' || productId === 'training_tool' || productId === 'tdee_adaptive_engine') {
-          window.location.href = 'app.html';
+  var BOOK_ROUTES = {
+    training_book: 'books/muscle_os_training_book.html',
+    training_bundle: 'books/muscle_os_training_book.html',
+    nutrition_book: 'books/muscle_os_nutrition_book.html',
+    nutrition_bundle: 'books/muscle_os_nutrition_book.html',
+    strength_book: 'books/muscle_os_strength.html',
+    recovery_book: 'books/muscle_os_recovery.html',
+    sleep_book: 'books/muscle_os_sleep.html',
+    hormonal_book: 'books/muscle_os_hormonal_book.html',
+    master_book: 'books/muscle_os_master_book.html',
+    both_books: 'books/index.html'
+  };
+
+  function routeProduct(productId) {
+    if (BOOK_ROUTES[productId]) {
+      window.location.href = BOOK_ROUTES[productId];
+    } else if (productId === 'omni_hub' || productId === 'all_access' || productId === 'mobile_pro_monthly' || productId === 'mobile_pro_annual' || productId === 'training_tool' || productId === 'tdee_adaptive_engine') {
+      window.location.href = 'app.html';
+    } else {
+      window.location.href = 'books/index.html';
+    }
+  }
+
+  function storeData(key, value) {
+    var stay = staySignedInEl ? staySignedInEl.checked : true;
+    if (stay) {
+      localStorage.setItem(key, value);
+    } else {
+      sessionStorage.setItem(key, value);
+      localStorage.removeItem(key);
+    }
+  }
+
+  function showError(msg) {
+    err.hidden = false;
+    err.textContent = msg;
+    input.setAttribute('aria-invalid', 'true');
+  }
+
+  function attemptVerify(code) {
+    btn.disabled = true;
+    btn.textContent = 'Checking your code';
+    err.hidden = true;
+    input.removeAttribute('aria-invalid');
+
+    fetch(API, { 
+      method: 'POST', 
+      headers: { 'Content-Type': 'application/json' }, 
+      body: JSON.stringify({ code: code, productId: 'any' }) 
+    })
+    .then(function(r){ return r.json().catch(function(){ return null; }).then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+    .then(function(res){
+      if (res.ok && res.d && res.d.valid) {
+        var actualProdId = res.d.productId || 'all_access';
+        storeData(SUB_KEY, JSON.stringify({ 
+          active: true, 
+          plan: res.d.plan || 'pro_tool', 
+          expiry: (res.d.expiresAt || '').slice(0, 10), 
+          token: res.d.token || '', 
+          code: code, 
+          email: '', 
+          prodId: actualProdId,
+          products: res.d.products
+        }));
+        routeProduct(actualProdId);
+      } else {
+        btn.disabled = false;
+        btn.textContent = LABEL;
+        if (res.d && res.d.error) {
+          showError(ERR_MSGS[res.d.error] || (res.status >= 500 ? ERR_MSGS.server : ERR_MSGS.invalid_code));
+          input.focus();
         } else {
-          window.location.href = 'books/index.html';
-        }
-      }
-
-      function storeData(key, value) {
-        var stay = staySignedInEl ? staySignedInEl.checked : true;
-        if (stay) {
-          localStorage.setItem(key, value);
-        } else {
-          sessionStorage.setItem(key, value);
-          localStorage.removeItem(key);
-        }
-      }
-
-      function showError(msg) {
-        err.style.display = 'block';
-        err.textContent = msg;
-        input.style.borderColor = '#EF4444';
-        input.setAttribute('aria-invalid', 'true');
-      }
-
-      function attemptVerify(code) {
-        btn.disabled = true;
-        btn.innerHTML = '<span style="display:inline-block;width:14px;height:14px;border:2px solid rgba(8,9,12,0.25);border-top-color:#08090C;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:8px;"></span>VERIFYING CODE...';
-        err.style.display = 'none';
-        input.style.borderColor = '';
-        input.removeAttribute('aria-invalid');
-
-        fetch(API, { 
-          method: 'POST', 
-          headers: { 'Content-Type': 'application/json' }, 
-          body: JSON.stringify({ code: code, productId: 'any' }) 
-        })
-        .then(function(r){ return r.json().catch(function(){ return null; }).then(function(d){ return { ok: r.ok, d: d }; }); })
-        .then(function(res){
-          if (res.ok && res.d && res.d.valid) {
-            var actualProdId = res.d.productId || 'all_access';
-            storeData(SUB_KEY, JSON.stringify({ 
-              active: true, 
-              plan: res.d.plan || 'pro_tool', 
-              expiry: (res.d.expiresAt || '').slice(0, 10), 
-              token: res.d.token || '', 
-              code: code, 
-              email: '', 
-              prodId: actualProdId,
-              products: res.d.products
-            }));
-            routeProduct(actualProdId);
-          } else {
-            btn.disabled = false;
-            btn.textContent = 'UNLOCK SUITE ACCESS';
-            if (res.d && res.d.error) {
-              showError(ERR_MSGS[res.d.error] || ERR_MSGS.invalid_code);
-            } else {
-              showError(ERR_MSGS.network);
-            }
-          }
-        })
-        .catch(function(){ 
-          btn.disabled = false;
-          btn.textContent = 'UNLOCK SUITE ACCESS';
           showError(ERR_MSGS.network);
-        });
-      }
-
-      btn.addEventListener('click', function(){
-        var code = (input.value || '').trim();
-        if(code) attemptVerify(code);
-      });
-      
-      input.addEventListener('keypress', function(e){
-        if(e.key === 'Enter') {
-          var code = (input.value || '').trim();
-          if(code) attemptVerify(code);
         }
-      });
+      }
+    })
+    .catch(function(){ 
+      btn.disabled = false;
+      btn.textContent = LABEL;
+      showError(ERR_MSGS.network);
+    });
+  }
 
-      // Google Sign-In Integration
-      var GOOGLE_CLIENT_ID = '335156097845-vq52ttt74pak112mn2eet5j3s1k15fn9.apps.googleusercontent.com';
-      var API_BASE = 'https://muscleos-access-control.muscleos.workers.dev';
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (btn.disabled) return;
+    var code = (input.value || '').trim();
+    if (code) { attemptVerify(code); return; }
+    showError('Enter your code first.');
+    input.focus();
+  });
 
-      function initGsi(){
-        var host = document.getElementById('googleSignInBtn');
-        if(!host) return;
+  // Already logged in on this device: offer to open it again without the code.
+  (function(){
+    try {
+      var s = JSON.parse(localStorage.getItem(SUB_KEY) || sessionStorage.getItem(SUB_KEY) || 'null');
+      if (!s || !s.active || !s.token || !(new Date(s.expiresAt || s.expiry).getTime() > Date.now())) return;
+      document.getElementById('loggedIn').hidden = false;
+      document.getElementById('openAgain').addEventListener('click', function(){ routeProduct(s.prodId || s.productId); });
+    } catch (e) {}
+  })();
 
-        if(typeof google === 'undefined' || !google.accounts || !google.accounts.id){
-          setTimeout(initGsi, 200);
+  // Google Sign-In Integration
+  var GOOGLE_CLIENT_ID = '335156097845-vq52ttt74pak112mn2eet5j3s1k15fn9.apps.googleusercontent.com';
+  var API_BASE = 'https://muscleos-access-control.muscleos.workers.dev';
+
+  function initGsi(){
+    var host = document.getElementById('googleSignInBtn');
+    if(!host) return;
+
+    if(typeof google === 'undefined' || !google.accounts || !google.accounts.id){
+      setTimeout(initGsi, 200);
+      return;
+    }
+
+    if(host.getAttribute('data-gsi')) return;
+    host.setAttribute('data-gsi', '1');
+    document.getElementById('googleBox').hidden = false;
+
+    google.accounts.id.initialize({
+      client_id: GOOGLE_CLIENT_ID,
+      callback: function(resp){
+        if(!resp || !resp.credential){
+          showError('Google sign-in was cancelled or did not work. Try again, or enter your code.');
           return;
         }
-
-        if(host.getAttribute('data-gsi')) return;
-        host.setAttribute('data-gsi', '1');
-
-        google.accounts.id.initialize({
-          client_id: GOOGLE_CLIENT_ID,
-          callback: function(resp){
-            if(!resp || !resp.credential){
-              showError('Google sign-in was cancelled or failed.');
+        btn.disabled = true;
+        btn.textContent = 'Signing you in';
+        err.hidden = true;
+        fetch(API_BASE + '/api/auth/google', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ token: resp.credential })
+        }).then(function(r){ return r.json(); }).then(function(data){
+          btn.disabled = false;
+          btn.textContent = LABEL;
+          if(data && data.valid){
+            storeData('mos_google_session', JSON.stringify({ session: data.session, email: data.email, name: data.name || '', ts: Date.now() }));
+            if(data.subscriptions && data.subscriptions.length > 0){
+              var sub = data.subscriptions[0];
+              var prod = Array.isArray(sub.products) ? sub.products[0] : (sub.products || 'all_access');
+              if (sub.token) {
+                storeData(SUB_KEY, JSON.stringify({
+                  active: true,
+                  plan: sub.plan || 'pro_tool',
+                  expiry: (sub.expiresAt || '').slice(0, 10),
+                  token: sub.token,
+                  code: sub.code || '',
+                  email: data.email,
+                  prodId: prod,
+                  verifiedAt: Date.now()
+                }));
+              }
+              routeProduct(prod);
               return;
             }
-            btn.disabled = true;
-            btn.textContent = 'Signing in...';
-            fetch(API_BASE + '/api/auth/google', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ token: resp.credential })
-            }).then(function(r){ return r.json(); }).then(function(data){
-              btn.disabled = false;
-              btn.textContent = 'UNLOCK SUITE ACCESS';
-              if(data && data.valid){
-                storeData('mos_google_session', JSON.stringify({ session: data.session, email: data.email, name: data.name || '', ts: Date.now() }));
-                if(data.subscriptions && data.subscriptions.length > 0){
-                  var sub = data.subscriptions[0];
-                  var prod = Array.isArray(sub.products) ? sub.products[0] : (sub.products || 'all_access');
-                  if (sub.token) {
-                    storeData(SUB_KEY, JSON.stringify({
-                      active: true,
-                      plan: sub.plan || 'pro_tool',
-                      expiry: (sub.expiresAt || '').slice(0, 10),
-                      token: sub.token,
-                      code: sub.code || '',
-                      email: data.email,
-                      prodId: prod,
-                      verifiedAt: Date.now()
-                    }));
-                  }
-                  routeProduct(prod);
-                  return;
-                }
-                showError('Signed in as ' + data.email + '. Enter your purchased access code below to link it.');
-              } else {
-                showError('Google authentication failed. Please try again.');
-              }
-            }).catch(function(){
-              btn.disabled = false;
-              btn.textContent = 'UNLOCK SUITE ACCESS';
-              showError('Network error during Google sign-in.');
-            });
+            showError('Signed in as ' + data.email + '. No purchase is linked to this account yet. Enter your code to open it.');
+          } else {
+            showError('Google sign-in did not work. Try again, or enter your code.');
           }
-        });
-        
-        google.accounts.id.renderButton(host, { 
-          theme: 'filled_black', 
-          size: 'large', 
-          width: 320,
-          text: 'signin_with',
-          shape: 'rectangular',
-          logo_alignment: 'left'
+        }).catch(function(){
+          btn.disabled = false;
+          btn.textContent = LABEL;
+          showError('Google sign-in could not reach the server. Check your internet connection and try again.');
         });
       }
+    });
+    
+    google.accounts.id.renderButton(host, { 
+      theme: 'outline', 
+      size: 'large', 
+      width: Math.min(320, host.clientWidth || 320),
+      text: 'signin_with',
+      shape: 'rectangular',
+      logo_alignment: 'left'
+    });
+  }
 
-      initGsi();
-    })();
+  initGsi();
+})();
   </script>
+<script src="assets/js/shell.js"></script>
+<script src="assets/js/mos-consent.js"></script>
+<script src="assets/tracking.js"></script>
 </body>
 </html>

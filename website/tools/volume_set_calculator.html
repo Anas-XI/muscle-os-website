@@ -1,236 +1,178 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
+<meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client https://accounts.google.com https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style https://www.gstatic.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: https://*.googleusercontent.com https://accounts.google.com https://www.gstatic.com https://ssl.gstatic.com; frame-src 'self' https://accounts.google.com/gsi/ https://accounts.google.com; connect-src 'self' https://muscleos-access-control.muscleos.workers.dev https://accounts.google.com/gsi/ https://accounts.google.com; frame-ancestors 'self'; base-uri 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Volume & Set Calculator — Coach Anas Mo'men | Muscle OS</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
- <meta name="description" content="Training volume & set calculator by Coach Anas Mo'men. Calculate optimal sets per muscle group based on your experience level and goals.">
- <meta property="og:title" content="Volume & Set Calculator — Coach Anas Mo'men | Muscle OS">
- <meta property="og:description" content="Training volume & set calculator by Coach Anas Mo'men. Calculate optimal sets per muscle group based on your experience level and goals.">
- <meta property="og:image" content="https://muscleos.is-a.dev/assets/img/coach.jpg">
- <meta property="og:image:width" content="1200">
- <meta property="og:image:height" content="1200">
- <meta property="og:type" content="website">
- <meta property="og:url" content="https://muscleos.is-a.dev/tools/volume_set_calculator.html">
- <meta name="twitter:card" content="summary_large_image">
- <meta name="twitter:title" content="Volume & Set Calculator — Coach Anas Mo'men | Muscle OS">
- <meta name="twitter:description" content="Training volume & set calculator by Coach Anas Mo'men. Calculate optimal sets per muscle group based on your experience level and goals.">
- <meta name="twitter:image" content="https://muscleos.is-a.dev/assets/img/coach.jpg">
- <link rel="stylesheet" href="css/tokens.css">
- <link rel="stylesheet" href="../assets/css/mos-nav.css">
- <script src="../assets/js/mos_charts.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How many sets should I do? Free weekly sets calculator | Coach Anas Mo'men</title>
+<meta name="description" content="Free calculator for weekly sets per muscle, by experience, goal and training days. Shows a good range for 13 muscles. No sign-up.">
+<meta name="theme-color" content="#10222A">
+<link rel="canonical" href="https://anas-xi.github.io/muscle-os-website/tools/volume_set_calculator.html">
+<meta property="og:title" content="How many sets should I do? Free weekly sets calculator">
+<meta property="og:description" content="Free calculator for weekly sets per muscle, by experience, goal and training days. Shows a good range for 13 muscles. No sign-up.">
+<meta property="og:image" content="https://anas-xi.github.io/muscle-os-website/assets/photos/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://anas-xi.github.io/muscle-os-website/tools/volume_set_calculator.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/mos-consent.css">
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-body{font-family:var(--mos-font-body);background:var(--mos-bg);color:var(--mos-text);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:40px 16px;line-height:1.7}
-.container{width:100%;max-width:720px}
-.header{text-align:center;margin-bottom:28px}
-.header h1{font-family:var(--mos-font-display);font-size:2.4rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:1px;line-height:1.1}
-.header p{font-size:.84rem;color:var(--mos-text-muted);margin-top:4px;font-weight:400;letter-spacing:.4px}
-.card{background:var(--mos-card);border:1px solid var(--mos-border);border-radius:16px;padding:24px 22px}
-.section-header{font-family:var(--mos-font-display);font-size:1rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--accent);border-bottom:1px solid var(--mos-border-subtle);padding-bottom:6px;margin:20px 0 12px}
-.section-header:first-of-type{margin-top:0}
-.section-sub{font-size:.76rem;color:var(--mos-text-muted);font-weight:400;text-transform:none;letter-spacing:0;font-family:var(--mos-font-body)}
-.form-group{margin-bottom:14px}
-.form-group:last-of-type{margin-bottom:0}
-.form-group label{display:block;font-size:.74rem;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--mos-text-secondary);margin-bottom:6px}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.form-row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-input,select{width:100%;min-height:44px;padding:9px 11px;background:rgba(8, 9, 12,.6);border:1.5px solid var(--mos-border);border-radius:8px;color:var(--mos-text);font-family:var(--mos-font-mono);font-size:.86rem;outline:none;transition:border-color .2s}
-input:focus,select:focus{border-color:var(--accent)}
-select{font-family:'Inter',sans-serif;cursor:pointer;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7' viewBox='0 0 12 8'%3E%3Cpath fill='%23FAFAF8' opacity='0.5' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;padding-right:32px}
-select option{background:#161822;color:#FAFAF8}
-.tip{font-size:.6rem;color:var(--mos-text-muted, #8B95A7);margin-top:3px;font-style:italic}
-.btn-calc{width:100%;margin-top:20px;padding:14px 0;background:linear-gradient(135deg, #FFFFFF, #CBD5E1);color:#08090C;border:none;border-radius:10px;font-family:'Inter',sans-serif;font-size:1.05rem;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;cursor:pointer;transition:opacity .2s,transform .15s}
-.btn-calc:hover{opacity:.9}
-.btn-calc:active{transform:scale(.98)}
-.error{display:none;color:#E2E8F0;font-size:.75rem;text-align:center;margin-top:10px;font-weight:500}
-.results{display:none;margin-top:22px;animation:fadeSlideIn .45s ease-out}
-@keyframes fadeSlideIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-.results-card{background:#161822;border-radius:16px;border-top:3px solid #E2E8F0;padding:24px 22px}
-.results-title{font-family:'Inter',sans-serif;font-size:1rem;font-weight:600;color:#E2E8F0;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;text-align:center}
-.cal-section{text-align:center;margin-bottom:20px}
-.cal-label{font-size:.65rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--mos-text-muted, #8B95A7);font-weight:600}
-.cal-val{font-family:'Courier New',Courier,monospace;font-size:2.8rem;font-weight:700;color:#E2E8F0;line-height:1.1;margin-top:2px}
-.cal-unit{font-size:.8rem;color:var(--mos-text-muted, #8B95A7);font-weight:300}
-.muscle-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
-.muscle-card{padding:8px 10px;border-radius:8px;background:rgba(8, 9, 12,.4);display:flex;justify-content:space-between;align-items:center}
-.muscle-name{font-size:.75rem;font-weight:500;color:#FAFAF8}
-.muscle-name .priority{font-size:.55rem;text-transform:uppercase;letter-spacing:.5px;color:#E2E8F0;display:block;font-weight:600}
-.muscle-sets{font-family:'Courier New',Courier,monospace;font-size:.9rem;font-weight:700;color:#E2E8F0}
-.muscle-range{font-size:.6875rem;color:var(--mos-text-muted, #8B95A7)}
-.summary-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(250,250,248,.05);font-size:.74rem}
-.summary-row:last-child{border-bottom:none}
-.summary-row .lbl{color:var(--mos-text-muted, #8B95A7)}
-.summary-row .val{font-family:'Courier New',Courier,monospace;color:#FAFAF8;font-weight:600}
-.breakdown-title{font-family:'Inter',sans-serif;font-size:.8rem;font-weight:500;text-transform:uppercase;letter-spacing:.5px;color:#E2E8F0;margin:14px 0 8px}
-.bar-section{margin-top:16px}
-.bar-title{font-size:.75rem;text-transform:uppercase;letter-spacing:1.2px;color:var(--mos-text-muted, #8B95A7);margin-bottom:6px;font-weight:500}
-.bar-track{display:flex;height:20px;border-radius:6px;overflow:hidden}
-.bar-seg{display:flex;align-items:center;justify-content:center;font-family:'Inter',sans-serif;font-size:.6rem;font-weight:600;color:#08090C;transition:width .4s ease;min-width:24px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 2px}
-.vol-track{position:relative;align-self:center;height:14px;border-radius:4px;overflow:hidden;background:var(--mos-viz-dormant,#242938)}
-.vol-band{position:absolute;height:100%;background:var(--mos-viz-axis,#4A5266)}
-.vol-fill{position:absolute;left:0;top:4px;height:6px;border-radius:0 3px 3px 0;background:var(--mos-viz-heat-mid,#338CED)}
-.legend{display:flex;justify-content:center;gap:12px;margin-top:6px;flex-wrap:wrap}
-.legend-item{display:flex;align-items:center;gap:4px;font-size:.75rem;color:var(--mos-text-muted, #8B95A7);font-weight:500}
-.legend-dot{width:7px;height:7px;border-radius:2px}
-.rec-note{background:rgba(226,232,240,.08);border:1px solid rgba(226,232,240,.15);border-radius:8px;padding:10px 14px;margin-top:12px;font-size:.72rem;line-height:1.5;color:rgba(250,250,248,.6)}
-.concept-box{background:rgba(226,232,240,.08);border-left:3px solid #E2E8F0;border-radius:8px;padding:16px 20px;margin-bottom:20px;font-family:'Inter',sans-serif;font-size:.85rem;line-height:1.7;color:rgba(250,250,248,.85)}
-.concept-box strong{color:#E2E8F0}
-.concept-box .book-ref{display:block;margin-top:8px;font-size:.75rem;color:rgba(250,250,248,.5);font-style:italic;border-top:1px solid rgba(226,232,240,.15);padding-top:8px}
-.concept-box .book-ref a{color:#E2E8F0;font-weight:600;text-decoration:none}
-.upsell-box{background:#161822;border:1px solid rgba(226,232,240,.3);border-radius:12px;padding:24px;margin-top:24px;text-align:center}
-.upsell-box h3{font-family:'Inter',sans-serif;font-size:1.1rem;font-weight:700;color:#E2E8F0;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
-.upsell-box p{font-family:'Inter',sans-serif;font-size:.82rem;color:rgba(250,250,248,.7);line-height:1.6;margin-bottom:16px;max-width:480px;margin-left:auto;margin-right:auto}
-.upsell-cta{display:inline-block;background:linear-gradient(135deg, #FFFFFF, #CBD5E1);color:#08090C;font-family:'Inter',sans-serif;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;padding:12px 28px;border-radius:6px;text-decoration:none;transition:opacity .2s}
-.upsell-cta:hover{opacity:.85}
-.styled-table{width:100%;border-collapse:collapse;margin:12px 0;font-family:'Inter',sans-serif;font-size:.82rem}
-.styled-table thead{background:#E2E8F0;color:#08090C}
-.styled-table th{padding:10px 12px;text-align:left;font-weight:700;text-transform:uppercase;letter-spacing:.5px;font-size:.7rem}
-.styled-table td{padding:8px 12px;border-bottom:1px solid rgba(250,250,248,.08)}
-.styled-table tbody tr:nth-child(even){background:rgba(250,250,248,.02)}
-.styled-table tbody tr:hover{background:rgba(226,232,240,.05)}
-.mos-nav{position:sticky;top:0;z-index:999;background:rgba(8, 9, 12,.95);backdrop-filter:blur(8px);border-bottom:1px solid #262936;font-family:'Inter',sans-serif}
-.mos-nav-inner{max-width:1180px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between}
-.mos-brand{font-family:'Inter',sans-serif;font-weight:700;font-size:15px;letter-spacing:.5px;text-transform:uppercase;color:#fff;text-decoration:none}
-.mos-brand span{color:#E2E8F0}
-.mos-nav-links{display:flex;gap:20px;font-size:11px;font-weight:600;letter-spacing:.3px;text-transform:uppercase}
-.mos-nav-links a{color:#C7C9D0;text-decoration:none;transition:color .2s}
-.mos-nav-links a:hover{color:#E2E8F0}
-@media(max-width:600px){.mos-nav-links{gap:10px;font-size:9px}.mos-nav-inner{padding:8px 16px}.mos-brand{font-size:12px}}
-@media print{.mos-nav{display:none!important}.mos-footer{display:none!important}}
-.mos-footer{padding:20px 24px;background:#08090C;border-top:1px solid #262936;font-family:'Inter',sans-serif;text-align:center}
-.mos-footer-inner{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
-.mos-fbrand{font-family:'Inter',sans-serif;font-weight:700;font-size:13px;letter-spacing:.5px;text-transform:uppercase;color:#fff}
-.mos-fbrand span{color:#E2E8F0}
-.mos-fnav a{color:rgba(250,250,248,.5);text-decoration:none;margin:0 8px;font-size:11px;font-weight:500}
-.mos-fnav a:hover{color:#E2E8F0}
-.mos-fsocial a{color:#E2E8F0;text-decoration:none;margin:0 8px;font-size:11px}
-.mos-fcopy{font-size:10px;color:var(--mos-text-muted, #8B95A7);margin-top:6px}
-@media(max-width:600px){
- body{padding:24px 12px}
- .header h1{font-size:2rem}
- .card{padding:18px 14px}
- .form-row,.form-row-3{grid-template-columns:1fr}
- .muscle-grid{grid-template-columns:1fr}
- .cal-val{font-size:2.3rem}
-}
-#googleGate{position:fixed;inset:0;z-index:9999;background:#08090C;display:flex;align-items:center;justify-content:center;padding:20px;font-family:'Inter',sans-serif}#googleGate.gate-hidden{display:none!important}.gate-card{background:#161822;border:1px solid #262936;border-radius:16px;padding:36px 28px;max-width:420px;width:100%;text-align:center}.gate-card .gate-lock{font-size:36px;margin-bottom:10px}.gate-card h2{font-size:1.1rem;font-weight:600;color:#FAFAF8;margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px}.gate-card p{font-size:.75rem;color:var(--mos-text-muted, #8B95A7);margin-bottom:20px;line-height:1.6}.gate-error{display:none;font-size:.7rem;color:#f44336;margin-top:12px}
+  .calc { display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,.95fr); gap: 32px; align-items: start; }
+  .calc .result { position: sticky; top: 92px; }
+  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 20px; }
+  .pair > .field + .field { margin-top: 0; }
+  button.btn { font-weight: 700; }
+  .form-gap > * + *, .form-gap > .field + .field { margin-top: 20px; }
+  .more { border-top: 2px solid var(--rule); }
+  .more + .more { margin-top: 0; }
+  .more summary { min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 0; font-weight: 700; cursor: pointer; }
+  .more summary::-webkit-details-marker { display: none; }
+  .more summary::after { content: '+'; font-size: 1.5rem; font-weight: 500; }
+  .more[open] summary::after { content: '\2212'; }
+  .more > div { padding-bottom: 24px; }
+  .calc h2 { font-size: 1.35rem; }
+  .big { font-stretch: 118%; font-weight: 800; font-size: clamp(3rem, 8vw, 4.4rem); line-height: 1; letter-spacing: -.03em; }
+  .tool-head { padding-block: clamp(32px, 5vw, 64px) clamp(24px, 3vw, 40px); }
+  .tool-head .lead { margin-top: 14px; }
+  .tool-body { padding-bottom: var(--gap-band); }
+  @media (max-width: 860px) { .calc { grid-template-columns: minmax(0,1fr); } .calc .result { position: static; } }
+  .calc .big { margin-inline-end: 6px; }
+  @media (min-width: 861px) { #volForm { position: sticky; top: 92px; } }
+  .muscle-pick { display: grid; grid-template-columns: minmax(0,1fr) auto auto; align-items: center; gap: 8px; padding: 6px 0; border-top: 1px solid var(--rule); }
+  .muscle-pick label { position: relative; cursor: pointer; }
+  .muscle-pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .muscle-pick label span { display: grid; place-items: center; min-height: 44px; min-width: 64px; border: 2px solid var(--rule); border-radius: 6px; font-weight: 700; }
+  .muscle-pick input:checked + span { background: var(--iron); border-color: var(--iron); color: var(--white); }
+  .muscle-pick input:focus-visible + span { outline: 3px solid var(--iron); outline-offset: 2px; }
+  .days { display: grid; grid-template-columns: repeat(auto-fit, minmax(68px, 1fr)); gap: 8px; margin-top: 10px; }
+  .days li { padding: 10px; border-radius: 6px; background: var(--chalk); }
+  .days span { display: block; font-size: .92rem; color: var(--steel); }
+  .days strong { font-size: 1.2rem; }
+  .muscles li { padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  .muscles li:last-child { border-bottom: 0; }
+  .muscle-top { display: flex; justify-content: space-between; gap: 12px; }
+  .muscle-top .num { white-space: nowrap; }
+  .vol-track { position: relative; height: 12px; margin-top: 8px; border-radius: 6px; background: var(--rule); overflow: hidden; }
+  .vol-band { position: absolute; inset-block: 0; background: var(--plate); }
+  .vol-fill { position: absolute; left: 0; top: 4px; height: 4px; background: var(--iron); }
 </style>
-<script async defer src="https://accounts.google.com/gsi/client"></script>
 </head>
-<body>
-<div id="googleGate">
- <div class="gate-card">
- <div class="gate-lock">&#128274;</div>
- <h2>Sign In Required</h2>
- <p>Sign in with Google to access this tool. A free Muscle OS account is required.</p>
- <div id="googleSignIn"></div>
- <p class="gate-error" id="gateError"></p>
- </div>
-</div>
-<nav class="mos-nav"><div class="mos-nav-inner"><a href="../index.html" class="mos-brand">ANAS MO'MEN <span>COACHING</span></a><div class="mos-nav-links"><a href="../index.html">Home</a><a href="../tools/">Tools</a><a href="../guides/">Guides</a><a href="../books/">Books</a><a href="../index.html#packages">Coaching</a></div></div></nav>
-<div class="container">
- <div class="header">
- <h1>Volume & Set Calculator</h1>
- <p>Find your optimal weekly sets per muscle group</p>
- </div>
- <div class="concept-box">
- <strong>What is Training Volume?</strong> Training volume — measured as the number of hard sets per muscle group per week — is the primary driver of muscle hypertrophy. Research shows each muscle group has a Minimum Effective Volume (MEV), a Maximum Adaptive Volume (MAV), and a Maximum Recoverable Volume (MRV). Getting these right prevents both under-training and overtraining.
- <span class="book-ref">This concept is covered in depth in the <a href="../books/muscle_os_training_book.html">Training &amp; Programming Book</a> (27 chapters, 43 references).</span>
- </div>
- <div class="card" id="formCard">
- <div class="section-header">Your Profile</div>
- <div class="form-row">
- <div class="form-group">
- <label>Training Age</label>
- <select id="trainingAge">
- <option value="novice">Novice (under 1 year)</option>
- <option value="intermediate" selected>Intermediate (1–3 years)</option>
- <option value="advanced">Advanced (3+ years)</option>
- </select>
- </div>
- <div class="form-group">
- <label>Primary Goal</label>
- <select id="goal">
- <option value="hypertrophy" selected>Hypertrophy (muscle size)</option>
- <option value="strength">Strength (max force)</option>
- <option value="both">Both (balanced)</option>
- </select>
- </div>
- </div>
- <div class="form-group">
- <label>Days Per Week Available to Train</label>
- <select id="daysPerWeek">
- <option value="1">1</option>
- <option value="2">2</option>
- <option value="3">3</option>
- <option value="4" selected>4</option>
- <option value="5">5</option>
- <option value="6">6</option>
- <option value="7">7</option>
- </select>
- </div>
+<body class="site">
+<a class="skip" href="#main">Skip to content</a>
 
- <div class="section-header">Muscle Priority <span class="section-sub">— mark each as Focus or Maintenance</span></div>
- <p style="font-size:.62rem;color:var(--mos-text-muted, #8B95A7);margin-bottom:10px;line-height:1.4;">Focus muscles get MEV–MAV range. Maintenance muscles get reduced volume near MEV.</p>
- <div id="priorityGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+<!-- SITE HEADER: same on every page, only the ../ depth and aria-current change -->
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Anas Mo'men</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html#coaching">Coaching</a>
+      <a href="../app.html">App</a>
+      <a href="../books/index.html">Books</a>
+      <a href="../tools/index.html" aria-current="page">Free tools</a>
+    </nav>
+    <a class="login" href="../portal.html">Log in</a>
+    <a class="btn btn-line btn-sm" href="https://wa.me/201040796017?text=Hi%20Coach%20Anas%2C%20I%20want%20to%20apply%20for%201-on-1%20coaching." target="_blank" rel="noopener noreferrer">Apply for coaching</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteMenu">Menu</button>
+  </div>
+  <div class="site-menu" id="siteMenu">
+    <a href="../index.html#coaching">Coaching</a>
+    <a href="../app.html">App</a>
+    <a href="../books/index.html">Books</a>
+    <a href="../tools/index.html" aria-current="page">Free tools</a>
+    <a href="../guides/index.html">Free guides</a>
+    <a href="../portal.html">Log in</a>
+    <a class="btn btn-primary btn-lg" href="https://wa.me/201040796017?text=Hi%20Coach%20Anas%2C%20I%20want%20to%20apply%20for%201-on-1%20coaching." target="_blank" rel="noopener noreferrer">Apply for coaching</a>
+  </div>
+</header>
 
- </div>
+<main id="main">
+<section class="tool-head"><div class="wrap">
+  <h1>How many sets should I do?</h1>
+  <p class="lead">Hard sets a week for each muscle, based on your experience, your goal and your days.</p>
+</div></section>
+<section class="tool-body"><div class="wrap calc">
+  <form class="panel form-gap" id="volForm" novalidate>
+    <h2>About your training</h2>
+    <div class="field"><label for="trainingAge">How long have you trained?</label><select id="trainingAge"><option value="novice">Less than 1 year</option><option value="intermediate" selected>1 to 3 years</option><option value="advanced">More than 3 years</option></select></div>
+    <div class="pair">
+      <div class="field"><label for="goal">Your goal</label><select id="goal"><option value="hypertrophy" selected>Bigger muscles</option><option value="strength">Strength</option><option value="both">Both</option></select></div>
+      <div class="field"><label for="daysPerWeek">Training days a week</label><select id="daysPerWeek"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></div>
+    </div>
+    <details class="more" id="pickBox"><summary>Choose which muscles to focus on</summary>
+      <div class="stack"><p>Grow gives a muscle its full sets. Keep gives it about half, enough to hold what you have.</p><div id="priorityGrid"></div></div>
+    </details>
+    <p id="errorMsg" class="error" role="alert" style="display:none">Set at least one muscle to Grow.</p>
+    <button type="submit" id="calcBtn" class="btn btn-primary btn-lg btn-block" data-main-cta>Show my sets</button>
+  </form>
+  <section id="resultsSection" class="panel panel-line result-long form-gap" style="display:none">
+    <div><h2>Your week</h2><p><span class="big num" id="totalSets"></span> sets in total</p><p class="muted" id="volBreakdown"></p></div>
+    <div><h3>Sets per training day</h3><ul id="sessionBar" class="days"></ul></div>
+    <p class="notice" id="recNote"></p>
+    <div><h3>Sets per muscle</h3>
+      <p class="small muted">Dark bar: do this many. Yellow: the good range. End of the line: the most you can recover from.</p>
+      <ul id="muscleResults" class="muscles"></ul></div>
+  </section>
+</div></section>
+<section class="band band-white"><div class="wrap split">
+  <div class="stack"><h2>What to do next</h2>
+    <p>Pick exercises that add up to these sets, then add a little weight or a rep when you can. The free chapter of my training book explains what makes a muscle grow.</p>
+    <p class="actions"><a class="btn btn-dark" href="../books/sample_training.html">Read the free training chapter</a></p>
+    <p>Want your sets counted for you? <a class="link" href="../app.html">See the app</a></p>
+    <p class="muted">Want me to write your program? <a href="../index.html#coaching">Read about coaching</a></p>
+  </div>
+  <div class="faq">
+    <details open><summary>What counts as a set?</summary><p>A hard working set, close to failure. Warm-up sets do not count.</p></details>
+    <details><summary>Where do the numbers come from?</summary><p>Each muscle has three points: the fewest weekly sets that make it grow (called MEV), the range where it grows best (MAV) and the most it can recover from (MRV). The recommended number is the middle between the first two.</p></details>
+    <details><summary>Should I start at the full number?</summary><p>If you do far fewer sets now, build up over a few weeks. If your joints hurt or your lifts drop, do fewer.</p></details>
+  </div>
+</div></section>
+</main>
 
- <div class="error" id="errorMsg">Select at least one Focus muscle group.</div>
- <button class="btn-calc" id="calcBtn">Calculate My Volume</button>
- </div>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div class="stack">
+        <a class="brand" href="../index.html">Anas Mo'men</a>
+        <p>Strength and muscle coaching, the Muscle OS app and books.</p>
+        <p><a href="https://wa.me/201040796017" target="_blank" rel="noopener noreferrer">WhatsApp</a> &nbsp; <a href="https://instagram.com/anas_moamen1" target="_blank" rel="noopener noreferrer">Instagram</a></p>
+      </div>
+      <div><h3>Train</h3><ul>
+        <li><a href="../index.html#coaching">Coaching</a></li><li><a href="../app.html">Muscle OS app</a></li><li><a href="../books/index.html">Books</a></li><li><a href="../order.html">Order</a></li></ul></div>
+      <div><h3>Free</h3><ul>
+        <li><a href="../tools/index.html">Calculators</a></li><li><a href="../guides/index.html">Guides</a></li><li><a href="../books/muscle_os_sample.html">Book sample</a></li><li><a href="../knowledge-hub/index.html">Knowledge hub</a></li></ul></div>
+      <div><h3>Your account</h3><ul>
+        <li><a href="../portal.html">Log in</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li><li><a href="../refund.html">Refunds</a></li></ul></div>
+    </div>
+    <div class="legal">
+      <p>For education, not medical advice. Talk to a doctor before you change your training or diet if you have a health condition.</p>
+      <button type="button" onclick="openMosCookiePreferences()">Cookie options</button>
+      <span>&copy; 2026 Anas Mo'men</span>
+    </div>
+  </div>
+</footer>
 
- <div class="results" id="resultsSection">
- <div class="results-card">
- <div class="results-title">Weekly Set Recommendations</div>
- <div class="cal-section">
- <div class="cal-label">Total Weekly Working Sets</div>
- <div class="cal-val" id="totalSets">0</div>
- <div class="cal-unit">sets / week</div>
- </div>
- <div class="muscle-grid" id="muscleResults"></div>
- <div class="legend" style="margin:0 0 16px">
- <span class="legend-item"><span class="legend-dot" style="background:var(--mos-viz-heat-mid,#338CED)"></span>Recommended sets</span>
- <span class="legend-item"><span class="legend-dot" style="background:var(--mos-viz-axis,#4A5266)"></span>MEV to MAV range</span>
- <span class="legend-item">End of bar = MRV</span>
- </div>
- <div id="volBreakdown"></div>
- <div class="bar-section">
- <div class="bar-title">Average Sets per Session</div>
- <div class="bar-track" id="sessionBar"></div>
- </div>
- <div class="rec-note" id="recNote"></div>
- </div>
- </div>
-</div>
-<div class="upsell-box">
- <h3>Want the full picture?</h3>
- <p>This free calculator gives you a snapshot. The full Training &amp; Programming Book covers progressive overload, periodisation, exercise selection, fatigue management, and autoregulation across 27 chapters with 43 scientific references.</p>
- <a class="upsell-cta" href="../books/muscle_os_training_book.html">Get the Full Book &rarr;</a>
-</div>
-<footer class="mos-footer"><div class="mos-footer-inner"><div class="mos-fbrand">ANAS MO'MEN <span>COACHING</span></div><div class="mos-fnav"><a href="../index.html">Home</a><a href="../tools/">Tools</a><a href="../guides/">Guides</a><a href="../books/">Books</a></div><div class="mos-fsocial"><a href="https://wa.me/201040796017">WhatsApp</a><a href="https://instagram.com/anas_moamen1">Instagram</a></div></div><div class="mos-fcopy">muscleos.coach — Coach Anas Mo'men</div></footer>
-
+<script src="../assets/js/shell.js"></script>
 <script>
 (function(){
  const MUSCLES = [
  {id:'chest', name:'Chest'},
- {id:'back_lat', name:'Back (Lats)'},
- {id:'back_upper', name:'Back (Upper/Mid)'},
- {id:'shoulders', name:'Shoulders (Delts)'},
- {id:'quads', name:'Quads (Front Thigh)'},
+ {id:'back_lat', name:'Back (lats)'},
+ {id:'back_upper', name:'Back (upper and middle)'},
+ {id:'shoulders', name:'Shoulders'},
+ {id:'quads', name:'Quads (front of thigh)'},
  {id:'hamstrings', name:'Hamstrings'},
  {id:'glutes', name:'Glutes'},
  {id:'biceps', name:'Biceps'},
  {id:'triceps', name:'Triceps'},
  {id:'calves', name:'Calves'},
- {id:'abs', name:'Abs / Core'},
+ {id:'abs', name:'Abs'},
  {id:'traps', name:'Traps'},
  {id:'forearms', name:'Forearms'}
  ];
@@ -304,10 +246,10 @@ select option{background:#161822;color:#FAFAF8}
  const grid = document.getElementById('priorityGrid');
  MUSCLES.forEach(m => {
  const div = document.createElement('div');
- div.style.cssText = 'display:flex;align-items:center;gap:6px;padding:5px 8px;background:rgba(8, 9, 12,.4);border-radius:6px;';
- div.innerHTML = '<span style="flex:1;font-size:.68rem;color:#FAFAF8;font-weight:500;">'+m.name+'</span>' +
- '<label style="font-size:.55rem;color:var(--mos-text-muted, #8B95A7);cursor:pointer;display:flex;align-items:center;gap:2px;"><input type="radio" name="p_'+m.id+'" value="focus" checked style="accent-color:#E2E8F0;width:auto;margin:0;">Focus</label>' +
- '<label style="font-size:.55rem;color:var(--mos-text-muted, #8B95A7);cursor:pointer;display:flex;align-items:center;gap:2px;"><input type="radio" name="p_'+m.id+'" value="maintenance" style="accent-color:#E2E8F0;width:auto;margin:0;">Maint</label>';
+ div.className = 'muscle-pick'; div.setAttribute('role','radiogroup'); div.setAttribute('aria-label', m.name);
+ div.innerHTML = '<span>'+m.name+'</span>' +
+ '<label><input type="radio" name="p_'+m.id+'" value="focus" checked><span>Grow</span></label>' +
+ '<label><input type="radio" name="p_'+m.id+'" value="maintenance"><span>Keep</span></label>';
  grid.appendChild(div);
  });
 
@@ -351,14 +293,11 @@ select option{background:#161822;color:#FAFAF8}
     const barPct = Math.min(100, (rec / mrv) * 100);
     const mevPct = Math.round((mev / mrv) * 100);
     const mavPct = Math.round((mav / mrv) * 100);
-    resultsHtml += '<div class="muscle-card">' +
-      '<div><span class="muscle-name">'+m.name+' <span class="priority">'+(priority==='focus'?'FOCUS':'MAINT')+'</span></span></div>' +
-      '<div style="text-align:right"><span class="muscle-sets">'+rec+' sets</span> <span class="muscle-range">(Target: '+mev+'–'+mav+')</span></div>' +
-    '</div>' +
-    '<div class="vol-track" role="img" aria-label="'+m.name+': '+rec+' sets recommended, MEV '+mev+', MAV '+mav+', MRV '+mrv+'" title="MEV '+mev+' · MAV '+mav+' · MRV '+mrv+' sets">' +
+    resultsHtml += '<li><div class="muscle-top"><span><strong>'+m.name+'</strong>'+(priority==='focus'?'':' <span class="muted">keep</span>')+'</span>' +
+      '<span class="num"><strong class="muscle-sets">'+rec+' sets</strong> <span class="muscle-range muted">'+mev+' to '+mav+'</span></span></div>' +
+      '<div class="vol-track" role="img" aria-label="Do '+rec+' sets. Good range '+mev+' to '+mav+', most you can recover from '+mrv+'.">' +
       '<div class="vol-band" style="left:'+mevPct+'%;width:'+(mavPct-mevPct)+'%"></div>' +
-      '<div class="vol-fill" style="width:'+barPct+'%"></div>' +
-    '</div>';
+      '<div class="vol-fill" style="width:'+barPct+'%"></div></div></li>';
   });
 
   document.getElementById('muscleResults').innerHTML = resultsHtml;
@@ -367,48 +306,43 @@ select option{background:#161822;color:#FAFAF8}
   // Breakdown by priority
   const totalFocus = muscleData.filter(m => m.priority === 'focus').reduce((s,m) => s + m.rec, 0);
   const totalMaint = muscleData.filter(m => m.priority === 'maintenance').reduce((s,m) => s + m.rec, 0);
-  document.getElementById('volBreakdown').innerHTML =
-    '<div class="breakdown-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;">' +
-      '<div class="break-item" style="background:#08090C;border:1px solid #262936;border-radius:8px;padding:10px;text-align:center;"><div style="font-size:0.6rem;color:var(--mos-text-muted, #8B95A7);">FOCUS VOLUME</div><div style="font-size:1.1rem;font-weight:700;color:#E2E8F0;">'+totalFocus+' sets</div></div>' +
-      '<div class="break-item" style="background:#08090C;border:1px solid #262936;border-radius:8px;padding:10px;text-align:center;"><div style="font-size:0.6rem;color:var(--mos-text-muted, #8B95A7);">MAINTENANCE VOLUME</div><div style="font-size:1.1rem;font-weight:700;color:rgba(250,250,248,0.7);">'+totalMaint+' sets</div></div>' +
-    '</div>';
+  document.getElementById('volBreakdown').innerHTML = totalFocus+' for muscles you want to grow, '+totalMaint+' for muscles you want to keep.';
+  document.getElementById('volBreakdown').hidden = totalMaint === 0;
 
   // Per session bar
   const avgPerDay = Math.round(totalSets / days);
   let barHtml = '';
   for(let i=0; i<days; i++){
-    barHtml += '<div class="bar-seg" style="flex:1;background:rgba(226,232,240,0.7);margin:0 2px;height:24px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:0.6875rem;font-weight:700;color:#08090C;">D'+(i+1)+': ~'+avgPerDay+'</div>';
+    barHtml += '<li><span>Day '+(i+1)+'</span> <strong class="num">~'+avgPerDay+'</strong></li>';
   }
   document.getElementById('sessionBar').innerHTML = barHtml;
 
-  const setGoal = goal === 'hypertrophy' ? 'hypertrophy' : (goal === 'strength' ? 'strength' : 'balanced');
-  let note = 'Training age: <strong>'+level+'</strong> · Goal: <strong>'+setGoal+'</strong> · Days/week: <strong>'+days+'</strong> · Focus Volume: <strong>'+totalFocus+'</strong> sets. ';
+  let note = '';
   if(level === 'novice'){
-    note += 'As a novice, you will respond to almost any volume within range. Start at the lower end of your MEV–MAV range and add sets only when progress stalls for 2+ weeks.';
+    note += 'In your first year almost any number in the range works. Start near the low end and add sets only when you stop getting stronger for 2 weeks or more.';
   } else if(level === 'intermediate'){
-    note += 'As an intermediate, your MEV is higher and your MRV is a real constraint. Stay within the recommended sweet spot (midpoint). If recovery suffers, reduce volume before reducing intensity.';
+    note += 'Stay near the recommended number. If you are not recovering, cut sets before you cut weight.';
   } else {
-    note += 'As an advanced lifter, you need substantial volume to drive progress and substantial recovery to manage it. Consider a weekly undulating volume pattern: higher volume early in the week, lower volume before rest days.';
+    note += 'You need a lot of sets to keep growing and a lot of rest to handle them. Try doing more sets early in the week and fewer before your rest days.';
   }
   if(totalSets > 25 && days <= 3){
-    note += ' With '+days+' days/week and '+totalSets+' total sets, each session will be long. Consider spreading to 4+ days or reducing maintenance volume.';
+    note += ' With '+days+(days === 1 ? ' day' : ' days')+' a week and '+totalSets+' sets, each session will be long. Train 4 days or more, or switch some muscles to Keep.';
   }
-  document.getElementById('recNote').innerHTML = note;
+  document.getElementById('recNote').textContent = note;
 
   res.style.display = 'block';
   if(shouldScroll) res.scrollIntoView({behavior:'smooth',block:'start'});
   }
 
-  document.getElementById('calcBtn').addEventListener('click', function(){
-    calculateVolume(true);
-  });
+  const form = document.getElementById('volForm');
+  form.addEventListener('submit', function(e){ e.preventDefault(); calculateVolume(true); });
+  form.addEventListener('change', function(){ calculateVolume(false); });
 
-  // Hick's Law: Instant visual feedback with smart defaults (no blank initial screen)
+  // Show a result straight away from the default answers
   calculateVolume(false);
 })();
 </script>
-<script src="../assets/js/access-control.js"></script>
-<script src="../js/auth.js"></script>
-<script src="../assets/js/mos-nav.js"></script>
+<script src="../assets/js/mos-consent.js"></script>
+<script src="../assets/tracking.js"></script>
 </body>
 </html>

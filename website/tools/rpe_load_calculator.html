@@ -1,166 +1,194 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
+<meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client https://accounts.google.com https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style https://www.gstatic.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: https://*.googleusercontent.com https://accounts.google.com https://www.gstatic.com https://ssl.gstatic.com; frame-src 'self' https://accounts.google.com/gsi/ https://accounts.google.com; connect-src 'self' https://muscleos-access-control.muscleos.workers.dev https://accounts.google.com/gsi/ https://accounts.google.com; frame-ancestors 'self'; base-uri 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RPE Load Calculator — Coach Anas Mo'men | Muscle OS</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
- <meta name="description" content="RPE load calculator by Coach Anas Mo'men. Convert between RPE, percentages, and estimated 1RM for precise training intensity.">
- <meta property="og:title" content="RPE Load Calculator — Coach Anas Mo'men | Muscle OS">
- <meta property="og:description" content="RPE load calculator by Coach Anas Mo'men. Convert between RPE, percentages, and estimated 1RM for precise training intensity.">
- <meta property="og:image" content="https://muscleos.is-a.dev/assets/img/coach.jpg">
- <meta property="og:image:width" content="1200">
- <meta property="og:image:height" content="1200">
- <meta property="og:type" content="website">
- <meta property="og:url" content="https://muscleos.is-a.dev/tools/rpe_load_calculator.html">
- <meta name="twitter:card" content="summary_large_image">
- <meta name="twitter:title" content="RPE Load Calculator — Coach Anas Mo'men | Muscle OS">
- <meta name="twitter:description" content="RPE load calculator by Coach Anas Mo'men. Convert between RPE, percentages, and estimated 1RM for precise training intensity.">
- <meta name="twitter:image" content="https://muscleos.is-a.dev/assets/img/coach.jpg">
- <link rel="stylesheet" href="css/tokens.css">
- <link rel="stylesheet" href="../assets/css/mos-nav.css">
- <script src="../assets/js/mos_charts.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What weight goes on the bar? Free training weight calculator | Coach Anas Mo'men</title>
+<meta name="description" content="Put in one recent set and get the weight for your next one. Free workout log with a suggested weight for every exercise. No sign-up.">
+<meta name="theme-color" content="#10222A">
+<link rel="canonical" href="https://anas-xi.github.io/muscle-os-website/tools/rpe_load_calculator.html">
+<meta property="og:title" content="What weight goes on the bar? Free training weight calculator">
+<meta property="og:description" content="Put in one recent set and get the weight for your next one. Free workout log with a suggested weight for every exercise. No sign-up.">
+<meta property="og:image" content="https://anas-xi.github.io/muscle-os-website/assets/photos/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://anas-xi.github.io/muscle-os-website/tools/rpe_load_calculator.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/mos-consent.css">
 <link rel="stylesheet" href="css/rpe-calc.css">
-<script async defer src="https://accounts.google.com/gsi/client"></script>
+<style>
+  .calc { display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,.95fr); gap: 32px; align-items: start; }
+  .calc .result { position: sticky; top: 92px; }
+  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 20px; }
+  .pair > .field + .field { margin-top: 0; }
+  button.btn { font-weight: 700; }
+  .form-gap > * + *, .form-gap > .field + .field { margin-top: 20px; }
+  .more { border-top: 2px solid var(--rule); }
+  .more + .more { margin-top: 0; }
+  .more summary { min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 0; font-weight: 700; cursor: pointer; }
+  .more summary::-webkit-details-marker { display: none; }
+  .more summary::after { content: '+'; font-size: 1.5rem; font-weight: 500; }
+  .more[open] summary::after { content: '\2212'; }
+  .more > div { padding-bottom: 24px; }
+  .calc h2 { font-size: 1.35rem; }
+  .big { font-stretch: 118%; font-weight: 800; font-size: clamp(3rem, 8vw, 4.4rem); line-height: 1; letter-spacing: -.03em; }
+  .tool-head { padding-block: clamp(32px, 5vw, 64px) clamp(24px, 3vw, 40px); }
+  .tool-head .lead { margin-top: 14px; }
+  .tool-body { padding-bottom: var(--gap-band); }
+  @media (max-width: 860px) { .calc { grid-template-columns: minmax(0,1fr); } .calc .result { position: static; } }
+  .result > * + * { margin-top: 14px; }
+</style>
 </head>
-<body>
-<div id="googleGate">
- <div class="gate-card">
- <div class="gate-lock">&#128274;</div>
- <h2>Sign In Required</h2>
- <p>Sign in with Google to access this tool. A free Muscle OS account is required.</p>
- <div id="googleSignIn"></div>
- <p class="gate-error" id="gateError"></p>
- </div>
-</div>
-<nav class="mos-nav"><div class="mos-nav-inner"><a href="../index.html" class="mos-brand">ANAS MO'MEN <span>COACHING</span></a><div class="mos-nav-links"><a href="../index.html">Home</a><a href="../tools/">Tools</a><a href="../guides/">Guides</a><a href="../books/">Books</a><a href="../index.html#packages">Coaching</a></div></div></nav>
-<div class="container">
- <div class="header">
- <h1>RPE Load Calculator</h1>
- <p>Autoregulated load suggestions · e1RM tracking · Safety layer · Weekly volume dashboard</p>
- <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">
-  <a href="../app.html" style="padding:6px 11px;border-radius:8px;border:1px solid rgba(226,232,240,.3);color:#E2E8F0;font-size:.72rem;font-weight:600;text-decoration:none;">📱 Muscle OS Mobile App &rarr;</a>
-  <a href="../books/sample_training.html" style="padding:6px 11px;border-radius:8px;border:1px solid rgba(16,185,129,.3);color:#10B981;font-size:.72rem;font-weight:600;text-decoration:none;">📖 Free Training Book Sample &rarr;</a>
- </div>
- </div>
+<body class="site">
+<a class="skip" href="#main">Skip to content</a>
 
- <div class="concept-box">
- <strong>What is RPE?</strong> RPE (Rate of Perceived Exertion) is an autoregulation tool that measures how hard a set feels on a 1–10 scale. Combined with the Reps in Reserve (RIR) model, RPE-based training lets you adjust load daily based on how you actually perform — not how you planned to perform weeks ago. It is the most practical way to apply autoregulation to your training.
- <span class="book-ref">This concept is covered in depth in the <a href="../books/muscle_os_training_book.html">Training &amp; Programming Book</a> (27 chapters, 43 references).</span>
- </div>
+<!-- SITE HEADER: same on every page, only the ../ depth and aria-current change -->
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Anas Mo'men</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html#coaching">Coaching</a>
+      <a href="../app.html">App</a>
+      <a href="../books/index.html">Books</a>
+      <a href="../tools/index.html" aria-current="page">Free tools</a>
+    </nav>
+    <a class="login" href="../portal.html">Log in</a>
+    <a class="btn btn-line btn-sm" href="https://wa.me/201040796017?text=Hi%20Coach%20Anas%2C%20I%20want%20to%20apply%20for%201-on-1%20coaching." target="_blank" rel="noopener noreferrer">Apply for coaching</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteMenu">Menu</button>
+  </div>
+  <div class="site-menu" id="siteMenu">
+    <a href="../index.html#coaching">Coaching</a>
+    <a href="../app.html">App</a>
+    <a href="../books/index.html">Books</a>
+    <a href="../tools/index.html" aria-current="page">Free tools</a>
+    <a href="../guides/index.html">Free guides</a>
+    <a href="../portal.html">Log in</a>
+    <a class="btn btn-primary btn-lg" href="https://wa.me/201040796017?text=Hi%20Coach%20Anas%2C%20I%20want%20to%20apply%20for%201-on-1%20coaching." target="_blank" rel="noopener noreferrer">Apply for coaching</a>
+  </div>
+</header>
 
- <div class="stepper" id="stepper">
- <div class="step active" data-step="1"><span class="num">1</span>Session</div>
- <div class="step" data-step="2"><span class="num">2</span>Volume</div>
- <div class="step" data-step="3"><span class="num">3</span>Train</div>
- </div>
+<main id="main">
+<section class="tool-head"><div class="wrap">
+  <h1>What weight goes on the bar?</h1>
+  <p class="lead">Put in one recent set and get the weight for your next one. Then log your workouts below and get a weight for every exercise.</p>
+</div></section>
+<section class="tool-body"><div class="wrap calc">
+  <form class="panel form-gap" id="quickForm" novalidate>
+    <h2>A set you did lately</h2>
+    <div class="pair"><div class="field"><label for="qWeight">Weight (kg)</label><input type="number" id="qWeight" inputmode="decimal" min="1" step="any" value="60"></div>
+    <div class="field"><label for="qReps">Reps</label><input type="number" id="qReps" inputmode="numeric" min="1" step="1" value="8"></div></div>
+    <div class="field"><label for="qEffort">How hard was it, from 6 to 10?</label><select id="qEffort"><option value="10">10, no reps left</option><option value="9">9, one more rep</option><option value="8" selected>8, two more reps</option><option value="7">7, three more reps</option><option value="6">6, four more reps</option></select></div>
+    <h2>The set you want to do</h2>
+    <div class="pair"><div class="field"><label for="qWant">Reps</label><input type="number" id="qWant" inputmode="numeric" min="1" step="1" value="5"></div>
+    <div class="field"><label for="qTarget">How hard?</label><select id="qTarget"><option value="10">10, no reps left</option><option value="9">9, one more rep</option><option value="8" selected>8, two more reps</option><option value="7">7, three more reps</option><option value="6">6, four more reps</option></select></div></div>
+    <p class="error" id="quickErr" role="alert" hidden>Fill in the weight and both rep boxes with numbers above 0.</p>
+  </form>
+  <div class="panel panel-line result" aria-live="polite">
+    <h2>Put this on the bar</h2>
+    <div id="quickOut"><p class="big num" id="quickKg"></p><p id="quickNote"></p></div>
+    <p class="muted small">Rounded to the nearest 2.5 kg. It is an estimate, so warm up first and go lighter if it feels heavier than it should.</p>
+  </div>
+</div></section>
 
- <!-- Step 1: Session Selector -->
- <div class="step-content active" id="step1">
- <div class="card">
- <div class="section-header">Training Profile</div>
- <div id="sessionProfile" class="recap-box" style="display:none"></div>
- <div class="form-group" style="margin-bottom:14px">
- <label>Select Your Split</label>
- <select id="splitSelect"><option value="" disabled selected>Select a split...</option></select>
- </div>
- <div class="form-group" style="margin-bottom:14px">
- <label>Training Age</label>
- <select id="taSelect"><option value="novice">Novice (under 1 year)</option><option value="intermediate" selected>Intermediate (1–3 years)</option><option value="advanced">Advanced (3+ years)</option></select>
- </div>
- <div class="form-group" style="margin-bottom:14px">
- <label>Primary Goal</label>
- <select id="goalSelect"><option value="hypertrophy" selected>Hypertrophy</option><option value="strength">Strength</option><option value="both">Balanced</option></select>
- </div>
+<section class="band band-white" id="log"><div class="wrap wrap-narrow">
+  <div class="stack"><h2>Log your workout</h2>
+  <p>Pick your split and log each set. Next time you get a weight for every exercise, with a warning when a jump is too big. Everything is saved in this browser only.</p></div>
+  <div class="stepper" id="stepper" role="group" aria-label="Workout log">
+    <button type="button" class="step active" data-step="1" aria-current="step">My session</button>
+    <button type="button" class="step" data-step="3">Weights and sets</button>
+    <button type="button" class="step" data-step="2">My week</button>
+  </div>
 
- <div class="section-header">Select Session</div>
- <div id="dayTabContainer"><p style="font-size:.65rem;color:var(--mos-text-muted, #8B95A7);padding:8px 0">Select a split above to see available sessions.</p></div>
+  <div class="step-content form-gap active" id="step1">
+    <div id="sessionProfile" class="notice" style="display:none"></div>
+    <div class="field"><label for="splitSelect">Your split</label><select id="splitSelect"></select><span class="hint">Not sure? <a href="split_selector_quiz.html">Take the split quiz</a></span></div>
+    <div class="pair">
+      <div class="field"><label for="taSelect">How long have you trained?</label><select id="taSelect"><option value="novice">Less than 1 year</option><option value="intermediate" selected>1 to 3 years</option><option value="advanced">More than 3 years</option></select></div>
+      <div class="field"><label for="goalSelect">Your goal</label><select id="goalSelect"><option value="hypertrophy" selected>Bigger muscles</option><option value="strength">Strength</option><option value="both">Both</option></select></div>
+    </div>
+    <div><h3>Which day is it today?</h3><div id="dayTabContainer"></div><p id="sessionNoData" style="display:none">Pick a split to see its days.</p></div>
+    <p class="actions"><button type="button" class="btn btn-primary btn-lg" id="goToLogBtn" data-main-cta>Show today's weights</button> <button type="button" class="btn btn-line btn-lg" id="goToVolBtn">See my week</button></p>
+  </div>
 
- <div id="sessionNoData" class="no-data-msg" style="display:none">
- No saved program found. You can either:<br>
- <span class="cta" onclick="window.open('training_tool.html','_blank')">Open the Training App</span> to build a program with volume targets & splits,<br>
- or select from the built-in splits above.
- </div>
+  <div class="step-content form-gap" id="step2">
+    <div><h3>Sets done <span id="volWeekLabel">in the last 7 days</span></h3>
+    <p class="small muted">Dark bar: sets you did. Yellow: the range to aim for. Red bar: more than you can recover from.</p></div>
+    <div id="volDashboard"></div>
+    <p class="actions"><button type="button" class="btn btn-primary" id="goToTrainBtn">Show today's weights</button> <button type="button" class="btn btn-line" id="backToSessBtn">Back</button></p>
+  </div>
 
- <button class="btn-primary" id="goToVolBtn" style="display:none">Continue to Volume Dashboard</button>
- </div>
- </div>
+  <div class="step-content form-gap" id="step3">
+    <div><h3 class="day-title" id="trainDayHeader">Today</h3><p id="trainSessionInfo"></p></div>
+    <div id="deloadTracker" class="notice deload" style="display:none"></div>
+    <p class="small muted">Effort is how hard a set felt from 6 to 10, also called RPE. At 10 you had no reps left. At 8 you could have done 2 more.</p>
+    <div id="exerciseCards"></div>
+    <div id="sessionSummary"><h3>Today so far</h3>
+      <dl class="facts sums">
+        <div><dt class="num" id="sumSets">0</dt><dd>Sets</dd></div>
+        <div><dt class="num" id="sumVol">0</dt><dd>Reps</dd></div>
+        <div><dt class="num" id="sumEx">0</dt><dd>Exercises</dd></div>
+        <div><dt class="num" id="sumStrain">0.0</dt><dd>Strain, 0 to 21, on a scale like WHOOP</dd></div>
+      </dl></div>
+    <details class="more"><summary>How effort changes the weight</summary><div class="chart" id="rpeCurveBox"><div id="rpeCurveChart"></div></div></details>
+    <details class="more"><summary>Save, load or delete my data</summary><div class="stack">
+      <p>Your log lives in this browser. Save a copy before you change phone or clear your browser.</p>
+      <p class="actions"><button type="button" class="btn btn-dark btn-sm" id="exportLoadDataBtn">Save a copy</button> <button type="button" class="btn btn-line btn-sm" id="importLoadDataBtn">Load a copy</button> <button type="button" class="btn btn-line btn-sm" id="resetLoadHistoryBtn">Delete my history</button></p>
+      <input type="file" id="importLoadFile" accept=".json" aria-label="Choose your saved copy" hidden>
+    </div></details>
+    <p class="actions"><button type="button" class="btn btn-line" id="backToVolFromTrainBtn">See my week</button></p>
+  </div>
+</div></section>
 
- <!-- Step 2: Volume Dashboard -->
- <div class="step-content" id="step2">
- <div class="card">
- <div class="section-header">Weekly Volume Dashboard <span class="section-sub" id="volWeekLabel"></span></div>
- <p style="font-size:.75rem;color:var(--mos-text-secondary,#94A3B8);margin-bottom:8px;line-height:1.5">Blue bar = sets logged in the last 7 days. Shaded band = MEV to MAV target. Dashed line = MRV ceiling. The bar turns orange past the ceiling.</p>
- <div id="volDashboard" class="vol-dashboard"></div>
- <div class="btn-group">
- <button class="btn-primary" id="backToSessBtn" style="background:transparent;border:1.5px solid rgba(250,250,248,.1);color:var(--mos-text-muted, #8B95A7);font-size:.8rem">Back</button>
- <button class="btn-primary" id="goToTrainBtn">Start Training</button>
- </div>
- </div>
- </div>
+<section class="band"><div class="wrap split">
+  <div class="stack"><h2>What to do next</h2>
+    <p>Read why weight on the bar matters for muscle growth in the free chapter of my training book.</p>
+    <p class="actions"><a class="btn btn-dark" href="../books/sample_training.html">Read the free training chapter</a></p>
+    <p>Want this on your phone, even offline? <a class="link" href="../app.html">See the app</a></p>
+    <p class="muted">Want me to pick your weights? <a href="../index.html#coaching">Read about coaching</a></p>
+  </div>
+  <div class="faq">
+    <details open><summary>What is effort, or RPE?</summary><p>RPE measures how hard a set feels on a scale up to 10. Think about how many more reps you could have done. None left is 10, one left is 9, two left is 8. It lets you change the weight to match how strong you are that day.</p></details>
+    <details><summary>Why does it stop me adding more weight?</summary><p>It holds big jumps to 10% of your last weight. Small exercises go up by 5% at most over two weeks, because tendons get stronger more slowly than muscle.</p></details>
+    <details><summary>What if something hurts?</summary><p>Press "It hurts" on that exercise. The tool stops giving you a weight for it and suggests another one when it can. See a doctor or physio if the pain does not go away.</p></details>
+  </div>
+</div></section>
+</main>
 
- <!-- Step 3: Load Calculator + Logger -->
- <div class="step-content" id="step3">
- <div class="card">
- <div class="section-header" id="trainDayHeader">Today's Session</div>
- <div id="trainSessionInfo" class="recap-box" style="display:none"></div>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div class="stack">
+        <a class="brand" href="../index.html">Anas Mo'men</a>
+        <p>Strength and muscle coaching, the Muscle OS app and books.</p>
+        <p><a href="https://wa.me/201040796017" target="_blank" rel="noopener noreferrer">WhatsApp</a> &nbsp; <a href="https://instagram.com/anas_moamen1" target="_blank" rel="noopener noreferrer">Instagram</a></p>
+      </div>
+      <div><h3>Train</h3><ul>
+        <li><a href="../index.html#coaching">Coaching</a></li><li><a href="../app.html">Muscle OS app</a></li><li><a href="../books/index.html">Books</a></li><li><a href="../order.html">Order</a></li></ul></div>
+      <div><h3>Free</h3><ul>
+        <li><a href="../tools/index.html">Calculators</a></li><li><a href="../guides/index.html">Guides</a></li><li><a href="../books/muscle_os_sample.html">Book sample</a></li><li><a href="../knowledge-hub/index.html">Knowledge hub</a></li></ul></div>
+      <div><h3>Your account</h3><ul>
+        <li><a href="../portal.html">Log in</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li><li><a href="../refund.html">Refunds</a></li></ul></div>
+    </div>
+    <div class="legal">
+      <p>For education, not medical advice. Talk to a doctor before you change your training or diet if you have a health condition.</p>
+      <button type="button" onclick="openMosCookiePreferences()">Cookie options</button>
+      <span>&copy; 2026 Anas Mo'men</span>
+    </div>
+  </div>
+</footer>
 
- <!-- Deload tracker -->
- <div id="deloadTracker" class="deload-tracker" style="display:none"></div>
-
- <!-- Exercise cards -->
- <div id="exerciseCards"></div>
-
- <!-- Session summary -->
- <div class="section-header">Session Summary</div>
- <div class="summary-dash" id="sessionSummary">
- <div class="summary-card"><div class="summary-val" id="sumSets">0</div><div class="summary-lbl">Sets Logged</div></div>
- <div class="summary-card"><div class="summary-val" id="sumVol">0</div><div class="summary-lbl">Total Reps</div></div>
- <div class="summary-card"><div class="summary-val" id="sumEx">0</div><div class="summary-lbl">Exercises</div></div>
- <div class="summary-card"><div class="summary-val" id="sumStrain" style="color:#f97316;">0.0</div><div class="summary-lbl">WHOOP Strain</div></div>
- </div>
- <div class="chart-container" id="rpeCurveBox" style="margin-top:16px;background:rgba(8, 9, 12,.6);border-radius:12px;padding:12px 14px;border:1px solid rgba(250,250,248,.08);">
- <div style="font-size:.72rem;font-weight:600;color:#E2E8F0;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;">Load for a set of 5, by RPE</div>
- <div id="rpeCurveChart"></div>
- </div>
-
- <div class="btn-group" style="flex-wrap:wrap">
- <button class="btn-primary" id="backToVolFromTrainBtn" style="background:transparent;border:1.5px solid rgba(250,250,248,.1);color:var(--mos-text-muted, #8B95A7);font-size:.75rem">Back to Volume</button>
- <button class="btn-primary" id="resetLoadHistoryBtn" style="background:transparent;border:1.5px solid rgba(244,67,54,.2);color:rgba(244,67,54,.5);font-size:.6rem;padding:8px 0;flex:.5">Reset Load History</button>
- <button class="btn-secondary" id="exportLoadDataBtn" style="background:rgba(76,175,80,.08);border:1px solid rgba(76,175,80,.15);color:#10B981;font-size:.6rem">⬇ Export</button>
- <button class="btn-secondary" id="importLoadDataBtn" style="background:rgba(33,150,243,.08);border:1px solid rgba(33,150,243,.15);color:#2196F3;font-size:.6rem">⬆ Import</button>
- </div>
- <input type="file" id="importLoadFile" accept=".json" style="display:none">
- </div>
- </div>
-
-</div>
-<div class="upsell-box">
- <h3>Want the full picture?</h3>
- <p>This free calculator gives you a snapshot. The full Training &amp; Programming Book covers progressive overload, periodisation, exercise selection, fatigue management, and autoregulation across 27 chapters with 43 scientific references.</p>
- <a class="upsell-cta" href="../books/muscle_os_training_book.html">Get the Full Book &rarr;</a>
-</div>
-<footer class="mos-footer"><div class="mos-footer-inner"><div class="mos-fbrand">ANAS MO'MEN <span>COACHING</span></div><div class="mos-fnav"><a href="../index.html">Home</a><a href="../tools/">Tools</a><a href="../guides/">Guides</a><a href="../books/">Books</a></div><div class="mos-fsocial"><a href="https://wa.me/201040796017">WhatsApp</a><a href="https://instagram.com/anas_moamen1">Instagram</a></div></div><div class="mos-fcopy">muscleos.coach — Coach Anas Mo'men</div></footer>
-
+<script src="../assets/js/shell.js"></script>
+<script src="../assets/js/mos_charts.js"></script>
 <script src="js/controllers/rpe-calc-ui.js"></script>
-<script src="../assets/js/access-control.js"></script>
-<script>
-(function(){
-  function init(){
-  var gate = document.getElementById('googleGate');
-  if(!gate) return;
-  gate.classList.add('gate-hidden');
-  }
- if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
-})();
-</script>
-<script src="../js/auth.js"></script>
-<script src="js/controllers/rpe-calc-auth.js"></script>
-<script src="../assets/js/mos-nav.js"></script>
+<script src="../assets/js/mos-consent.js"></script>
+<script src="../assets/tracking.js"></script>
 </body>
 </html>

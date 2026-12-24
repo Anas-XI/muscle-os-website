@@ -5,373 +5,299 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client https://accounts.google.com https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style https://www.gstatic.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: https://*.googleusercontent.com https://accounts.google.com https://www.gstatic.com https://ssl.gstatic.com; frame-src 'self' https://accounts.google.com/gsi/ https://accounts.google.com; connect-src 'self' https://muscleos-access-control.muscleos.workers.dev https://accounts.google.com/gsi/ https://accounts.google.com; frame-ancestors 'self'; base-uri 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Muscle OS Mobile App (iOS &amp; Android) — Engineered by Coach Anas Mo'men</title>
-<meta name="description" content="The flagship Muscle OS Mobile App for iOS and Android: 1-Tap Autoregulated Workout Logger, 3D Z-Anatomy 98-Muscle Engine, SQLite FTS5 Nutrition, Calendar-Aware EMA TDEE, and AI Coach.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muscle OS app | Workout log, 3D muscles and food in one place</title>
+<meta name="description" content="Log sets in one tap, see what has recovered on a 3D body with 98 muscles, and get calorie targets that follow your weight. English and Arabic. Free for 7 days.">
+<meta name="theme-color" content="#10222A">
+<link rel="canonical" href="https://anas-xi.github.io/muscle-os-website/app.html">
+<meta property="og:title" content="Muscle OS app | Workout log, 3D muscles and food in one place">
+<meta property="og:description" content="Log sets in one tap, see what has recovered on a 3D body with 98 muscles, and get calorie targets that follow your weight. English and Arabic. Free for 7 days.">
+<meta property="og:image" content="https://anas-xi.github.io/muscle-os-website/assets/photos/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://anas-xi.github.io/muscle-os-website/app.html">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/site.css">
 <link rel="stylesheet" href="assets/css/mos-consent.css">
 <style>
-  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth;scroll-padding-top:80px}
-  body{
-    font-family:var(--mos-font-body,'Inter',sans-serif);
-    background:radial-gradient(circle at 80% 10%,#1a1e2b 0%,var(--mos-bg,#08090C) 60%);
-    background-color:var(--mos-bg,#08090C);
-    color:var(--mos-text,#F8FAFC);
-    line-height:1.6;
-    overflow-x:hidden;
-  }
-  a{color:inherit;text-decoration:none}
-  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
-  header{
-    position:sticky;top:0;z-index:100;
-    background:rgba(8,9,12,0.92);backdrop-filter:blur(16px);
-    border-bottom:1px solid var(--mos-border,#232735);
-  }
-  .nav-inner{max-width:1160px;margin:0 auto;padding:15px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-  .brand{font-family:'Oswald',sans-serif;font-weight:700;font-size:18px;letter-spacing:0.6px;text-transform:uppercase}
-  .brand span{color:var(--mos-accent,#E2E8F0)}
-  .nav-links{display:flex;gap:22px;font-size:12.5px;font-weight:600;text-transform:uppercase;letter-spacing:0.4px}
-  .nav-links a{color:#CBD5E1;transition:color .2s}
-  .nav-links a:hover{color:#fff}
-  .nav-cta{
-    background:linear-gradient(135deg,#FFFFFF,#CBD5E1);color:#08090C;
-    padding:9px 18px;border-radius:8px;font-family:'Oswald',sans-serif;font-size:13px;font-weight:700;
-    text-transform:uppercase;letter-spacing:0.5px;
-  }
-  .hero{padding:80px 0 72px}
-  .hero-grid{display:grid;grid-template-columns:1.15fr 0.85fr;gap:56px;align-items:center}
-  .eyebrow{
-    display:inline-flex;align-items:center;gap:8px;
-    font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:700;
-    text-transform:uppercase;letter-spacing:1.8px;color:#E2E8F0;
-    background:rgba(226,232,240,0.1);border:1px solid rgba(226,232,240,0.28);
-    padding:6px 14px;border-radius:999px;margin-bottom:18px;
-  }
-  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:#10B981;box-shadow:0 0 8px #10B981}
-  h1{
-    font-family:'Oswald',sans-serif;font-size:clamp(38px,5.8vw,68px);font-weight:700;
-    text-transform:uppercase;line-height:0.98;margin-bottom:18px;
-  }
-  h1 span{background:linear-gradient(90deg,#FFFFFF,#94A3B8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-  .hero-sub{font-size:16.5px;color:#CBD5E1;max-width:580px;margin-bottom:28px;line-height:1.7}
-  .cta-group{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:28px}
-  .btn{
-    display:inline-flex;align-items:center;justify-content:center;gap:9px;
-    min-height:50px;padding:14px 26px;border-radius:10px;
-    font-family:'Oswald',sans-serif;font-size:14.5px;font-weight:700;
-    text-transform:uppercase;letter-spacing:0.6px;cursor:pointer;border:none;transition:all .2s;
-  }
-  .btn-primary{background:linear-gradient(135deg,#FFFFFF,#CBD5E1);color:#08090C;box-shadow:0 8px 25px rgba(226,232,240,0.25)}
-  .btn-primary:hover{background:#fff;transform:translateY(-2px)}
-  .btn-ghost{background:rgba(255,255,255,0.04);border:1px solid rgba(226,232,240,0.26);color:#F8FAFC}
-  .btn-ghost:hover{border-color:#E2E8F0;background:rgba(226,232,240,0.08)}
-  .platform-pills{display:flex;gap:10px;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#94A3B8}
-  .platform-pill{padding:6px 12px;border-radius:8px;background:rgba(255,255,255,0.03);border:1px solid var(--mos-border,#232735)}
-
-  /* Interactive Phone Mockup */
-  .phone-frame{
-    background:linear-gradient(160deg,#1E212D,#0B0C10);
-    border:2px solid rgba(226,232,240,0.28);
-    border-radius:34px;padding:18px;max-width:390px;margin:0 auto;
-    box-shadow:0 30px 80px rgba(0,0,0,0.75),0 0 40px rgba(226,232,240,0.08);
-  }
-  .phone-notch{width:110px;height:20px;background:#050608;border-radius:999px;margin:0 auto 14px}
-  .phone-screen{background:#08090C;border:1px solid #232735;border-radius:22px;padding:18px;min-height:420px;display:flex;flex-direction:column;justify-content:space-between}
-  .screen-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}
-  .screen-tab{
-    padding:7px 4px;border-radius:8px;border:1px solid #232735;background:#14151A;
-    color:#94A3B8;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;
-    text-transform:uppercase;cursor:pointer;text-align:center;
-  }
-  .screen-tab.active{background:rgba(226,232,240,0.16);border-color:#E2E8F0;color:#fff}
-  .screen-pane{display:none}
-  .screen-pane.active{display:block}
-  .hud-card{background:#14151A;border:1px solid #232735;border-radius:12px;padding:12px;margin-bottom:10px;font-family:'JetBrains Mono',monospace;font-size:11.5px}
-  .hud-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
-  .hud-val{font-size:16px;font-weight:700;color:#fff}
-  .hud-tag{font-size:10px;padding:2px 7px;border-radius:4px;background:rgba(16,185,129,0.15);color:#10B981;font-weight:700}
-
-  .section{padding:84px 0;border-top:1px solid var(--mos-border,#232735)}
-  .sec-head{text-align:center;max-width:680px;margin:0 auto 48px}
-  .sec-head h2{font-family:'Oswald',sans-serif;font-size:clamp(28px,4vw,44px);text-transform:uppercase;margin-bottom:12px}
-  .sec-head p{color:#94A3B8;font-size:15.5px}
-
-  .feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
-  .feat-card{
-    background:rgba(22,24,31,0.88);border:1px solid var(--mos-border,#232735);border-radius:16px;
-    padding:28px 24px;transition:transform .25s,border-color .25s;
-  }
-  .feat-card:hover{transform:translateY(-4px);border-color:rgba(226,232,240,0.38)}
-  .feat-num{font-family:'JetBrains Mono',monospace;font-size:12px;color:#10B981;font-weight:700;margin-bottom:8px}
-  .feat-card h3{font-family:'Oswald',sans-serif;font-size:21px;text-transform:uppercase;margin-bottom:10px;color:#fff}
-  .feat-card p{font-size:14px;color:#CBD5E1;line-height:1.65}
-
-  .pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px;max-width:980px;margin:0 auto}
-  .p-card{
-    background:rgba(22,24,31,0.92);border:1px solid var(--mos-border,#232735);border-radius:18px;
-    padding:32px 26px;display:flex;flex-direction:column;justify-content:space-between;position:relative;
-  }
-  .p-card.featured{border-color:#E2E8F0;box-shadow:0 16px 44px rgba(0,0,0,0.6),0 0 24px rgba(226,232,240,0.12)}
-  .p-badge{
-    position:absolute;top:-12px;left:24px;background:linear-gradient(90deg,#FFFFFF,#CBD5E1);
-    color:#08090C;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:4px 12px;border-radius:4px;
-  }
-  .p-title{font-family:'Oswald',sans-serif;font-size:22px;text-transform:uppercase;margin-bottom:4px}
-  .p-price{font-family:'JetBrains Mono',monospace;font-size:32px;font-weight:700;color:#fff;margin:10px 0 4px}
-  .p-sub{font-size:12.5px;color:#94A3B8;margin-bottom:18px;font-family:'JetBrains Mono',monospace}
-  .p-list{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:24px;font-size:13.5px;color:#CBD5E1}
-  .p-list li::before{content:"✓ ";color:#10B981;font-weight:700}
-
-  footer{padding:40px 0;border-top:1px solid var(--mos-border,#232735);text-align:center;font-size:13px;color:#8B95A7}
-  footer a{color:#E2E8F0;margin:0 8px}
-  @media(max-width:900px){
-    .hero-grid{grid-template-columns:1fr;text-align:center}
-    .hero-sub{margin-left:auto;margin-right:auto}
-    .cta-group,.platform-pills{justify-content:center}
-    .nav-links{display:none}
-  }
+  .app-hero { padding-block: clamp(36px, 5vw, 72px); }
+  .app-hero .split { grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); }
+  .app-hero .small { margin-top: 18px; color: var(--iron-text); }
+  .demo { width: min(400px, 100%); margin-inline: auto; }
+  .demo-phone { display: flex; flex-direction: column; height: 650px; border: 9px solid #0A171C; outline: 2px solid var(--iron-line); border-radius: 44px; background: var(--iron-2); overflow: hidden; }
+  .demo-body { flex: 1; min-height: 0; padding: 24px 20px 12px; }
+  .site .screen-pane h2 { font-size: 1.35rem; line-height: 1.2; }
+  .screen-pane p { color: var(--iron-text); font-size: 1rem; line-height: 1.45; margin-top: 4px; }
+  .screen-pane table { margin-top: 14px; font-variant-numeric: tabular-nums; }
+  .screen-pane th, .screen-pane td { padding: 9px 6px 9px 0; border-color: var(--iron-line); }
+  .screen-pane tr.now td { color: var(--plate); font-weight: 700; }
+  .site .demo-go, .site .demo-go:hover { width: 100%; margin-top: 16px; background: var(--white); font-weight: 700; }
+  .plates { display: flex; align-items: center; gap: 4px; height: 84px; margin-top: 16px; }
+  .plates::before { content: ''; width: 34px; height: 10px; margin-right: -4px; background: var(--iron-text); }
+  .plates::after { content: ''; flex: 1; height: 14px; margin-left: -4px; background: var(--iron-text); }
+  .plates span { display: grid; place-items: center; width: 34px; height: var(--h); border-radius: 4px; background: var(--white); color: var(--iron); font-weight: 800; font-size: .95rem; }
+  .bars { margin-top: 18px; }
+  .bars > div { padding: 9px 0; }
+  .bars dt, .big-row { display: flex; justify-content: space-between; gap: 12px; }
+  .bars dt span { color: var(--iron-text); }
+  .bars dd { height: 10px; margin-top: 6px; border-radius: 5px; background: var(--iron); }
+  .bars i { display: block; width: var(--w); height: 100%; border-radius: 5px; background: var(--iron-text); }
+  .bars .main i { background: var(--plate); }
+  .screen-pane .big { color: var(--white); margin-top: 16px; font-stretch: 118%; font-weight: 800; font-size: 2.3rem; line-height: 1.1; letter-spacing: -.02em; }
+  .big small { font-size: 1rem; font-weight: 400; font-stretch: 100%; letter-spacing: 0; }
+  .chart { display: block; width: 100%; margin-top: 18px; }
+  .big-row { padding: 11px 0; border-top: 1px solid var(--iron-line); }
+  .screen-tabs { display: grid; grid-template-columns: repeat(4, 1fr); padding: 0 8px 12px; border-top: 1px solid var(--iron-line); background: var(--iron); }
+  .site .screen-tab { min-height: 56px; padding: 8px 2px; border: 0; border-top: 4px solid transparent; background: none; color: var(--iron-text); font-weight: 600; font-size: .95rem; cursor: pointer; }
+  .site .screen-tab[aria-selected="true"] { border-color: var(--plate); color: var(--white); }
+  .site .demo :focus-visible { outline-offset: -4px; box-shadow: none; }
+  .demo > p { margin-top: 18px; color: var(--iron-text); text-align: center; }
+  .rows-2 .row { grid-template-columns: minmax(0,1fr) minmax(0,1.6fr); align-items: baseline; }
+  .plan .row-end { white-space: normal; }
+  .plan .row-end .btn { min-width: 210px; }
+  .plan-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 36px; }
+  @media (max-width: 860px) { .app-hero .split, .rows-2 .row { grid-template-columns: minmax(0,1fr); } .plan .row-end .btn { width: 100%; } }
 </style>
 </head>
-<body>
+<body class="site">
+<a class="skip" href="#main">Skip to content</a>
 
-<header>
-  <div class="nav-inner">
-    <a href="index.html" class="brand">ANAS MO'MEN <span>// MUSCLE OS</span></a>
-    <nav class="nav-links">
-      <a href="index.html">Home</a>
-      <a href="#features">Capabilities</a>
-      <a href="#pricing">7-Day Trial &amp; PRO</a>
-      <a href="books/index.html">6-Pillar Books</a>
-      <a href="tools/index.html">Free Calculators</a>
-      <a href="index.html#services">1-on-1 Coaching</a>
+<!-- SITE HEADER: same on every page, only the ../ depth and aria-current change -->
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html">Anas Mo'men</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html#coaching">Coaching</a>
+      <a href="app.html" aria-current="page">App</a>
+      <a href="books/index.html">Books</a>
+      <a href="tools/index.html">Free tools</a>
     </nav>
-    <a href="#pricing" class="nav-cta">Get The App</a>
+    <a class="login" href="portal.html">Log in</a>
+    <a class="btn btn-line btn-sm" href="https://wa.me/201040796017?text=Hi%20Coach%20Anas%2C%20I%20want%20to%20apply%20for%201-on-1%20coaching." target="_blank" rel="noopener noreferrer">Apply for coaching</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteMenu">Menu</button>
+  </div>
+  <div class="site-menu" id="siteMenu">
+    <a href="index.html#coaching">Coaching</a>
+    <a href="app.html" aria-current="page">App</a>
+    <a href="books/index.html">Books</a>
+    <a href="tools/index.html">Free tools</a>
+    <a href="guides/index.html">Free guides</a>
+    <a href="portal.html">Log in</a>
+    <a class="btn btn-primary btn-lg" href="https://wa.me/201040796017?text=Hi%20Coach%20Anas%2C%20I%20want%20to%20apply%20for%201-on-1%20coaching." target="_blank" rel="noopener noreferrer">Apply for coaching</a>
   </div>
 </header>
 
-<section class="hero">
-  <div class="wrap hero-grid">
+<main id="main">
+<section class="hero-plain app-hero">
+  <div class="wrap split">
     <div>
-      <div class="eyebrow"><span class="dot"></span> Native iOS &amp; Android &middot; 7-Day Free Trial</div>
-      <h1>THE POCKET OPERATING SYSTEM FOR <span>STRENGTH &amp; PHYSIQUE.</span></h1>
-      <p class="hero-sub">
-        Architected by competitive powerlifter (700kg+ Raw SBD @ 82kg) and Mechatronics Engineer <strong>Coach Anas Mo'men</strong>. Muscle OS replaces bloated spreadsheets and generic calorie counters with deterministic autoregulation, 98-muscle 3D Z-Anatomy, offline SQLite FTS5 nutrition, and adaptive EMA expenditure.
-      </p>
-      <div class="cta-group">
-        <a href="https://wa.me/201040796017?text=Hi%20Coach%20Anas%2C%20send%20me%20the%20Muscle%20OS%20Mobile%20App%20(iOS%20%2F%20Android)%20access%20link%20%26%207-Day%20Free%20Trial." target="_blank" rel="noopener noreferrer" class="btn btn-primary">Get iOS &amp; Android Download Invite &rarr;</a>
-        <a href="order.html?product=mobile_pro_monthly" class="btn btn-ghost">Unlock Mobile PRO Code</a>
+      <h1>Your training, body and food in one app</h1>
+      <p class="lead">Log a set with one tap, see which muscles have recovered, and get calorie targets that follow your real weight. In English and Arabic, with or without internet.</p>
+      <div class="actions">
+        <a class="btn btn-primary btn-lg" data-main-cta href="https://wa.me/201040796017?text=Hi%20Coach%20Anas%2C%20please%20send%20me%20the%20Muscle%20OS%20Mobile%20App%207-Day%20Free%20Trial%20download%20link." target="_blank" rel="noopener noreferrer">Start your 7-day free trial</a>
+        <a class="link" href="#pricing">See prices</a>
       </div>
-      <div class="platform-pills">
-        <span class="platform-pill">📱 Native iOS &amp; Android</span>
-        <span class="platform-pill">⚡ Offline SQLite FTS5</span>
-        <span class="platform-pill">🧬 98-Muscle 3D Z-Anatomy</span>
-        <span class="platform-pill">🌍 English &amp; Arabic RTL</span>
-      </div>
+      <p class="small">The trial starts on WhatsApp. The button opens a message to Anas, who sends you the download link. No card needed.</p>
     </div>
-
-    <div class="phone-frame" aria-label="Interactive Muscle OS Mobile App Preview">
-      <div class="phone-notch"></div>
-      <div class="phone-screen">
-        <div>
-          <div class="screen-tabs" role="tablist">
-            <button type="button" class="screen-tab active" data-pane="workout">Logger</button>
-            <button type="button" class="screen-tab" data-pane="anatomy">3D Mesh</button>
-            <button type="button" class="screen-tab" data-pane="nutrition">Plate</button>
-            <button type="button" class="screen-tab" data-pane="tdee">EMA TDEE</button>
+    <div class="demo" id="demo">
+      <div class="demo-phone">
+        <div class="demo-body">
+          <div class="screen-pane" id="pane-workout" role="tabpanel" aria-labelledby="tab-workout" tabindex="0">
+            <h2>Low-bar squat</h2>
+            <p>Week 4, stop with 1 rep left</p>
+            <div class="plates" role="img" aria-label="Plates on each side: 25, 25, 20, 15 and 10 kg"><span style="--h:84px">25</span><span style="--h:84px">25</span><span style="--h:76px">20</span><span style="--h:66px">15</span><span style="--h:56px">10</span></div>
+            <table>
+              <thead><tr><th scope="col">Set</th><th scope="col">kg</th><th scope="col">Reps</th><th scope="col">State</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>210</td><td>4</td><td>Done</td></tr>
+                <tr><td>2</td><td>210</td><td>4</td><td>Done</td></tr>
+                <tr class="now" id="demoSet"><td>3</td><td>210</td><td>4</td><td>Now</td></tr>
+              </tbody>
+            </table>
+            <button class="btn btn-primary demo-go" id="demoLog" type="button">Log set 3</button>
+            <p id="demoMsg" role="status">Tap once to log it.</p>
           </div>
-
-          <div class="screen-pane active" id="pane-workout">
-            <div class="hud-card">
-              <div class="hud-row"><span style="color:#94A3B8">WEEK 4 &middot; INTENSIFICATION</span><span class="hud-tag">RIR 1</span></div>
-              <div class="hud-val">Competition Low-Bar Squat</div>
-              <div style="color:#CBD5E1;margin-top:4px">Set 3 &middot; 210.0 kg &times; 4 @ RPE 8.5</div>
-              <div style="color:#94A3B8;font-size:10.5px;margin-top:6px">PLATES/SIDE: [25][25][20][15][10] kg</div>
-            </div>
-            <div class="hud-card">
-              <div class="hud-row"><span>QUAD WEEKLY LANDMARK</span><span style="color:#10B981">14 / 16 MAV</span></div>
-              <div class="hud-row" style="margin-bottom:0"><span>ACWR FATIGUE RATIO</span><span style="color:#E2E8F0">1.09 OPTIMAL</span></div>
-            </div>
+          <div class="screen-pane" id="pane-anatomy" role="tabpanel" aria-labelledby="tab-anatomy" tabindex="0" hidden>
+            <h2>What this squat trains</h2>
+            <p>In the app you see this on a 3D body with 98 muscles.</p>
+            <dl class="bars">
+              <div class="main"><dt>Outer quad <span>Main</span></dt><dd><i style="--w:100%"></i></dd></div>
+              <div class="main"><dt>Front quad <span>Main</span></dt><dd><i style="--w:100%"></i></dd></div>
+              <div class="main"><dt>Glutes <span>Main</span></dt><dd><i style="--w:100%"></i></dd></div>
+              <div><dt>Lower back <span>Helps</span></dt><dd><i style="--w:50%"></i></dd></div>
+              <div><dt>Inner thigh <span>Helps</span></dt><dd><i style="--w:50%"></i></dd></div>
+            </dl>
+            <p>Knee or hip pain? Swap to a lift that is easier on the joint.</p>
           </div>
-
-          <div class="screen-pane" id="pane-anatomy">
-            <div class="hud-card">
-              <div class="hud-row"><span style="color:#94A3B8">Z-ANATOMY GLB ENGINE</span><span class="hud-tag">98 MUSCLES</span></div>
-              <div class="hud-val">3D Motor-Unit Heatmap</div>
-              <div style="color:#CBD5E1;margin-top:6px">Primary: Vastus Lateralis, Rectus Femoris, Gluteus Maximus</div>
-              <div style="color:#94A3B8;font-size:10.5px;margin-top:6px">Stabilizers: Erector Spinae, Adductor Magnus</div>
-            </div>
-            <div class="hud-card">
-              <div class="hud-row"><span>STIMULUS-TO-FATIGUE</span><span style="color:#10B981">TIER S</span></div>
-              <div style="color:#94A3B8;font-size:10.5px">Joint-safe swap ready if knee/hip pain flagged</div>
-            </div>
+          <div class="screen-pane" id="pane-nutrition" role="tabpanel" aria-labelledby="tab-nutrition" tabindex="0" hidden>
+            <h2>Meal after training</h2>
+            <p>Add the whole plate at once.</p>
+            <table>
+              <thead><tr><th scope="col">Food</th><th scope="col">Amount</th></tr></thead>
+              <tbody>
+                <tr><td>Chicken breast, cooked</td><td>220 g</td></tr>
+                <tr><td>Egyptian white rice</td><td>280 g</td></tr>
+                <tr><td>Olive oil</td><td>10 g</td></tr>
+              </tbody>
+            </table>
+            <p class="big num">754 <small>kcal</small></p>
+            <dl class="bars">
+              <div class="main"><dt>Protein <span>69 g</span></dt><dd><i style="--w:37%"></i></dd></div>
+              <div><dt>Carbs <span>79 g</span></dt><dd><i style="--w:42%"></i></dd></div>
+              <div><dt>Fat <span>18 g</span></dt><dd><i style="--w:21%"></i></dd></div>
+            </dl>
           </div>
-
-          <div class="screen-pane" id="pane-nutrition">
-            <div class="hud-card">
-              <div class="hud-row"><span style="color:#94A3B8">SQLITE FTS5 &middot; &lt;2ms</span><span class="hud-tag">MULTI-ADD</span></div>
-              <div class="hud-val">Post-Training Meal Plate</div>
-              <div style="color:#CBD5E1;margin-top:6px">+ Chicken Breast (Cooked 220g)<br>+ Egyptian White Rice (280g)<br>+ Olive Oil (10g)</div>
-            </div>
-            <div class="hud-card">
-              <div class="hud-row"><span>LEUCINE MPS TRIGGER</span><span style="color:#10B981">5.4g / 3.0g ✓</span></div>
-              <div style="color:#E2E8F0;font-size:11px">P: 69g &middot; C: 79g &middot; F: 18g &middot; 754 kcal</div>
-            </div>
-          </div>
-
-          <div class="screen-pane" id="pane-tdee">
-            <div class="hud-card">
-              <div class="hud-row"><span style="color:#94A3B8">CALENDAR-AWARE EMA</span><span class="hud-tag">LOCKED</span></div>
-              <div class="hud-val">2,915 kcal / day</div>
-              <div style="color:#CBD5E1;margin-top:6px">True Adaptive Expenditure (&plusmn;20 kcal)</div>
-              <div style="color:#94A3B8;font-size:10.5px;margin-top:6px">7-Day Smoothed Trend: -0.48 kg/wk (0.58% BW)</div>
-            </div>
-            <div class="hud-card">
-              <div class="hud-row"><span>TODAY'S CUT TARGET</span><span style="color:#E2E8F0">2,415 kcal</span></div>
-              <div style="color:#10B981;font-size:10.5px">Refeed Day Scheduled in 4 Days</div>
+          <div class="screen-pane" id="pane-tdee" role="tabpanel" aria-labelledby="tab-tdee" tabindex="0" hidden>
+            <h2>What you burn</h2>
+            <p>Worked out from your own weight and food logs.</p>
+            <p class="big num">2,915 <small>kcal a day</small></p>
+            <svg class="chart" viewBox="0 0 320 120" role="img" aria-label="Daily weigh-ins jump up and down while the trend line falls steadily">
+              <g fill="#C3D0D2"><circle cx="8" cy="22" r="4"/><circle cx="34" cy="10" r="4"/><circle cx="60" cy="44" r="4"/><circle cx="86" cy="26" r="4"/><circle cx="112" cy="58" r="4"/><circle cx="138" cy="40" r="4"/><circle cx="164" cy="72" r="4"/><circle cx="190" cy="50" r="4"/><circle cx="216" cy="86" r="4"/><circle cx="242" cy="68" r="4"/><circle cx="268" cy="100" r="4"/><circle cx="294" cy="82" r="4"/></g>
+              <path d="M8 18 C90 34 200 66 312 98" fill="none" stroke="#F2BE22" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+            <p>Dots are weigh-ins. The line is your real trend.</p>
+            <div style="margin-top:16px">
+              <div class="big-row"><span>Weight trend</span><b>-0.48 kg a week</b></div>
+              <div class="big-row"><span>Eat today</span><b>2,415 kcal</b></div>
+              <div class="big-row"><span>Next higher-calorie day</span><b>In 4 days</b></div>
             </div>
           </div>
         </div>
-
-        <div style="border-top:1px solid #232735;padding-top:12px;display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:11px;color:#94A3B8">
-          <span>MUSCLE OS NATIVE v2</span>
-          <span style="color:#10B981">7-DAY TRIAL READY</span>
+        <div class="screen-tabs" role="tablist" aria-label="App screens">
+          <button type="button" role="tab" class="screen-tab" id="tab-workout" data-pane="workout" aria-controls="pane-workout" aria-selected="true">Workout</button>
+          <button type="button" role="tab" class="screen-tab" id="tab-anatomy" data-pane="anatomy" aria-controls="pane-anatomy" aria-selected="false" tabindex="-1">Muscles</button>
+          <button type="button" role="tab" class="screen-tab" id="tab-nutrition" data-pane="nutrition" aria-controls="pane-nutrition" aria-selected="false" tabindex="-1">Food</button>
+          <button type="button" role="tab" class="screen-tab" id="tab-tdee" data-pane="tdee" aria-controls="pane-tdee" aria-selected="false" tabindex="-1">Calories</button>
         </div>
       </div>
+      <p class="small">Try it. This is a small demo with example numbers.</p>
     </div>
   </div>
 </section>
 
-<section class="section" id="features">
+<section class="band" id="features">
   <div class="wrap">
-    <div class="sec-head">
-      <div class="eyebrow">Engineered Capabilities</div>
-      <h2>Five Native Engines. Zero Browser Bloat.</h2>
-      <p>Every subsystem in the Muscle OS Mobile App is purpose-built for dark gym environments, instant offline speed, and scientific precision.</p>
-    </div>
-
-    <div class="feat-grid">
-      <div class="feat-card">
-        <div class="feat-num">01 // AUTOREGULATION</div>
-        <h3>1-Tap Workout Logger &amp; MEV/MAV/MRV</h3>
-        <p>Log working sets in a single tap with automatic RPE-to-load calibration, Wathan/Epley e1RM tracking, barbell plate math visualizer, and background rest-timer chimes.</p>
-      </div>
-      <div class="feat-card">
-        <div class="feat-num">02 // BIOMECHANICS</div>
-        <h3>3D Z-Anatomy 98-Muscle Engine</h3>
-        <p>Inspect real 3D anatomical muscle activation across 98 individual muscle heads. Diagnose under-stimulated regions and swap joint-irritating lifts for high-SFR biomechanic equivalents.</p>
-      </div>
-      <div class="feat-card">
-        <div class="feat-num">03 // METABOLIC NUTRITION</div>
-        <h3>SQLite FTS5 Search &amp; Multi-Add Plate</h3>
-        <p>Instant offline full-text search across 5,000+ Egyptian, Arab, and global foods. Toggle raw vs. cooked weights, build full meals on the Multi-Add Plate, and verify the 3.0g Leucine MPS threshold.</p>
-      </div>
-      <div class="feat-card">
-        <div class="feat-num">04 // CONTROL SYSTEMS</div>
-        <h3>Calendar-Aware EMA Adaptive TDEE</h3>
-        <p>Handles missed log days accurately across calendar time while filtering glycogen and water fluctuations via exponential moving averages to lock onto your true daily burn.</p>
-      </div>
-      <div class="feat-card">
-        <div class="feat-num">05 // INTELLIGENCE</div>
-        <h3>Context-Aware AI Coach</h3>
-        <p>Ask training, plateau, or macro questions directly in the app. Powered by Coach Anas's 6-pillar clinical framework with real-time awareness of your active mesocycle and fatigue state.</p>
-      </div>
-      <div class="feat-card">
-        <div class="feat-num">06 // CLOUD + BILINGUAL</div>
-        <h3>Offline-First + Encrypted Cloud Sync</h3>
-        <p>Works 100% offline in basement gyms via native SQLite, then syncs securely across devices with full English and Arabic RTL support.</p>
-      </div>
+    <div class="band-head"><h2>What the app does for you</h2></div>
+    <div class="rows rows-2">
+      <div class="row"><h3>Logs your workout</h3><p>Log each set with one tap. The app suggests your next weight from how hard the last set felt, estimates your one-rep max, shows which plates to load and times your rest.</p></div>
+      <div class="row"><h3>Shows what you trained</h3><p>A 3D body with 98 muscles shows what each lift works and what you have missed. If a lift hurts a joint, swap it for one that trains the same muscle.</p></div>
+      <div class="row"><h3>Makes food logging quick</h3><p>Search 5,000+ Egyptian, Arab and international foods without internet. Weigh food raw or cooked, build a full plate and check that the meal has enough protein.</p></div>
+      <div class="row"><h3>Finds your real calorie needs</h3><p>It smooths out water weight and handles days you forget to log, so your target follows what your body is really doing.</p></div>
+      <div class="row"><h3>Answers your questions</h3><p>Ask the AI coach about training, plateaus or macros. It knows your current plan and how tired you are.</p></div>
+      <div class="row"><h3>Works in a basement gym</h3><p>Everything you log is saved on your phone first, then backed up to your account when you are online. Switch between English and Arabic any time.</p></div>
     </div>
   </div>
 </section>
 
-<section class="section" id="pricing">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="eyebrow">Start Free &middot; Upgrade Anytime</div>
-      <h2>Mobile App Plans &amp; VIP Onboarding</h2>
-      <p>Start with a 7-Day Free Trial inside the app, or purchase a PRO activation code via InstaPay, Vodafone Cash, or Card.</p>
+<section class="band band-white" id="trial">
+  <div class="wrap split">
+    <div class="stack">
+      <h2>How the free trial works</h2>
+      <p class="lead">You start it by talking to me, not by filling in a form.</p>
+      <div class="actions"><a class="btn btn-primary btn-lg" data-main-cta href="https://wa.me/201040796017?text=Hi%20Coach%20Anas%2C%20please%20send%20me%20the%20Muscle%20OS%20Mobile%20App%207-Day%20Free%20Trial%20download%20link." target="_blank" rel="noopener noreferrer">Start your 7-day free trial</a></div>
+      <p class="small muted">Opens WhatsApp with the message already written.</p>
     </div>
-
-    <div class="pricing-grid">
-      <div class="p-card">
-        <div>
-          <div class="p-title">7-Day Free Trial</div>
-          <div class="p-price">0 EGP</div>
-          <div class="p-sub">7 Days Full Native Evaluation</div>
-          <ul class="p-list">
-            <li>Full 1-Tap Workout Logger &amp; Mesocycles</li>
-            <li>3D Z-Anatomy 98-Muscle Viewer</li>
-            <li>SQLite FTS5 Food DB &amp; Multi-Add Plate</li>
-            <li>No upfront credit card required</li>
-          </ul>
-        </div>
-        <a href="https://wa.me/201040796017?text=Hi%20Coach%20Anas%2C%20please%20send%20me%20the%20Muscle%20OS%20Mobile%20App%207-Day%20Free%20Trial%20download%20link." target="_blank" rel="noopener noreferrer" class="btn btn-ghost" style="width:100%">Request Trial Build on WhatsApp</a>
-      </div>
-
-      <div class="p-card featured">
-        <div class="p-badge">MOST POPULAR // PRO MONTHLY</div>
-        <div>
-          <div class="p-title">Muscle OS Mobile PRO</div>
-          <div class="p-price">300 EGP <span style="font-size:15px;color:#94A3B8">/ $6 mo</span></div>
-          <div class="p-sub">Unrestricted Native PRO Access</div>
-          <ul class="p-list">
-            <li>Unlimited Mesocycles &amp; Volume Landmarks</li>
-            <li>Calendar-Aware EMA Adaptive TDEE Engine</li>
-            <li>AI Coach &amp; Cloud Backup Sync</li>
-            <li>Instant Code via Card / InstaPay / VF Cash</li>
-          </ul>
-        </div>
-        <a href="order.html?product=mobile_pro_monthly" class="btn btn-primary" style="width:100%">Buy Monthly PRO (300 EGP) &rarr;</a>
-      </div>
-
-      <div class="p-card">
-        <div>
-          <div class="p-title">Mobile PRO Annual</div>
-          <div class="p-price">3,000 EGP <span style="font-size:15px;color:#94A3B8">/ $60 yr</span></div>
-          <div class="p-sub">Save 600 EGP (2 Months Free)</div>
-          <ul class="p-list">
-            <li>365 Days Full Muscle OS Mobile PRO</li>
-            <li>Priority Beta Features &amp; Z-Anatomy Updates</li>
-            <li>Year-Round Macro &amp; Strength Periodization</li>
-            <li>Direct WhatsApp Setup Support</li>
-          </ul>
-        </div>
-        <a href="order.html?product=mobile_pro_annual" class="btn btn-ghost" style="width:100%">Buy Annual PRO (3,000 EGP) &rarr;</a>
-      </div>
-    </div>
+    <ol class="steps">
+      <li><h3>Send the message on WhatsApp</h3><p>The button writes it for you. You press send.</p></li>
+      <li><h3>Get your download link</h3><p>I reply with the link. On iPhone? <a class="link" href="https://wa.me/201040796017?text=Hi%20Coach%20Anas%2C%20can%20I%20use%20the%20Muscle%20OS%20app%20on%20iPhone%3F" target="_blank" rel="noopener noreferrer">Ask on WhatsApp about iPhone</a> first.</p></li>
+      <li><h3>Train with it for 7 days</h3><p>Log workouts, look at the 3D body and track your food. You don't give a card.</p></li>
+      <li><h3>Keep it if it helps</h3><p>Buy a month or a year, and enter the code you get in the app.</p></li>
+    </ol>
   </div>
 </section>
 
-<footer>
+<section class="band band-plate" id="pricing">
   <div class="wrap">
-    <div style="margin-bottom:12px">
-      <a href="index.html">Home</a>
-      <a href="books/index.html">6-Pillar Books</a>
-      <a href="tools/index.html">Free Calculators</a>
-      <a href="guides/index.html">Free Guides</a>
-      <a href="order.html">Order Access</a>
-      <a href="security.html">Security</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="terms.html">Terms</a>
+    <div class="plan-head">
+      <div><h2>Free for 7 days, then pick a plan</h2><p class="lead" style="margin-top:16px">Pay with InstaPay, Vodafone Cash or a card.</p></div>
+      <div class="curr" role="group" aria-label="Show prices in"><button type="button" data-curr="EGP" aria-pressed="true">EGP</button><button type="button" data-curr="USD" aria-pressed="false">USD</button></div>
     </div>
-    <div>&copy; 2026 Coach Anas Mo'men &mdash; Muscle OS. Engineered for Hypertrophy &amp; Strength.</div>
+    <div class="rows plan">
+      <div class="row"><h3>Free trial</h3><p>7 days with the workout log, the 3D body and the food search. No card needed.</p><div class="row-end"><a class="btn btn-primary " data-main-cta href="https://wa.me/201040796017?text=Hi%20Coach%20Anas%2C%20please%20send%20me%20the%20Muscle%20OS%20Mobile%20App%207-Day%20Free%20Trial%20download%20link." target="_blank" rel="noopener noreferrer">Start your 7-day free trial</a></div></div>
+      <div class="row"><div><h3>Monthly</h3><p class="price" style="margin-top:6px"><span data-egp="300 EGP" data-usd="$6">300 EGP</span> <small>a month</small></p></div><p>The full app, with the AI coach, adjusting calorie targets and cloud backup.</p><div class="row-end"><a class="btn btn-line" href="order.html?product=mobile_pro_monthly">Buy one month</a></div></div>
+      <div class="row"><div><h3>Yearly</h3><p class="price" style="margin-top:6px"><span data-egp="3,000 EGP" data-usd="$60">3,000 EGP</span> <small>a year</small></p></div><p>The same full app for 365 days. You save <span data-egp="600 EGP" data-usd="$12">600 EGP</span>, the price of two months.</p><div class="row-end"><a class="btn btn-line" href="order.html?product=mobile_pro_annual">Buy one year</a></div></div>
+    </div>
+    <p style="margin-top:28px">Want a coach as well? The app is included with <a class="link" href="index.html#coaching">1-on-1 coaching</a>.</p>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap wrap-narrow">
+    <div class="band-head"><h2>Questions about the app</h2></div>
+    <div class="faq">
+      <details open><summary>Why does the trial start on WhatsApp?</summary><p>Anas sends each download link personally, so you also have someone to ask if you get stuck setting it up.</p></details>
+      <details><summary>Does it work on iPhone?</summary><p><a href="https://wa.me/201040796017?text=Hi%20Coach%20Anas%2C%20can%20I%20use%20the%20Muscle%20OS%20app%20on%20iPhone%3F" target="_blank" rel="noopener noreferrer">Ask on WhatsApp about iPhone</a> before you buy, and Anas will tell you what is available now.</p></details>
+      <details><summary>Will I be charged after 7 days?</summary><p>No. You don't give a card for the trial. If you want to keep the app, you buy a month or a year yourself.</p></details>
+      <details><summary>Does it work without internet?</summary><p>Yes. Workout logging, food search and the 3D body work offline. Your log is backed up when you are online again. The AI coach needs internet.</p></details>
+      <details><summary>Is my data private?</summary><p>Your logs are kept on your phone. Backup is tied to your own account and encrypted on the way. If Anas coaches you, your log can be used for your check-ins. Read the <a href="privacy.html">privacy page</a> for the details.</p></details>
+      <details><summary>Can I try something without the app?</summary><p>Yes. The <a href="tools/index.html">four free calculators</a> work in your browser with no sign-up.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- SITE FOOTER: same on every page -->
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div class="stack">
+        <a class="brand" href="index.html">Anas Mo'men</a>
+        <p>Strength and muscle coaching, the Muscle OS app and books.</p>
+        <p><a href="https://wa.me/201040796017" target="_blank" rel="noopener noreferrer">WhatsApp</a> &nbsp; <a href="https://instagram.com/anas_moamen1" target="_blank" rel="noopener noreferrer">Instagram</a></p>
+      </div>
+      <div><h3>Train</h3><ul>
+        <li><a href="index.html#coaching">Coaching</a></li><li><a href="app.html">Muscle OS app</a></li><li><a href="books/index.html">Books</a></li><li><a href="order.html">Order</a></li></ul></div>
+      <div><h3>Free</h3><ul>
+        <li><a href="tools/index.html">Calculators</a></li><li><a href="guides/index.html">Guides</a></li><li><a href="books/muscle_os_sample.html">Book sample</a></li><li><a href="knowledge-hub/index.html">Knowledge hub</a></li></ul></div>
+      <div><h3>Your account</h3><ul>
+        <li><a href="portal.html">Log in</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><a href="refund.html">Refunds</a></li></ul></div>
+    </div>
+    <div class="legal">
+      <p>For education, not medical advice. Talk to a doctor before you change your training or diet if you have a health condition.</p>
+      <button type="button" onclick="openMosCookiePreferences()">Cookie options</button>
+      <span>&copy; 2026 Anas Mo'men</span>
+    </div>
   </div>
 </footer>
 
+<div class="sticky-cta"><a class="btn btn-primary " href="https://wa.me/201040796017?text=Hi%20Coach%20Anas%2C%20please%20send%20me%20the%20Muscle%20OS%20Mobile%20App%207-Day%20Free%20Trial%20download%20link." target="_blank" rel="noopener noreferrer">Start your 7-day free trial</a></div>
+
 <script>
-  document.querySelectorAll('.screen-tab').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      var target = btn.getAttribute('data-pane');
-      document.querySelectorAll('.screen-tab').forEach(function(b) { b.classList.toggle('active', b === btn); });
-      document.querySelectorAll('.screen-pane').forEach(function(p) { p.classList.toggle('active', p.id === 'pane-' + target); });
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.screen-tab[data-pane]'));
+  function show(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById('pane-' + t.getAttribute('data-pane')).hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { show(t); });
+    t.addEventListener('keydown', function (e) {
+      var to = { ArrowRight: i + 1, ArrowLeft: i - 1 + tabs.length, Home: 0, End: tabs.length - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      show(tabs[to % tabs.length], true);
     });
   });
+
+  var log = document.getElementById('demoLog'), row = document.getElementById('demoSet'), msg = document.getElementById('demoMsg');
+  log.addEventListener('click', function () {
+    var done = row.classList.toggle('now');
+    row.lastElementChild.textContent = done ? 'Now' : 'Done';
+    log.textContent = done ? 'Log set 3' : 'Undo';
+    msg.textContent = done ? 'Tap once to log it.' : 'Logged. Your rest timer starts.';
+  });
+})();
 </script>
+<script src="assets/js/shell.js"></script>
 <script src="assets/js/mos-consent.js"></script>
 <script src="assets/tracking.js"></script>
 </body>

@@ -1,52 +1,56 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client https://accounts.google.com https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style https://www.gstatic.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: https://*.googleusercontent.com https://accounts.google.com https://www.gstatic.com https://ssl.gstatic.com; frame-src 'self' https://accounts.google.com/gsi/ https://accounts.google.com; connect-src 'self' https://muscleos-access-control.muscleos.workers.dev https://accounts.google.com/gsi/ https://accounts.google.com; frame-ancestors 'self'; base-uri 'self'"><meta charset="UTF-8"><title>Muscle OS — Beta Testers Wanted</title>
-<link rel="stylesheet" href="assets/css/tokens.css">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client https://accounts.google.com https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style https://www.gstatic.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: https://*.googleusercontent.com https://accounts.google.com https://www.gstatic.com https://ssl.gstatic.com; frame-src 'self' https://accounts.google.com/gsi/ https://accounts.google.com; connect-src 'self' https://muscleos-access-control.muscleos.workers.dev https://accounts.google.com/gsi/ https://accounts.google.com; frame-ancestors 'self'; base-uri 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muscle OS tester flyer (A4)</title>
+<meta name="description" content="A printable A4 flyer looking for 3 to 5 intermediate lifters to test Muscle OS training programs for free.">
+<meta name="theme-color" content="#10222A">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/site.css">
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-  body { display: flex; justify-content: center; align-items: center; min-height: 100vh; background: #FAFAF8; padding: 20px; }
-  .flyer { width: 210mm; min-height: 297mm; background: white; padding: 30px 35px; box-shadow: 0 2px 12px rgba(0,0,0,.15); display: flex; flex-direction: column; }
-  .title { font-size: 32px; font-weight: 800; letter-spacing: -.5px; color: #14151A; margin-bottom: 4px; text-transform: uppercase; }
-  .subtitle { font-size: 18px; color: #5B5F68; margin-bottom: 24px; }
-  .divider { height: 3px; background: #E2E8F0; width: 60px; margin-bottom: 20px; }
-  .pitch { font-size: 14px; line-height: 1.6; color: #14151A; margin-bottom: 20px; }
-  .bullets { list-style: none; margin-bottom: 24px; }
-  .bullets li { font-size: 14px; line-height: 1.8; color: #14151A; padding-left: 20px; position: relative; }
-  .bullets li::before { content: "•"; position: absolute; left: 4px; color: #E2E8F0; font-weight: bold; }
-  .qr-box { display: flex; flex-direction: column; align-items: center; justify-content: center; border: 2px dashed #E4E1D8; border-radius: 8px; padding: 20px; margin-bottom: 16px; min-height: 140px; }
-  .qr-box p { font-size: 13px; color: #8A8D96; margin-top: 8px; }
-  .bot-link { background: #f5f5f3; padding: 10px 14px; border-radius: 6px; font-size: 13px; text-align: center; word-break: break-all; color: #14151A; margin-bottom: 6px; }
-  .caption { font-size: 11px; color: #8A8D96; text-align: center; }
-  .footer { margin-top: auto; border-top: 1px solid #E4E1D8; padding-top: 12px; font-size: 11px; color: #8A8D96; text-align: center; }
-  .label { font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px; color: #14151A; margin-bottom: 8px; font-weight: 600; }
-  @media print { body { padding: 0; background: white; } .flyer { box-shadow: none; } }
-</style></head>
-<body>
-<div class="flyer">
-  <div class="label">Free Beta — Limited Spots</div>
-  <div class="title">Muscle OS</div>
-  <div class="subtitle">AI-Powered Training Program</div>
-  <div class="divider"></div>
-  <p class="pitch">
-    <strong>Stalled out?</strong> Muscle OS is an AI coaching system that builds a
-    personalized training program from your unique profile — goals, experience,
-    recovery, and lifestyle. We're looking for <strong>3-5 intermediate lifters</strong>
-    to beta test it for free.
-  </p>
-  <ul class="bullets">
-    <li>Personalized program from a 28-question intake</li>
-    <li>Weekly check-in tracking (weight, readiness, sleep)</li>
-    <li>AI coach chat — ask questions anytime</li>
-    <li>All free, no strings attached</li>
-  </ul>
-  <div class="label">How to Join</div>
-  <div class="qr-box">
-    <div style="width:120px;height:120px;background:#eee;display:flex;align-items:center;justify-content:center;border-radius:4px;font-size:11px;color:#888;">Place QR code here</div>
-    <p>Scan to start</p>
+  @page { size: A4; margin: 0; }
+  .sheet { display: flex; flex-direction: column; width: min(210mm, 100%); min-height: 297mm; margin: 0 auto; background: var(--white); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sheet > * { padding: 14mm 16mm; }
+  .top { background: var(--iron); color: var(--white); }
+  .top p { margin-top: 6mm; font-size: 1.3rem; line-height: 1.45; }
+  .site .top h1 { font-size: clamp(2.3rem, 9vw, 4rem); max-width: none; }
+  .mid { flex: 1; }
+  .mid .ticks { margin-top: 7mm; font-size: 1.2rem; }
+  .join { display: flex; align-items: center; gap: 10mm; background: var(--plate); }
+  .join p { margin-top: 3mm; font-size: 1.15rem; }
+  .qr { flex: none; display: grid; place-items: center; width: 42mm; height: 42mm; padding: 4mm; border: 2px dashed var(--iron); background: var(--white); text-align: center; }
+  @media screen and (max-width: 600px) { .sheet > * { padding: 32px 20px; } .join { flex-direction: column; align-items: flex-start; } }
+  @media print { .sheet { width: 210mm; min-height: 0; height: 296mm; } }
+</style>
+</head>
+<body class="site">
+<main class="sheet">
+  <div class="top">
+    <h1>Test a training program made for you, free</h1>
+    <p>Muscle OS is looking for 3 to 5 intermediate lifters to try it and say what works and what doesn't.</p>
   </div>
-  <div class="bot-link">t.me/MuscleOSBot</div>
-  <p class="caption">Or search @MuscleOSBot on Telegram</p>
-  <div class="footer">Questions? DM @anassmrx on Telegram</div>
-</div>
-</body></html>
+  <div class="mid">
+    <h2>What you get</h2>
+    <ul class="ticks">
+      <li>A program built from 28 questions about your training, goals and recovery</li>
+      <li>A weekly check-in on your weight, sleep and how ready you feel</li>
+      <li>An AI coach you can message with questions</li>
+      <li>All of it free, with no strings attached</li>
+    </ul>
+  </div>
+  <div class="join">
+    <div class="qr">Place QR code here</div>
+    <div>
+      <h2>Scan to start</h2>
+      <p>Or open <a href="https://t.me/MuscleOSBot">t.me/MuscleOSBot</a>, or search for @MuscleOSBot on Telegram.</p>
+      <p>Questions? Message @anassmrx on Telegram.</p>
+    </div>
+  </div>
+</main>
+</body>
+</html>

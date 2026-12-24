@@ -1,130 +1,196 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client https://accounts.google.com https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style https://www.gstatic.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: https://*.googleusercontent.com https://accounts.google.com https://www.gstatic.com https://ssl.gstatic.com; frame-src 'self' https://accounts.google.com/gsi/ https://accounts.google.com; connect-src 'self' https://muscleos-access-control.muscleos.workers.dev https://accounts.google.com/gsi/ https://accounts.google.com; frame-ancestors 'self'; base-uri 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Safety, Ethics &amp; Transparency Policy — Muscle OS</title>
-<meta name="description" content="Muscle OS Artificial Intelligence (AI) safety guidelines, ethical standards, algorithmic guardrails, and non-medical disclosures.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI safety, ethics and transparency policy | Muscle OS</title>
+<meta name="description" content="How Muscle OS uses AI, its safety limits, human checks and why it is not medical advice.">
+<link rel="canonical" href="https://anas-xi.github.io/muscle-os-website/ai-policy.html">
+<meta name="theme-color" content="#10222A">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/site.css">
 <link rel="stylesheet" href="assets/css/mos-consent.css">
-<link rel="stylesheet" href="assets/css/tokens.css">
 <style>
-  *{margin:0;padding:0;box-sizing:border-box}
-  body{background:#08090C;color:#FAFAF8;font-family:'Inter',sans-serif;line-height:1.75}
-  header{padding:28px 0;border-bottom:1px solid rgba(250,250,248,.08);background:rgba(20,21,26,0.95);position:sticky;top:0;z-index:100;backdrop-filter:blur(8px)}
-  .wrap{max-width:760px;margin:0 auto;padding:0 24px}
-  .header-inner{display:flex;align-items:center;justify-content:space-between}
-  .brand{font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:1px;font-size:1.05rem;color:#fff;text-decoration:none}
-  .brand span{color:#E2E8F0}
-  .nav-back{font-size:.8rem;color:#8A8D96;text-decoration:none;font-weight:600;text-transform:uppercase;letter-spacing:.5px;transition:color .2s}
-  .nav-back:hover{color:#E2E8F0}
-  main{padding:48px 0 64px}
-  h1{font-family:'Oswald',sans-serif;font-size:2.2rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;color:#fff}
-  .updated{font-size:.75rem;color:#8A8D96;font-family:'JetBrains Mono',monospace;margin-bottom:32px}
-  .alert-box{background:rgba(239,68,68,0.08);border:1.5px solid rgba(239,68,68,0.3);border-radius:10px;padding:20px 24px;margin-bottom:32px;font-size:.92rem;color:#fff}
-  .alert-box strong{color:#f87171;display:block;font-size:1rem;margin-bottom:6px;text-transform:uppercase;font-family:'Oswald',sans-serif;letter-spacing:.5px}
-  h2{font-family:'Oswald',sans-serif;font-size:1.15rem;text-transform:uppercase;letter-spacing:1.2px;color:#E2E8F0;margin:32px 0 10px}
-  p{margin-bottom:14px;color:rgba(250,250,248,.78);font-size:.94rem}
-  ul{margin:0 0 16px 22px;color:rgba(250,250,248,.78);font-size:.94rem}
-  li{margin-bottom:8px}
-  a{color:#E2E8F0;text-decoration:none}
-  a:hover{text-decoration:underline}
-  .arch-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0}
-  .arch-card{background:#16181F;border:1px solid #2C2E37;border-radius:8px;padding:18px}
-  .arch-card h4{font-family:'Oswald',sans-serif;font-size:.95rem;color:#fff;text-transform:uppercase;margin-bottom:6px;letter-spacing:.5px}
-  .arch-card p{font-size:.85rem;color:#8A8D96;margin-bottom:0}
-  footer{padding:32px 0;border-top:1px solid rgba(250,250,248,.08);text-align:center;font-size:.8rem;color:#8A8D96}
-  footer a{color:#8A8D96;margin:0 10px;text-decoration:none}
-  footer a:hover{color:#E2E8F0}
-  @media(max-width:640px){.arch-grid{grid-template-columns:1fr}}
+  .doc { display: grid; gap: 32px clamp(40px, 6vw, 88px); }
+  .doc > * { min-width: 0; }
+  .doc .prose { overflow-wrap: break-word; }
+  .doc .prose > :first-child { margin-top: 0; }
+  .prose code { padding: 1px 5px; border-radius: 4px; background: var(--white); font: inherit; font-size: .95em; overflow-wrap: anywhere; }
+  .hero-plain h1 { max-width: 18ch; font-size: clamp(2.1rem, 4.6vw, 3.6rem); }
+
+  .policies { margin-top: 64px; padding-top: 28px; border-top: 2px solid currentColor; max-width: 70ch; }
+  .site .policies h2 { font-size: 1.3rem; }
+  .policies ul { display: flex; flex-wrap: wrap; gap: 0 26px; margin-top: 10px; }
+  .policies a { display: inline-block; padding: 10px 0; }
+  .policies a[aria-current] { font-weight: 700; text-decoration: none; }
+
+  .toc { align-self: start; border-block: 2px solid currentColor; }
+  .toc summary { padding: 14px 0; font-weight: 700; cursor: pointer; }
+  .toc li { border-top: 1px solid var(--rule); }
+  .toc a { display: block; padding: 11px 0; font-size: .98rem; line-height: 1.35; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  @media (min-width: 1000px) {
+    .doc { grid-template-columns: 290px minmax(0,1fr); }
+    .toc { position: sticky; top: 92px; max-height: calc(100vh - 116px); overflow: auto; }
+  }
+  .site .prose .panel :is(h2, h3) { margin-top: 0; font-size: 1.25rem; }
+  .prose .panel p { margin-top: 10px; }
 </style>
 </head>
-<body>
-<header>
-  <div class="wrap header-inner">
-    <a href="index.html" class="brand">ANAS MO'MEN <span>COACHING</span></a>
-    <a href="index.html" class="nav-back">&larr; Back to Home</a>
+<body class="site">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- SITE HEADER: same on every page, only the ../ depth and aria-current change -->
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html">Anas Mo'men</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html#coaching">Coaching</a>
+      <a href="app.html">App</a>
+      <a href="books/index.html">Books</a>
+      <a href="tools/index.html">Free tools</a>
+    </nav>
+    <a class="login" href="portal.html">Log in</a>
+    <a class="btn btn-line btn-sm" href="https://wa.me/201040796017?text=Hi%20Coach%20Anas%2C%20I%20want%20to%20apply%20for%201-on-1%20coaching." target="_blank" rel="noopener noreferrer">Apply for coaching</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteMenu">Menu</button>
+  </div>
+  <div class="site-menu" id="siteMenu">
+    <a href="index.html#coaching">Coaching</a>
+    <a href="app.html">App</a>
+    <a href="books/index.html">Books</a>
+    <a href="tools/index.html">Free tools</a>
+    <a href="guides/index.html">Free guides</a>
+    <a href="portal.html">Log in</a>
+    <a class="btn btn-primary btn-lg" href="https://wa.me/201040796017?text=Hi%20Coach%20Anas%2C%20I%20want%20to%20apply%20for%201-on-1%20coaching." target="_blank" rel="noopener noreferrer">Apply for coaching</a>
   </div>
 </header>
-<main>
+
+<main id="main">
+<section class="hero-plain">
   <div class="wrap">
-    <h1>AI Safety, Ethics &amp; Transparency Policy</h1>
-    <div class="updated">Effective Date: September 2026 &middot; Compliant with EU AI Act &amp; FTC Transparency Guidelines</div>
-
-    <div class="alert-box">
-      <strong>Critical Medical &amp; Health Disclaimer</strong>
-      Muscle OS AI systems, algorithmic engines, and automated coaching tools do NOT provide medical advice, diagnosis, or clinical healthcare. They are intended solely for educational, recreational, and informational sports performance purposes for healthy adults. Always obtain medical clearance from a licensed physician before beginning any resistance training or nutritional alteration.
-    </div>
-
-    <h2>1. Scope &amp; Purpose of AI in Muscle OS</h2>
-    <p>Muscle OS utilizes artificial intelligence, heuristic algorithms, and vector retrieval (RAG) to provide evidence-based training and nutritional education. This policy outlines how AI operates within our software, the boundaries we enforce, and how athlete safety is prioritized.</p>
-
-    <div class="arch-grid">
-      <div class="arch-card">
-        <h4>1. Deterministic Mathematics</h4>
-        <p>Caloric baselines, macro ratios, and RPE/RIR percentages are calculated using peer-reviewed scientific formulas (Mifflin-St Jeor, Katch-McArdle, Helms landmarks). These calculations are deterministic, repeatable, and rule-bounded.</p>
+    <h1>AI safety, ethics and transparency policy</h1>
+    <p class="lead">Effective Date: September 2026. Compliant with EU AI Act &amp; FTC Transparency Guidelines.</p>
+  </div>
+</section>
+<section class="band band-tight">
+  <div class="wrap doc">
+    <details class="toc">
+      <summary>Contents</summary>
+      <ul>
+        <li><a href="#s1">1. Scope and purpose of AI in Muscle OS</a></li>
+        <li><a href="#s2">2. Non-medical and non-clinical boundaries</a></li>
+        <li><a href="#s3">3. Human-in-the-loop supervision</a></li>
+        <li><a href="#s4">4. Data privacy and zero public model training</a></li>
+        <li><a href="#s5">5. Algorithmic transparency and hallucination warnings</a></li>
+        <li><a href="#s6">6. Contact and AI safety reporting</a></li>
+      </ul>
+    </details>
+    <div>
+      <article class="prose">
+      <div class="panel">
+      <h2>Critical medical and health disclaimer</h2>
+      <p>Muscle OS AI systems, algorithmic engines, and automated coaching tools do NOT provide medical advice, diagnosis, or clinical healthcare. They are intended solely for educational, recreational, and informational sports performance purposes for healthy adults. Always obtain medical clearance from a licensed physician before beginning any resistance training or nutritional alteration.</p>
       </div>
-      <div class="arch-card">
-        <h4>2. Vector Search (RAG)</h4>
-        <p>Research queries retrieve exact passages from Coach Anas's 277-document scientific research vault via FAISS vector embeddings, grounding all advice in published exercise science.</p>
-      </div>
-      <div class="arch-card">
-        <h4>3. Large Language Models</h4>
-        <p>LLM APIs (such as Google Gemini and Groq) synthesize retrieved literature and assist Coach Anas in drafting conversational explanations and workout adjustments.</p>
-      </div>
-      <div class="arch-card">
-        <h4>4. Human Coach Oversight</h4>
-        <p>Coach Anas Mo'men supervises the algorithmic coaching pipeline, monitors check-in anomalies, and handles client escalations.</p>
-      </div>
-    </div>
 
-    <h2>2. Non-Medical &amp; Non-Clinical Boundaries</h2>
-    <p>The Muscle OS AI system is strictly constrained by the following non-negotiable boundaries:</p>
-    <ul>
+      <h2 id="s1">1. Scope and purpose of AI in Muscle OS</h2>
+      <p>Muscle OS utilizes artificial intelligence, heuristic algorithms, and vector retrieval (RAG) to provide evidence-based training and nutritional education. This policy outlines how AI operates within our software, the boundaries we enforce, and how athlete safety is prioritized.</p>
+
+
+
+      <h3>1. Deterministic mathematics</h3>
+      <p>Caloric baselines, macro ratios, and RPE/RIR percentages are calculated using peer-reviewed scientific formulas (Mifflin-St Jeor, Katch-McArdle, Helms landmarks). These calculations are deterministic, repeatable, and rule-bounded.</p>
+
+      <h3>2. Vector search (RAG)</h3>
+      <p>Research queries retrieve exact passages from Coach Anas's 277-document scientific research vault via FAISS vector embeddings, grounding all advice in published exercise science.</p>
+
+      <h3>3. Large language models</h3>
+      <p>LLM APIs (such as Google Gemini and Groq) synthesize retrieved literature and assist Coach Anas in drafting conversational explanations and workout adjustments.</p>
+
+      <h3>4. Human coach oversight</h3>
+      <p>Coach Anas Mo'men supervises the algorithmic coaching pipeline, monitors check-in anomalies, and handles client escalations.</p>
+
+      <h2 id="s2">2. Non-medical and non-clinical boundaries</h2>
+      <p>The Muscle OS AI system is strictly constrained by the following non-negotiable boundaries:</p>
+      <ul>
       <li><strong>No Clinical Diagnoses:</strong> The system will never diagnose eating disorders, orthopedic pathology, endocrine dysfunctions, or cardiovascular conditions. If red-flag symptoms are detected, the system immediately advises professional medical consultation.</li>
       <li><strong>No Prescription of Extreme Regimens:</strong> Algorithms enforce hard caloric floors (never prescribing diets below estimated basal metabolic rates without physician supervision) and volume ceilings (capping set volumes to prevent overtraining or rhabdomyolysis).</li>
       <li><strong>No Biometric Facial Scanning:</strong> Muscle OS strictly forbids and avoids biometric facial recognition or FaceID analysis on physique check-in photos.</li>
-    </ul>
+      </ul>
 
-    <h2>3. Human-in-the-Loop Supervision</h2>
-    <p>In accordance with high-standard AI governance principles, autonomous decision engines do not operate unchecked. Coach Anas Mo'men actively monitors intake submissions, high-risk triage flags (including SCOFF screening flags and rapid weight fluctuations), and coaching interactions. Users may request human review of any automated recommendation at any time via WhatsApp.</p>
+      <h2 id="s3">3. Human-in-the-loop supervision</h2>
+      <p>In accordance with high-standard AI governance principles, autonomous decision engines do not operate unchecked. Coach Anas Mo'men actively monitors intake submissions, high-risk triage flags (including SCOFF screening flags and rapid weight fluctuations), and coaching interactions. Users may request human review of any automated recommendation at any time via WhatsApp.</p>
 
-    <h2>4. Data Privacy &amp; Zero Public Model Training</h2>
-    <p>We respect the confidentiality of your health, physical, and personal data. Muscle OS maintains an absolute guarantee:</p>
-    <ul>
+      <h2 id="s4">4. Data privacy and zero public model training</h2>
+      <p>We respect the confidentiality of your health, physical, and personal data. Muscle OS maintains an absolute guarantee:</p>
+      <ul>
       <li>Your personal workout logs, biometrics, weight data, and chat history are <strong>NEVER used to train or fine-tune public foundation AI models</strong> (including OpenAI, Google, or Groq public datasets).</li>
       <li>API communications with model providers are governed by enterprise zero-data-retention and non-training terms.</li>
       <li>All client-side data stored in your browser is sandboxed and encrypted/obfuscated.</li>
-    </ul>
+      </ul>
 
-    <h2>5. Algorithmic Transparency &amp; Hallucination Warnings</h2>
-    <p>Generative AI systems are capable of occasional errors, misinterpretations, or hallucinations. Athletes must adhere to the following safety rules:</p>
-    <ul>
+      <h2 id="s5">5. Algorithmic transparency and hallucination warnings</h2>
+      <p>Generative AI systems are capable of occasional errors, misinterpretations, or hallucinations. Athletes must adhere to the following safety rules:</p>
+      <ul>
       <li>Never attempt a working load, exercise variation, or dietary restriction that causes sharp joint pain, dizziness, or physiological distress, regardless of what an automated calculator suggests.</li>
       <li>Individual biomechanics, injury histories, and daily recovery states always supersede algorithmic projections.</li>
       <li>You possess full autonomy: you can override, adjust, or discard any AI recommendation within your client tools at will.</li>
-    </ul>
+      </ul>
 
-    <h2>6. Contact &amp; AI Safety Reporting</h2>
-    <p>If you encounter an unexpected or potentially unsafe AI output, please report it immediately to Coach Anas Mo'men via email at <a href="mailto:ai-safety@muscleos.coach">ai-safety@muscleos.coach</a> or direct WhatsApp at <a href="https://wa.me/201040796017">+20 104 079 6017</a>.</p>
+      <h2 id="s6">6. Contact and AI safety reporting</h2>
+      <p>If you encounter an unexpected or potentially unsafe AI output, please report it immediately to Coach Anas Mo'men via email at <a href="mailto:ai-safety@muscleos.coach">ai-safety@muscleos.coach</a> or direct WhatsApp at <a href="https://wa.me/201040796017">+20 104 079 6017</a>.</p>
+      </article>
+      <nav class="policies" aria-labelledby="otherPolicies">
+        <h2 id="otherPolicies">Other policies</h2>
+        <ul>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="refund.html">Refunds</a></li>
+          <li><a href="dmca.html">Copyright and DMCA</a></li>
+          <li><a href="ai-policy.html" aria-current="page">AI policy</a></li>
+          <li><a href="ai-architecture.html">How the AI works</a></li>
+          <li><a href="security.html">Security</a></li>
+          <li><a href="unsubscribe.html">Unsubscribe</a></li>
+        </ul>
+      </nav>
+    </div>
   </div>
+</section>
 </main>
-<footer>
+
+<!-- SITE FOOTER: same on every page -->
+<footer class="site-foot">
   <div class="wrap">
-    <a href="index.html">Home</a>
-    <a href="privacy.html">Privacy Policy</a>
-    <a href="terms.html">Terms of Service</a>
-    <a href="dmca.html">DMCA</a>
-    <a href="ai-policy.html" style="color:#E2E8F0;">AI Policy</a>
-    <a href="security.html">Security</a>
-    <a href="unsubscribe.html">Unsubscribe</a>
+    <div class="cols">
+      <div class="stack">
+        <a class="brand" href="index.html">Anas Mo'men</a>
+        <p>Strength and muscle coaching, the Muscle OS app and books.</p>
+        <p><a href="https://wa.me/201040796017" target="_blank" rel="noopener noreferrer">WhatsApp</a> &nbsp; <a href="https://instagram.com/anas_moamen1" target="_blank" rel="noopener noreferrer">Instagram</a></p>
+      </div>
+      <div><h3>Train</h3><ul>
+        <li><a href="index.html#coaching">Coaching</a></li><li><a href="app.html">Muscle OS app</a></li><li><a href="books/index.html">Books</a></li><li><a href="order.html">Order</a></li></ul></div>
+      <div><h3>Free</h3><ul>
+        <li><a href="tools/index.html">Calculators</a></li><li><a href="guides/index.html">Guides</a></li><li><a href="books/muscle_os_sample.html">Book sample</a></li><li><a href="knowledge-hub/index.html">Knowledge hub</a></li></ul></div>
+      <div><h3>Your account</h3><ul>
+        <li><a href="portal.html">Log in</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><a href="refund.html">Refunds</a></li></ul></div>
+    </div>
+    <div class="legal">
+      <p>For education, not medical advice. Talk to a doctor before you change your training or diet if you have a health condition.</p>
+      <button type="button" onclick="openMosCookiePreferences()">Cookie options</button>
+      <span>&copy; 2026 Anas Mo'men</span>
+    </div>
   </div>
 </footer>
+
+<script>
+  // The contents list starts open where there is room for it beside the text.
+  if (window.matchMedia('(min-width: 1000px)').matches) document.querySelector('.toc').open = true;
+</script>
+<script src="assets/js/shell.js"></script>
 <script src="assets/js/mos-consent.js"></script>
+<script src="assets/tracking.js"></script>
 </body>
 </html>

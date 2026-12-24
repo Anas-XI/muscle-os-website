@@ -15,13 +15,13 @@
   var document = window.document;
   var MOS_Charts = {};
   var DASH = '\u2014';
-  var FONT = "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+  var FONT = "'Archivo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
   // ───────────────────────── Theme ─────────────────────────
   var TOKENS = {
-    card: ['--mos-card', '#16181F'],
+    card: ['--mos-card', '#182D36'],
     text: ['--mos-text', '#F8FAFC'],
     muted: ['--mos-text-secondary', '#94A3B8'],
     track: ['--mos-viz-dormant', '#242938'],
@@ -45,7 +45,7 @@
     strained: ['--mos-viz-recovery-strained', '#DC3C3D']
   };
   // On paper the surface is white, so the inks and neutrals swap; data colours stay.
-  var PRINT = { card: '#FFFFFF', text: '#14151A', muted: '#475569', track: '#E2E8F0', grid: '#E2E8F0', axis: '#94A3B8' };
+  var PRINT = { card: '#FFFFFF', text: '#152830', muted: '#475569', track: '#E2E8F0', grid: '#E2E8F0', axis: '#94A3B8' };
   var printing = false;
 
   function theme() {
@@ -223,7 +223,7 @@
   function attachTooltip(chart, stage, spec) {
     var canvas = chart.canvas;
     var tip = el('div', 'position:absolute;left:0;top:0;display:none;pointer-events:none;z-index:2;box-sizing:border-box;max-width:100%;' +
-      'padding:6px 10px;border-radius:8px;text-align:left;font:400 12px/1.4 ' + FONT + ';background:var(--mos-card-elevated,#1E212B);' +
+      'padding:6px 10px;border-radius:8px;text-align:left;font:400 12px/1.4 ' + FONT + ';background:var(--mos-card-elevated,#213A44);' +
       'border:1px solid var(--mos-viz-axis,#4A5266);color:var(--mos-text,#F8FAFC)');
     tip.setAttribute('role', 'status');
     var strong = el('strong', 'display:block;font-size:13px;font-weight:600');
@@ -717,7 +717,7 @@
     var t = theme();
     var known = actual !== null && need !== null && need > 0;
     var diff = known ? Math.round((actual - need) * 60) : null;
-    var box = el('div', 'background:var(--mos-card-elevated,#1E212B);border:1px solid var(--mos-border,#232735);border-radius:12px;padding:16px;font:400 13px/1.5 ' + FONT + ';color:var(--mos-text,#F8FAFC)');
+    var box = el('div', 'background:var(--mos-card-elevated,#213A44);border:1px solid var(--mos-border,#34505A);border-radius:12px;padding:16px;font:400 13px/1.5 ' + FONT + ';color:var(--mos-text,#F8FAFC)');
     var row = function(css) { return el('div', 'display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;' + css); };
     var head = row('margin-bottom:4px');
     head.appendChild(el('span', 'font-weight:600', 'Sleep performance'));
@@ -769,7 +769,7 @@
       function paint() {
         btn.setAttribute('aria-pressed', String(!!tag.active));
         btn.style.cssText = 'min-height:44px;padding:8px 14px;border-radius:999px;cursor:pointer;font:600 13px/1.3 ' + FONT + ';color:var(--mos-text,#F8FAFC);' +
-          (tag.active ? 'background:var(--mos-card-elevated,#1E212B);border:1px solid var(--mos-accent,#E2E8F0)' : 'background:transparent;border:1px solid var(--mos-viz-axis,#4A5266)');
+          (tag.active ? 'background:var(--mos-card-elevated,#213A44);border:1px solid var(--mos-accent,#E2E8F0)' : 'background:transparent;border:1px solid var(--mos-viz-axis,#4A5266)');
         btn.textContent = (tag.active ? '\u2713 ' : '+ ') + tag.label + ' (' + effect + ')';
       }
       paint();

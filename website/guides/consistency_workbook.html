@@ -1,1003 +1,441 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
+<meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client https://accounts.google.com https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style https://www.gstatic.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: https://*.googleusercontent.com https://accounts.google.com https://www.gstatic.com https://ssl.gstatic.com; frame-src 'self' https://accounts.google.com/gsi/ https://accounts.google.com; connect-src 'self' https://muscleos-access-control.muscleos.workers.dev https://accounts.google.com/gsi/ https://accounts.google.com; frame-ancestors 'self'; base-uri 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Consistency Workbook — Coach Anas Mo'men | Muscle OS</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
- <meta name="description" content="The Consistency Workbook by Coach Anas Mo'men — practical exercises to build habits, track adherence, and stay on track.">
- <meta property="og:title" content="The Consistency Workbook — Coach Anas Mo'men | Muscle OS">
- <meta property="og:description" content="The Consistency Workbook by Coach Anas Mo'men — practical exercises to build habits, track adherence, and stay on track.">
- <meta property="og:image" content="https://muscleos.is-a.dev/assets/img/coach.jpg">
- <meta property="og:image:width" content="1200">
- <meta property="og:image:height" content="1200">
- <meta property="og:type" content="website">
- <meta property="og:url" content="https://muscleos.is-a.dev/guides/consistency_workbook.html">
- <meta name="twitter:card" content="summary_large_image">
- <meta name="twitter:title" content="The Consistency Workbook — Coach Anas Mo'men | Muscle OS">
- <meta name="twitter:description" content="The Consistency Workbook by Coach Anas Mo'men — practical exercises to build habits, track adherence, and stay on track.">
- <meta name="twitter:image" content="https://muscleos.is-a.dev/assets/img/coach.jpg">
-<link rel="stylesheet" href="../assets/css/tokens.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The consistency workbook: six weeks to habits that stick | Anas Mo'men</title>
+<meta name="description" content="A free six-week workbook from Coach Anas Mo'men for people who know what to do but keep stopping. Fill it in on your phone or print it.">
+<meta name="theme-color" content="#10222A">
+<link rel="canonical" href="https://anas-xi.github.io/muscle-os-website/guides/consistency_workbook.html">
+<meta property="og:title" content="The consistency workbook: six weeks to habits that stick | Anas Mo'men">
+<meta property="og:description" content="A free six-week workbook from Coach Anas Mo'men for people who know what to do but keep stopping. Fill it in on your phone or print it.">
+<meta property="og:image" content="https://anas-xi.github.io/muscle-os-website/assets/photos/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://anas-xi.github.io/muscle-os-website/guides/consistency_workbook.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/mos-consent.css">
 <style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: 'Inter',sans-serif; font-size: 11pt; color: #14151A; background: #FAFAF8; line-height: 1.7; -webkit-font-smoothing: antialiased; }
-@page { size: A4; margin: 0; @bottom-center { content: counter(page); font-family: 'Courier New',Courier,monospace; font-size: 8pt; color: #aaa; } }
-@page :first { margin: 0; @top-center { content: none; } @bottom-center { content: none; } }
-
-h1 { font-family: 'Inter',sans-serif; font-weight: 700; letter-spacing: 0.3px; }
-h2 { font-family: 'Inter',sans-serif; font-weight: 600; letter-spacing: 0.3px; }
-h3 { font-family: 'Inter',sans-serif; font-weight: 600; letter-spacing: 0.3px; }
-.mono { font-family: 'Courier New',Courier,monospace; }
-
-/* ---- Cover ---- */
-.cover { width: 210mm; height: 297mm; background: #08090C; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; page-break-after: always; position: relative; overflow: hidden; }
-.cover-title { font-size: 36pt; color: #E2E8F0; line-height: 1.1; margin-bottom: 14pt; letter-spacing: 0.5px; }
-.cover-subtitle { font-family: 'Inter',sans-serif; font-size: 11pt; color: rgba(226, 232, 240,0.7); margin-bottom: 28pt; font-weight: 300; letter-spacing: 0.5px; max-width: 70%; }
-.cover-divider { width: 50px; height: 2px; background: #E2E8F0; margin-bottom: 28pt; opacity: 0.4; }
-.cover-author { font-family: 'Inter',sans-serif; font-size: 10pt; color: #FAFAF8; letter-spacing: 2px; text-transform: uppercase; opacity: 0.5; }
-
-/* ---- Page ---- */
-.page { width: 210mm; min-height: 297mm; background: #FAFAF8; page-break-before: always; padding: 24pt 28pt; position: relative; }
-.page-inner { max-width: 100%; }
-.page-header { border-bottom: 1px solid #e0e0dd; padding-bottom: 6pt; margin-bottom: 18pt; display: flex; justify-content: space-between; align-items: flex-end; }
-.page-header h1 { font-size: 20pt; color: #14151A; }
-.page-header .page-label { font-family: 'Courier New',Courier,monospace; font-size: 8pt; color: #bbb; text-transform: uppercase; letter-spacing: 1px; }
-
-/* ---- Body Copy ---- */
-.page p { margin: 5pt 0 10pt; font-size: 10.5pt; line-height: 1.7; color: #333; }
-.page p.small { font-size: 9.5pt; color: #888; }
-
-/* ---- Fill-in Lines ---- */
-.fill-group { margin: 12pt 0; }
-.fill-row { display: flex; align-items: center; margin: 6pt 0; gap: 8pt; }
-.fill-label { font-size: 10pt; font-weight: 500; color: #14151A; min-width: 100pt; flex-shrink: 0; }
-.fill-line { flex: 1; border: none; border-bottom: 1.5px solid #ccc; background: transparent; font-family: 'Inter',sans-serif; font-size: 10.5pt; padding: 3pt 0; outline: none; color: #14151A; }
-.fill-line:focus { border-bottom-color: #E2E8F0; }
-.fill-line-lg { min-height: 40pt; border-bottom: 1.5px solid #ccc; padding: 4pt 0; font-family: 'Inter',sans-serif; font-size: 10.5pt; outline: none; width: 100%; background: transparent; resize: none; }
-.fill-line-lg:focus { border-bottom-color: #E2E8F0; }
-
-/* ---- Checkbox ---- */
-.chk { display: inline-flex; align-items: center; gap: 6pt; cursor: pointer; margin: 3pt 0; }
-.chk input[type="checkbox"] { width: 16px; height: 16px; accent-color: #14151A; cursor: pointer; flex-shrink: 0; }
-.chk-label { font-size: 10pt; color: #333; }
-
-/* ---- Checklist Grid ---- */
-.checklist { list-style: none; padding: 0; margin: 8pt 0; }
-.checklist li { padding: 5pt 0; border-bottom: 0.5px solid #f0f0ed; display: flex; align-items: flex-start; gap: 8pt; }
-.checklist li input[type="checkbox"] { width: 16px; height: 16px; accent-color: #14151A; margin-top: 3pt; flex-shrink: 0; }
-
-/* ---- Coach Quote ---- */
-.coach-quote { background: #08090C; color: #FAFAF8; padding: 10pt 14pt; margin: 12pt 0; font-size: 10pt; line-height: 1.6; border-radius: 2px; }
-.coach-quote strong { color: #E2E8F0; }
-.coach-quote .attribution { font-family: 'Courier New',Courier,monospace; font-size: 8pt; color:var(--mos-text-muted, #8B95A7); margin-top: 4pt; }
-
-/* ---- Info Box ---- */
-.info-box { border-left: 3px solid #E2E8F0; background: rgba(226, 232, 240,0.06); padding: 10pt 14pt; margin: 12pt 0; }
-.info-box p { font-size: 10pt; margin: 0; color: #555; }
-
-/* ---- Green Box (Positive) ---- */
-.positive-box { border: 1.5px solid #14151A; border-radius: 4px; padding: 12pt 14pt; margin: 12pt 0; background: #fff; }
-
-/* ---- Level Cards ---- */
-.level-card { border: 1px solid #e0e0dd; border-radius: 4px; padding: 10pt 12pt; margin: 6pt 0; background: #fff; }
-.level-card .level-num { font-family: 'Inter',sans-serif; font-weight: 700; font-size: 16pt; color: #E2E8F0; background: #08090C; display: inline-block; padding: 0 6pt; margin-bottom: 4pt; line-height: 1.4; }
-.level-card .level-title { font-family: 'Inter',sans-serif; font-weight: 600; font-size: 12pt; color: #14151A; }
-.level-card p { font-size: 9.5pt; color: #555; margin: 3pt 0; }
-
-/* ---- Habit Stacking ---- */
-.habit-example { background: #f5f5f3; padding: 10pt 14pt; border-radius: 4px; margin: 10pt 0; }
-.habit-example .ex-label { font-family: 'Courier New',Courier,monospace; font-size: 8pt; color: #888; text-transform: uppercase; letter-spacing: 0.5px; }
-.habit-example p { font-size: 10pt; margin: 2pt 0; }
-
-/* ---- Tracker ---- */
-.tracker-grid td input { width: 100%; border: none; text-align: center; font-family: 'Inter',sans-serif; font-size: 10pt; background: transparent; outline: none; padding: 2pt; }
-.tracker-habit-label { font-family: 'Inter',sans-serif; font-weight: 600; font-size: 11pt; color: #14151A; text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 2pt; }
-
-/* ---- Three-column ---- */
-.three-col { display: flex; gap: 10pt; margin: 8pt 0; }
-.three-col .col { flex: 1; }
-.reflect-label { font-family: 'Inter',sans-serif; font-weight: 600; font-size: 9pt; color: #14151A; text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 2pt; }
-.reflect-input { width: 100%; border: none; border-bottom: 1.5px solid #ddd; padding: 4pt 0; font-family: 'Inter',sans-serif; font-size: 10pt; background: transparent; outline: none; resize: none; min-height: 40pt; }
-.reflect-input:focus { border-bottom-color: #E2E8F0; }
-
-/* ---- Trigger Cards ---- */
-
-/* ---- Setback Steps ---- */
-.setback-step { display: flex; gap: 10pt; margin: 8pt 0; }
-.setback-step .step-num { font-family: 'Inter',sans-serif; font-weight: 700; font-size: 18pt; color: #E2E8F0; background: #08090C; width: 30pt; height: 30pt; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.setback-step .step-content { flex: 1; }
-.setback-step .step-content h3 { font-family: 'Inter',sans-serif; font-weight: 600; font-size: 11pt; color: #14151A; margin-bottom: 2pt; }
-.setback-step .step-content p { font-size: 9.5pt; color: #555; margin: 0; }
-
-/* ---- NSV Log ---- */
-.nsv-entry { display: flex; gap: 10pt; margin: 6pt 0; padding: 6pt 0; border-bottom: 0.5px solid #f0f0ed; }
-.nsv-entry .nsv-date { font-family: 'Courier New',Courier,monospace; font-size: 9pt; color: #888; min-width: 50pt; }
-.nsv-entry .nsv-field { flex: 1; border: none; border-bottom: 1.5px solid #ddd; font-family: 'Inter',sans-serif; font-size: 10pt; padding: 2pt 0; background: transparent; outline: none; }
-.nsv-entry .nsv-field:focus { border-bottom-color: #E2E8F0; }
-
-/* ---- Upsell ---- */
-.upsell { margin-top: 20pt; padding: 14pt; background: #08090C; text-align: center; border-radius: 4px; }
-.upsell p { color: #FAFAF8; font-size: 10.5pt; margin: 4pt 0; }
-.upsell a { font-family: 'Courier New',Courier,monospace; font-size: 10pt; color: #E2E8F0; text-decoration: none; display: inline-block; margin-top: 6pt; padding: 6pt 18pt; border: 1.5px solid #E2E8F0; }
-.upsell a:hover { background: linear-gradient(135deg, #FFFFFF, #CBD5E1); color: #08090C; }
-
-/* ---- Footer ---- */
-.page-footer { position: absolute; bottom: 12pt; left: 28pt; right: 28pt; display: flex; justify-content: space-between; align-items: center; border-top: 0.5px solid #e0e0dd; padding-top: 6pt; }
-.page-footer span { font-size: 7.5pt; color: #bbb; }
-.page-footer a { font-family: 'Courier New',Courier,monospace; font-size: 7.5pt; color: #E2E8F0; text-decoration: none; }
-.mos-nav{position:sticky;top:0;z-index:999;background:rgba(20,21,26,.95);backdrop-filter:blur(8px);border-bottom:1px solid #2C2E37;font-family:'Inter',sans-serif}
-.mos-nav-inner{max-width:1180px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between}
-.mos-brand{font-family:'Inter',sans-serif;font-weight:700;font-size:15px;letter-spacing:.5px;text-transform:uppercase;color:#fff;text-decoration:none}
-.mos-brand span{color:#E2E8F0}
-.mos-nav-links{display:flex;gap:20px;font-size:11px;font-weight:600;letter-spacing:.3px;text-transform:uppercase}
-.mos-nav-links a{color:#C7C9D0;text-decoration:none;transition:color .2s}
-.mos-nav-links a:hover{color:#E2E8F0}
-@media(max-width:600px){.mos-nav-links{gap:10px;font-size:9px}.mos-nav-inner{padding:8px 16px}.mos-brand{font-size:12px}}
-@media print{.mos-nav{display:none!important}.mos-footer{display:none!important}}
-.mos-footer{padding:20px 24px;background:#08090C;border-top:1px solid #2C2E37;font-family:'Inter',sans-serif;text-align:center}
-.mos-footer-inner{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
-.mos-fbrand{font-family:'Inter',sans-serif;font-weight:700;font-size:13px;letter-spacing:.5px;text-transform:uppercase;color:#fff}
-.mos-fbrand span{color:#E2E8F0}
-.mos-fnav a{color:rgba(250,250,248,.5);text-decoration:none;margin:0 8px;font-size:11px;font-weight:500}
-.mos-fnav a:hover{color:#E2E8F0}
-.mos-fsocial a{color:#E2E8F0;text-decoration:none;margin:0 8px;font-size:11px}
-.mos-fcopy{font-size:10px;color:var(--mos-text-muted, #8B95A7);margin-top:6px}
-.guide-intro{background:#08090C;color:#FAFAF8;padding:14pt 18pt;margin:0 0 16pt 0;border-left:3px solid #E2E8F0;border-radius:0 2px 2px 0;font-family:'Inter',sans-serif;font-size:10.5pt;line-height:1.65}
-.guide-intro strong{color:#E2E8F0}
-.guide-intro .book-ref{display:block;margin-top:6pt;font-size:9pt;color:rgba(250,250,248,.5);font-style:italic;border-top:1px solid rgba(226, 232, 240,.15);padding-top:6pt}
-.book-callout{background:rgba(226, 232, 240,.06);border:1px solid rgba(226, 232, 240,.2);border-left:3px solid #E2E8F0;border-radius:2px;padding:8pt 12pt;margin:12pt 0;font-family:'Inter',sans-serif;font-size:9.5pt;color:rgba(250,250,248,.7);line-height:1.5}
-.book-callout strong{color:#E2E8F0}
-.guide-upsell{background:#08090C;margin:28pt 0 16pt;border-radius:4px;border:1px solid rgba(226, 232, 240,.25)}
-.guide-upsell-inner{padding:18pt 20pt;text-align:center}
-.guide-upsell h3{font-family:'Inter',sans-serif;font-size:16pt;font-weight:700;color:#E2E8F0;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8pt}
-.guide-upsell p{font-family:'Inter',sans-serif;font-size:10pt;color:rgba(250,250,248,.65);line-height:1.6;max-width:460px;margin:0 auto 14pt}
-.guide-upsell-cta{display:inline-block;background:linear-gradient(135deg, #FFFFFF, #CBD5E1);color:#08090C;font-family:'Inter',sans-serif;font-size:10pt;font-weight:700;text-transform:uppercase;letter-spacing:1px;padding:10pt 24pt;border-radius:3px;text-decoration:none;transition:opacity .2s}
-.guide-upsell-cta:hover{opacity:.85}
-</style>
-<link rel="stylesheet" href="../assets/css/reader-shell.css">
-<link rel="stylesheet" href="../assets/css/mos-tables.css">
-</head>
-<body>
-<div class="mos-read-progress" id="mosReadProgress" aria-hidden="true"></div>
-<nav class="mos-nav"><div class="mos-nav-inner"><a href="../index.html" class="mos-brand">ANAS MO'MEN <span>COACHING</span></a><div class="mos-nav-links"><a href="../index.html">Home</a><a href="../tools/">Tools</a><a href="../guides/">Guides</a><a href="../books/">Books</a><a href="../index.html#packages">Coaching</a></div></div></nav>
-
-<div class="guide-intro" style="max-width:170mm;margin:10px auto;">
- <strong>The Consistency Workbook</strong> is built on a single insight: the problem is never information, it is doing it consistently enough for long enough to matter. This workbook replaces guilt and willpower with an addition-based habit system, a self-assessment to identify your pattern of inconsistency, and a structured six-week tracker to build momentum that lasts.
- <span class="book-ref">This and related topics are covered in depth in the Diet &amp; Nutrition Book and the Training &amp; Programming Book.</span>
-</div>
-
-<!-- ==================== PAGE 1: COVER ==================== -->
-<div class="cover">
- <div class="cover-title">The Consistency<br>Workbook</div>
- <div class="cover-subtitle">For people who already know what to do.</div>
- <div class="cover-divider"></div>
- <div class="cover-author">Coach Anas Mo'men</div>
-</div>
-
-<!-- ==================== PAGE 2: THIS ISN'T A DIET PLAN ==================== -->
-<div class="page">
- <div class="page-header">
- <h1>This Isn't a Diet Plan</h1>
- <span class="page-label">Welcome</span>
- </div>
- <div class="page-inner">
- <p>You already know what to eat. You've read the articles, followed the plans, maybe even seen results — once. The problem was never information. It was doing it consistently enough for long enough to matter.</p>
- <p>This workbook will not tell you what to eat. It contains no calorie targets, no macro splits, no meal plans, no food lists. If that's what you're looking for, put this down and pick up the <strong>Diet Maxing Quick-Start Guide</strong> instead.</p>
- <div class="coach-quote">
- <strong>This won't tell you what to eat. It'll help you actually do it.</strong>
- <div class="attribution">— Coach Anas Mo'men</div>
- </div>
- <p>What you will find inside:</p>
- <ul style="margin:6pt 0 6pt 1.4em;font-size:10.5pt;color:#555;">
- <li>A single rule that replaces guilt with momentum</li>
- <li>A self-assessment to identify your specific pattern of inconsistency</li>
- <li>A starting level that fits where you are right now</li>
- <li>Weekly trackers that measure what matters (and it's not body weight)</li>
- <li>A setback protocol that won't punish you for falling off</li>
- </ul>
- <p style="margin-top:14pt;">Work through this in order. Skip nothing. If you're tempted to jump ahead to the trackers, start at page 4 instead.</p>
- <div class="book-callout">
- <strong>Full habit design frameworks, behavioural change protocols, and the complete Gentle Entry Protocol in the Diet &amp; Nutrition Book.</strong>
- </div>
- <div class="info-box">
- <p><strong>One request:</strong> Read the next page first. It's the most important page in this entire workbook.</p>
- </div>
- </div>
- <div class="page-footer">
- <span>muscleos.coach</span>
- <a href="https://wa.me/201040796017">Start your coaching journey now &rarr;</a>
- </div>
-</div>
-
-<!-- ==================== PAGE 3: THE ONE RULE ==================== -->
-<div class="page">
- <div class="page-header">
- <h1>The One Rule</h1>
- <span class="page-label">Foundation</span>
- </div>
- <div class="page-inner">
- <p style="font-size:14pt;font-weight:600;color:#14151A;margin-bottom:14pt;">Add. Never subtract.</p>
- <p>Every diet you've ever tried started with subtraction — fewer calories, less sugar, smaller portions, no carbs. Subtraction creates scarcity, and scarcity creates binges, guilt, and the all-or-nothing cycle that derails every attempt.</p>
- <p>This workbook uses one rule instead:</p>
- <div class="coach-quote">
- <strong>You never remove anything. You only add.</strong>
- <div class="attribution">— from the Gentle Entry Protocol</div>
- </div>
- <p>If you're eating fast food five times a week, the answer isn't "eat fast food zero times a week." The answer is <strong>add one home-cooked meal</strong>. If you're drinking two sodas a day, the answer isn't "cut soda." The answer is <strong>add one glass of water</strong> before the first soda.</p>
- <p>Additions crowd out the old behavior naturally. No willpower required. No guilt when you "fail." Because you didn't remove anything — you just didn't add today. And you can try again tomorrow without the weight of another broken rule.</p>
- <div class="positive-box">
- <p style="font-size:10pt;margin:0;"><strong>Your one rule for this workbook:</strong> Every week, you add exactly one thing. That's it. Everything else stays as it is. Next week, you add another. By the end of six weeks, you've built six new habits — without a single day of deprivation.</p>
- </div>
- </div>
- <div class="page-footer">
- <span>muscleos.coach</span>
- <a href="https://wa.me/201040796017">Start your coaching journey now &rarr;</a>
- </div>
-</div>
-
-<!-- ==================== PAGES 4-5: SELF-ASSESSMENT ==================== -->
-<div class="page">
- <div class="page-header">
- <h1>Self-Assessment</h1>
- <span class="page-label">Page 1/2</span>
- </div>
- <div class="page-inner">
- <p>Which pattern sounds most like you? Be honest — this is for you, not for anyone else. You can tick more than one.</p>
-
- <div class="checklist">
- <li><input type="checkbox" id="sa1"><label for="sa1"> <strong>All or nothing</strong> — You're either perfect or you've given up entirely. If one meal goes "off plan," the whole day is a write-off.</label></li>
- <li><input type="checkbox" id="sa2"><label for="sa2"> <strong>The weekend derailment</strong> — Weekdays are clean. Friday night hits and it all falls apart. Monday you restart. Repeat.</label></li>
- <li><input type="checkbox" id="sa3"><label for="sa3"> <strong>Knowledge without action</strong> — You know exactly what to do. You've read every article. You just don't do it. Not laziness — paralysis by analysis.</label></li>
- <li><input type="checkbox" id="sa4"><label for="sa4"> <strong>Emotional eating</strong> — Stress, boredom, loneliness, anger — you eat. Not because you're hungry. Because it's the only coping mechanism that's always available.</label></li>
- <li><input type="checkbox" id="sa5"><label for="sa5"> <strong>The start-stop cycle</strong> — You start strong every time. Two weeks in, you stop. No particular reason. You just lose momentum.</label></li>
- <li><input type="checkbox" id="sa6"><label for="sa6"> <strong>Quiet quitting</strong> — You never explicitly give up. You just slowly do less. Skip one workout. Skip another. Then you're back to zero without making a decision.</label></li>
- </div>
-
- <p style="margin-top:14pt;"><strong>What this means for your workbook:</strong></p>
- <div class="info-box">
- <p><strong>All-or-nothing, Weekend derailment, Start-stop cycle</strong> — Focus on <strong>Level 1</strong> next page. The addiction mindset needs the gentlest possible start. Your tracker priority: <strong>consistency, no matter how small.</strong></p>
- </div>
- <div class="info-box" style="margin-top:6pt;">
- <p><strong>Emotional eating</strong> — The trigger log and 10-minute rule (page 22) will be your most important tools. Your tracker priority: <strong>awareness before change.</strong></p>
- </div>
- <div class="info-box" style="margin-top:6pt;">
- <p><strong>Knowledge without action, Quiet quitting</strong> — You need external structure more than information. Start at whichever level you honestly think you'll maintain. Your tracker priority: <strong>accountability.</strong></p>
- </div>
- </div>
- <div class="page-footer">
- <span>muscleos.coach</span>
- <a href="https://wa.me/201040796017">Start your coaching journey now &rarr;</a>
- </div>
-</div>
-
-<div class="page">
- <div class="page-header">
- <h1>Your Triggers</h1>
- <span class="page-label">Page 2/2</span>
- </div>
- <div class="page-inner">
- <p>Fill this out after you've observed yourself for a few days. Don't guess — wait until you notice a pattern.</p>
-
- <div class="fill-group">
- <div class="fill-row">
- <span class="fill-label">Situation</span>
- <input class="fill-line" type="text" placeholder="e.g. after work, before bed, when alone">
- </div>
- <div class="fill-row">
- <span class="fill-label">What I felt</span>
- <input class="fill-line" type="text" placeholder="e.g. stressed, bored, anxious, tired">
- </div>
- <div class="fill-row">
- <span class="fill-label">What I did</span>
- <input class="fill-line" type="text" placeholder="e.g. ate, scrolled phone, skipped workout">
- </div>
- <div class="fill-row">
- <span class="fill-label">What I actually needed</span>
- <input class="fill-line" type="text" placeholder="e.g. rest, connection, a break, fun">
- </div>
- </div>
-
- <p style="margin-top:16pt;"><strong>Patterns I notice (write after 3+ entries):</strong></p>
- <textarea class="fill-line-lg" rows="4" placeholder="I notice that I tend to..."></textarea>
- </div>
- <div class="page-footer">
- <span>muscleos.coach</span>
- <a href="https://wa.me/201040796017">Start your coaching journey now &rarr;</a>
- </div>
-</div>
-
-<!-- ==================== PAGE 6: YOUR STARTING POINT ==================== -->
-<div class="page">
- <div class="page-header">
- <h1>Your Starting Point</h1>
- <span class="page-label">Pick a Level</span>
- </div>
- <div class="page-inner">
- <p>Pick the level that honestly matches where you are right now — not where you wish you were. The goal is to stay consistent at your chosen level, not to advance as fast as possible.</p>
-
- <div class="level-card">
- <div><span class="level-num">One</span></div>
- <div class="level-title">Awareness Only — "I just need to start"</div>
- <p>No tracking. No rules. No targets. You add one thing per week from a simple list. The only metric is: did you do it? Training is whatever feels good, 20-40 minutes. No performance tracking. No bodyweight measurement.</p>
- <p><strong>Duration:</strong> Minimum 4 weeks. Stay here until the addition feels automatic.</p>
- </div>
-
- <div class="level-card">
- <div><span class="level-num">Two</span></div>
- <div class="level-title">Gentle Structure — "I can handle some guidelines"</div>
- <p>You keep the addition habit from Level 1, and add minimal structure: three meals with a protein source, a regular training schedule (track which exercises you do, not the weight), and optional snack timing. Still no calorie counting, no deficits, no banned foods.</p>
- <p><strong>Duration:</strong> 4 weeks minimum before considering Level 3.</p>
- </div>
-
- <div class="level-card">
- <div><span class="level-num">Three</span></div>
- <div class="level-title">Full Structure — "I'm stable and I want more"</div>
- <p>Full tracking: exercises, sets, reps, weight. Protein awareness (aim for 1.6 g/kg). Still no calorie deficit, no banned foods, no rules that can be "broken." If tracking triggers restriction thoughts, return to Level 2 immediately.</p>
- <p><strong>Requires:</strong> 8+ consecutive weeks of consistency at Level 2 first.</p>
- </div>
-
- <div class="positive-box">
- <p style="font-size:10pt;margin:0;"><strong>My chosen level:</strong> &nbsp;<input type="text" class="fill-line" style="display:inline;width:80pt;" placeholder="Level 1 / 2 / 3"></p>
- <p style="font-size:10pt;margin:4pt 0 0;"><strong>I commit to staying here for:</strong> &nbsp;<input type="text" class="fill-line" style="display:inline;width:80pt;" placeholder="4 weeks"></p>
- </div>
- </div>
- <div class="page-footer">
- <span>muscleos.coach</span>
- <a href="https://wa.me/201040796017">Start your coaching journey now &rarr;</a>
- </div>
-</div>
-
-<!-- ==================== PAGE 7: IDENTITY GOAL-SETTING ==================== -->
-<div class="page">
- <div class="page-header">
- <h1>Identity Goal-Setting</h1>
- <span class="page-label">Who Are You Becoming?</span>
- </div>
- <div class="page-inner">
- <p>Outcome goals ("lose 10 kg") don't sustain consistency. Identity goals ("become someone who trains") do. Because once you see yourself as that person, the behavior is just what that person does.</p>
-
- <div class="coach-quote">
- <strong>Don't ask what you want to achieve. Ask who you want to become.</strong>
- </div>
-
- <div class="fill-group" style="margin-top:14pt;">
- <p><strong>Who do you want to become?</strong> (one sentence, present tense):</p>
- <input class="fill-line" type="text" placeholder="e.g. I am someone who moves her body every day.">
-
- <p style="margin-top:12pt;"><strong>What would that person do today?</strong> (one action):</p>
- <input class="fill-line" type="text" placeholder="e.g. She would take a 15-minute walk after lunch.">
-
- <p style="margin-top:12pt;"><strong>What would they do when they don't feel like it?</strong> (your non-negotiable minimum):</p>
- <input class="fill-line" type="text" placeholder="e.g. They would do 5 minutes instead of skipping.">
-
- <p style="margin-top:12pt;"><strong>What's one thing you can add today that this version of you would do?</strong></p>
- <input class="fill-line" type="text" placeholder="e.g. Drink a glass of water before coffee.">
- </div>
- </div>
- <div class="page-footer">
- <span>muscleos.coach</span>
- <a href="https://wa.me/201040796017">Start your coaching journey now &rarr;</a>
- </div>
-</div>
-
-<!-- ==================== PAGES 8-9: HABIT STACKING GUIDE ==================== -->
-<div class="page">
- <div class="page-header">
- <h1>Habit Stacking Guide</h1>
- <span class="page-label">The Formula</span>
- </div>
- <div class="page-inner">
- <p>New habits stick best when attached to existing routines. The formula:</p>
- <div class="coach-quote">
- <strong>After [existing habit], I will [new habit].</strong>
- </div>
-
- <p><strong>Worked example:</strong></p>
- <div class="habit-example">
- <div class="ex-label">Existing habit</div>
- <p>I pour my morning coffee every day.</div>
- </div>
- <div class="habit-example" style="margin-top:4pt;">
- <div class="ex-label">Stack</div>
- <p><strong>After</strong> I pour my morning coffee, <strong>I will</strong> drink one full glass of water before taking the first sip.</p>
- </div>
- <div class="habit-example" style="margin-top:4pt;">
- <div class="ex-label">Why it works</div>
- <p>Coffee-making is automatic. No willpower required. The water addition rides on top of an existing loop.</p>
- </div>
-
- <div class="info-box">
- <p><strong>Rule:</strong> The new habit must take less than 2 minutes. If it takes longer, break it into a smaller version. "Do one rep" instead of "complete a full workout." The micro-action builds the identity; the full workout comes naturally.</p>
- </div>
- </div>
- <div class="page-footer">
- <span>muscleos.coach</span>
- <a href="https://wa.me/201040796017">Start your coaching journey now &rarr;</a>
- </div>
-</div>
-
-<div class="page">
- <div class="page-header">
- <h1>Your Habit Stack</h1>
- <span class="page-label">Fill This In</span>
- </div>
- <div class="page-inner">
- <p>Write your own habit stacks. Start with the most automatic part of your day.</p>
-
- <div class="fill-group">
- <p><strong>Existing habit 1</strong> (something you do every day without fail):</p>
- <input class="fill-line" type="text" placeholder="e.g. Brush my teeth in the morning">
- <p style="margin-top:4pt;"><strong>New habit to add:</strong></p>
- <input class="fill-line" type="text" placeholder="e.g. Do 5 deep breaths">
-
- <p style="margin-top:14pt;"><strong>Existing habit 2:</strong></p>
- <input class="fill-line" type="text" placeholder="e.g. I sit down for lunch">
- <p style="margin-top:4pt;"><strong>New habit to add:</strong></p>
- <input class="fill-line" type="text" placeholder="e.g. Eat one vegetable serving first">
-
- <p style="margin-top:14pt;"><strong>Existing habit 3:</strong></p>
- <input class="fill-line" type="text" placeholder="e.g. I change out of work clothes">
- <p style="margin-top:4pt;"><strong>New habit to add:</strong></p>
- <input class="fill-line" type="text" placeholder="e.g. Put on training clothes">
- </div>
-
- <div class="positive-box" style="margin-top:14pt;">
- <p style="font-size:10pt;margin:0;"><strong>Week 1 addition (from Habit Stack 1, 2, or 3 above):</strong></p>
- <input class="fill-line" type="text" placeholder="The one thing you'll actually do this week">
- </div>
- </div>
- <div class="page-footer">
- <span>muscleos.coach</span>
- <a href="https://wa.me/201040796017">Start your coaching journey now &rarr;</a>
- </div>
-</div>
-
-<!-- ==================== PAGES 10-21: WEEKLY TRACKERS (6) ==================== -->
-<div class="page">
- <div class="page-header">
- <h1>Week 1 Tracker</h1>
- <span class="page-label">Your Addition This Week</span>
- </div>
- <div class="page-inner">
- <div class="positive-box">
- <p style="font-size:10pt;margin:0;"><strong>My one addition this week:</strong></p>
- <input class="fill-line" type="text" placeholder="e.g. Drink one glass of water before morning coffee">
- </div>
-
- <div class="mos-table-wrap" role="region" aria-label="Daily tracker" tabindex="0">
-<table class="mos-table mos-table--paper tracker-grid">
- <thead>
- <tr><th scope="col" style="width:14%;">Day</th><th scope="col">Did I do it?</th><th scope="col">Notes</th></tr>
- </thead>
- <tbody>
- <tr><td class="day-label">Mon</td><td><input type="text" placeholder="&check;"></td><td><input type="text" placeholder="How did it feel?"></td></tr>
- <tr><td class="day-label">Tue</td><td><input type="text" placeholder="&check;"></td><td><input type="text"></td></tr>
- <tr><td class="day-label">Wed</td><td><input type="text"></td><td><input type="text"></td></tr>
- <tr><td class="day-label">Thu</td><td><input type="text"></td><td><input type="text"></td></tr>
- <tr><td class="day-label">Fri</td><td><input type="text"></td><td><input type="text"></td></tr>
- <tr><td class="day-label">Sat</td><td><input type="text"></td><td><input type="text"></td></tr>
- <tr><td class="day-label">Sun</td><td><input type="text"></td><td><input type="text"></td></tr>
- </tbody>
- </table>
-</div>
-
- <p style="margin-top:10pt;"><strong>What got in the way?</strong></p>
- <textarea class="fill-line-lg" rows="2" placeholder="Be specific. No judgment. Just observe."></textarea>
-
- <div class="three-col">
- <div class="col">
- <div class="reflect-label">Energy this week</div>
- <input class="reflect-input" rows="1" style="min-height:auto;" placeholder="1-10">
- </div>
- <div class="col">
- <div class="reflect-label">Mood this week</div>
- <input class="reflect-input" rows="1" style="min-height:auto;" placeholder="1-10">
- </div>
- <div class="col">
- <div class="reflect-label">I felt most consistent when&hellip;</div>
- <input class="reflect-input" rows="1" style="min-height:auto;" placeholder="...">
- </div>
- </div>
- </div>
- <div class="page-footer">
- <span>muscleos.coach &middot; Week 1 of 6</span>
- <a href="https://wa.me/201040796017">Start your coaching journey now &rarr;</a>
- </div>
-</div>
-
-<div class="page">
- <div class="page-header">
- <h1>Week 2 Tracker</h1>
- <span class="page-label">Adding Another Layer</span>
- </div>
- <div class="page-inner">
- <div class="positive-box">
- <p style="font-size:10pt;margin:0;"><strong>My one addition this week:</strong> (new or keep previous? Your call.)</p>
- <input class="fill-line" type="text" placeholder="e.g. Add a vegetable to one meal">
- </div>
-
- <div class="mos-table-wrap" role="region" aria-label="Daily tracker" tabindex="0">
-<table class="mos-table mos-table--paper tracker-grid">
- <thead>
- <tr><th scope="col" style="width:14%;">Day</th><th scope="col">Did I do it?</th><th scope="col">Notes</th></tr>
- </thead>
- <tbody>
- <tr><td class="day-label">Mon</td><td><input type="text"></td><td><input type="text"></td></tr>
- <tr><td class="day-label">Tue</td><td><input type="text"></td><td><input type="text"></td></tr>
- <tr><td class="day-label">Wed</td><td><input type="text"></td><td><input type="text"></td></tr>
- <tr><td class="day-label">Thu</td><td><input type="text"></td><td><input type="text"></td></tr>
- <tr><td class="day-label">Fri</td><td><input type="text"></td><td><input type="text"></td></tr>
- <tr><td class="day-label">Sat</td><td><input type="text"></td><td><input type="text"></td></tr>
- <tr><td class="day-label">Sun</td><td><input type="text"></td><td><input type="text"></td></tr>
- </tbody>
- </table>
-</div>
-
- <p style="margin-top:10pt;"><strong>What got in the way?</strong></p>
- <textarea class="fill-line-lg" rows="2" placeholder="Same observation. Different week."></textarea>
-
- <div class="three-col">
- <div class="col">
- <div class="reflect-label">Energy</div>
- <input class="reflect-input" style="min-height:auto;" placeholder="1-10">
- </div>
- <div class="col">
- <div class="reflect-label">Mood</div>
- <input class="reflect-input" style="min-height:auto;" placeholder="1-10">
- </div>
- <div class="col">
- <div class="reflect-label">Compared to last week&hellip;</div>
- <input class="reflect-input" style="min-height:auto;" placeholder="Better / Same / Harder">
- </div>
- </div>
- </div>
- <div class="page-footer">
- <span>muscleos.coach &middot; Week 2 of 6</span>
- <a href="https://wa.me/201040796017">Start your coaching journey now &rarr;</a>
- </div>
-</div>
-
-<div class="page">
- <div class="page-header">
- <h1>Week 3 Tracker</h1>
- <span class="page-label">Building Momentum</span>
- </div>
- <div class="page-inner">
- <div class="positive-box">
- <p style="font-size:10pt;margin:0;"><strong>My one addition this week:</strong></p>
- <input class="fill-line" type="text" placeholder="e.g. 15-minute walk after lunch">
- </div>
-
- <div class="mos-table-wrap" role="region" aria-label="Daily tracker" tabindex="0">
-<table class="mos-table mos-table--paper tracker-grid">
- <thead>
- <tr><th scope="col" style="width:14%;">Day</th><th scope="col">Did I do it?</th><th scope="col">Notes</th></tr>
- </thead>
- <tbody>
- <tr><td class="day-label">Mon</td><td><input type="text"></td><td><input type="text"></td></tr>
- <tr><td class="day-label">Tue</td><td><input type="text"></td><td><input type="text"></td></tr>
- <tr><td class="day-label">Wed</td><td><input type="text"></td><td><input type="text"></td></tr>
- <tr><td class="day-label">Thu</td><td><input type="text"></td><td><input type="text"></td></tr>
- <tr><td class="day-label">Fri</td><td><input type="text"></td><td><input type="text"></td></tr>
- <tr><td class="day-label">Sat</td><td><input type="text"></td><td><input type="text"></td></tr>
- <tr><td class="day-label">Sun</td><td><input type="text"></td><td><input type="text"></td></tr>
- </tbody>
- </table>
-</div>
-
- <p style="margin-top:10pt;"><strong>What got in the way?</strong></p>
- <textarea class="fill-line-lg" rows="2" placeholder="Notice any patterns yet?"></textarea>
-
- <div class="three-col">
- <div class="col">
- <div class="reflect-label">Energy</div>
- <input class="reflect-input" style="min-height:auto;" placeholder="1-10">
- </div>
- <div class="col">
- <div class="reflect-label">Mood</div>
- <input class="reflect-input" style="min-height:auto;" placeholder="1-10">
- </div>
- <div class="col">
- <div class="reflect-label">Am I still on my chosen level?</div>
- <input class="reflect-input" style="min-height:auto;" placeholder="Yes / Considering a change">
- </div>
- </div>
- </div>
- <div class="page-footer">
- <span>muscleos.coach &middot; Week 3 of 6</span>
- <a href="https://wa.me/201040796017">Start your coaching journey now &rarr;</a>
- </div>
-</div>
-
-<div class="page">
- <div class="page-header">
- <h1>Week 4 Tracker</h1>
- <span class="page-label">Halfway Checkpoint</span>
- </div>
- <div class="page-inner">
- <div class="positive-box">
- <p style="font-size:10pt;margin:0;"><strong>My one addition this week:</strong></p>
- <input class="fill-line" type="text" placeholder="e.g. One workout session this week">
- </div>
-
- <div class="mos-table-wrap" role="region" aria-label="Daily tracker" tabindex="0">
-<table class="mos-table mos-table--paper tracker-grid">
- <thead>
- <tr><th scope="col" style="width:14%;">Day</th><th scope="col">Did I do it?</th><th scope="col">Notes</th></tr>
- </thead>
- <tbody>
- <tr><td class="day-label">Mon</td><td><input type="text"></td><td><input type="text"></td></tr>
- <tr><td class="day-label">Tue</td><td><input type="text"></td><td><input type="text"></td></tr>
- <tr><td class="day-label">Wed</td><td><input type="text"></td><td><input type="text"></td></tr>
- <tr><td class="day-label">Thu</td><td><input type="text"></td><td><input type="text"></td></tr>
- <tr><td class="day-label">Fri</td><td><input type="text"></td><td><input type="text"></td></tr>
- <tr><td class="day-label">Sat</td><td><input type="text"></td><td><input type="text"></td></tr>
- <tr><td class="day-label">Sun</td><td><input type="text"></td><td><input type="text"></td></tr>
- </tbody>
- </table>
-</div>
-
- <p style="margin-top:10pt;"><strong>Midpoint reflection — what's different from 4 weeks ago?</strong></p>
- <textarea class="fill-line-lg" rows="2" placeholder="Think about energy, mood, how you talk to yourself, not just what you did."></textarea>
-
- <div class="three-col">
- <div class="col">
- <div class="reflect-label">Energy</div>
- <input class="reflect-input" style="min-height:auto;" placeholder="1-10">
- </div>
- <div class="col">
- <div class="reflect-label">Mood</div>
- <input class="reflect-input" style="min-height:auto;" placeholder="1-10">
- </div>
- <div class="col">
- <div class="reflect-label">Rate your consistency</div>
- <input class="reflect-input" style="min-height:auto;" placeholder="1-10">
- </div>
- </div>
- </div>
- <div class="page-footer">
- <span>muscleos.coach &middot; Week 4 of 6</span>
- <a href="https://wa.me/201040796017">Start your coaching journey now &rarr;</a>
- </div>
-</div>
-
-<div class="page">
- <div class="page-header">
- <h1>Week 5 Tracker</h1>
- <span class="page-label">Reinforcing</span>
- </div>
- <div class="page-inner">
- <div class="positive-box">
- <p style="font-size:10pt;margin:0;"><strong>My one addition this week:</strong></p>
- <input class="fill-line" type="text" placeholder="e.g. One glass of water with dinner">
- </div>
-
- <div class="mos-table-wrap" role="region" aria-label="Daily tracker" tabindex="0">
-<table class="mos-table mos-table--paper tracker-grid">
- <thead>
- <tr><th scope="col" style="width:14%;">Day</th><th scope="col">Did I do it?</th><th scope="col">Notes</th></tr>
- </thead>
- <tbody>
- <tr><td class="day-label">Mon</td><td><input type="text"></td><td><input type="text"></td></tr>
- <tr><td class="day-label">Tue</td><td><input type="text"></td><td><input type="text"></td></tr>
- <tr><td class="day-label">Wed</td><td><input type="text"></td><td><input type="text"></td></tr>
- <tr><td class="day-label">Thu</td><td><input type="text"></td><td><input type="text"></td></tr>
- <tr><td class="day-label">Fri</td><td><input type="text"></td><td><input type="text"></td></tr>
- <tr><td class="day-label">Sat</td><td><input type="text"></td><td><input type="text"></td></tr>
- <tr><td class="day-label">Sun</td><td><input type="text"></td><td><input type="text"></td></tr>
- </tbody>
- </table>
-</div>
-
- <p style="margin-top:10pt;"><strong>What got in the way?</strong></p>
- <textarea class="fill-line-lg" rows="2" placeholder="By now you might see a clear pattern."></textarea>
-
- <div class="three-col">
- <div class="col">
- <div class="reflect-label">Energy</div>
- <input class="reflect-input" style="min-height:auto;" placeholder="1-10">
- </div>
- <div class="col">
- <div class="reflect-label">Mood</div>
- <input class="reflect-input" style="min-height:auto;" placeholder="1-10">
- </div>
- <div class="col">
- <div class="reflect-label">Which addition felt easiest?</div>
- <input class="reflect-input" style="min-height:auto;" placeholder="...">
- </div>
- </div>
- </div>
- <div class="page-footer">
- <span>muscleos.coach &middot; Week 5 of 6</span>
- <a href="https://wa.me/201040796017">Start your coaching journey now &rarr;</a>
- </div>
-</div>
-
-<div class="page">
- <div class="page-header">
- <h1>Week 6 Tracker</h1>
- <span class="page-label">Final Week</span>
- </div>
- <div class="page-inner">
- <div class="positive-box">
- <p style="font-size:10pt;margin:0;"><strong>My one addition this week:</strong></p>
- <input class="fill-line" type="text" placeholder="e.g. A 5-minute post-dinner walk">
- </div>
-
- <div class="mos-table-wrap" role="region" aria-label="Daily tracker" tabindex="0">
-<table class="mos-table mos-table--paper tracker-grid">
- <thead>
- <tr><th scope="col" style="width:14%;">Day</th><th scope="col">Did I do it?</th><th scope="col">Notes</th></tr>
- </thead>
- <tbody>
- <tr><td class="day-label">Mon</td><td><input type="text"></td><td><input type="text"></td></tr>
- <tr><td class="day-label">Tue</td><td><input type="text"></td><td><input type="text"></td></tr>
- <tr><td class="day-label">Wed</td><td><input type="text"></td><td><input type="text"></td></tr>
- <tr><td class="day-label">Thu</td><td><input type="text"></td><td><input type="text"></td></tr>
- <tr><td class="day-label">Fri</td><td><input type="text"></td><td><input type="text"></td></tr>
- <tr><td class="day-label">Sat</td><td><input type="text"></td><td><input type="text"></td></tr>
- <tr><td class="day-label">Sun</td><td><input type="text"></td><td><input type="text"></td></tr>
- </tbody>
- </table>
-</div>
-
- <p style="margin-top:10pt;"><strong>Six-week reflection — what has changed?</strong></p>
- <textarea class="fill-line-lg" rows="3" placeholder="Look back at Week 1. What's different? Not just physically. How do you think about yourself now?"></textarea>
- </div>
- <div class="page-footer">
- <span>muscleos.coach &middot; Week 6 of 6</span>
- <a href="https://wa.me/201040796017">Start your coaching journey now &rarr;</a>
- </div>
-</div>
-
-<!-- ==================== PAGE 22: THE 10-MINUTE RULE ==================== -->
-<div class="page">
- <div class="page-header">
- <h1>The 10-Minute Rule</h1>
- <span class="page-label">Urge Management</span>
- </div>
- <div class="page-inner">
- <p>When the urge to do the thing you're trying not to do arises — eat, skip a workout, scroll instead of sleep — use this five-step framework. It works for any urge, not just food.</p>
-
- <div class="positive-box">
- <p><strong>Step 1 — Notice</strong><br><span style="font-size:10pt;color:#555;">Say it: "I am having the urge to <input class="fill-line" type="text" style="display:inline;width:120pt;" placeholder="binge / skip / eat">." No judgment. No shame. Just noticing.</span></p>
- <p style="margin-top:8pt;"><strong>Step 2 — Wait</strong><br><span style="font-size:10pt;color:#555;">Set a timer for 10 minutes. Do not act during this time.</span></p>
- <p style="margin-top:8pt;"><strong>Step 3 — Do something else</strong><br><span style="font-size:10pt;color:#555;">Walk, text someone, shower, breathe (4-7-8 pattern), hold an ice cube, brush your teeth.</span></p>
- <p style="margin-top:8pt;"><strong>Step 4 — After 10 minutes</strong><br><span style="font-size:10pt;color:#555;">Urge passed? Great. Continue.<br>Still there? Do the thing. No guilt. The 10 minutes built awareness, even if you acted.</span></p>
- <p style="margin-top:8pt;"><strong>Step 5 — Record (optional)</strong></p>
- </div>
-
- <p style="margin-top:10pt;"><strong>My common triggers:</strong></p>
- <div class="mos-table-wrap" role="region" aria-label="Triggers and alternatives" tabindex="0">
-<table class="mos-table mos-table--paper trigger-table">
- <thead><tr><th scope="col">Trigger</th><th scope="col">My alternative action</th></tr></thead>
- <tbody>
- <tr><td class="trigger-cat">Stress</td><td><input class="fill-line" type="text" placeholder="e.g. 2 minutes of breathing"></td></tr>
- <tr><td class="trigger-cat">Restriction</td><td><input class="fill-line" type="text" placeholder="e.g. Eat something pre-emptively"></td></tr>
- <tr><td class="trigger-cat">Boredom</td><td><input class="fill-line" type="text" placeholder="e.g. Walk, call someone"></td></tr>
- <tr><td class="trigger-cat">Social</td><td><input class="fill-line" type="text" placeholder="e.g. Anchor phrase"></td></tr>
- <tr><td class="trigger-cat">Emotional</td><td><input class="fill-line" type="text" placeholder="e.g. Non-food comfort list"></td></tr>
- </tbody>
- </table>
-</div>
- </div>
- <div class="page-footer">
- <span>muscleos.coach</span>
- <a href="https://wa.me/201040796017">Start your coaching journey now &rarr;</a>
- </div>
-</div>
-
-<!-- ==================== PAGE 23: SETBACK PROTOCOL ==================== -->
-<div class="page">
- <div class="page-header">
- <h1>Setback Protocol</h1>
- <span class="page-label">How to Restart</span>
- </div>
- <div class="page-inner">
- <p>You will miss a day. You might miss a week. This is not failure — it's part of the cycle. The only real failure is letting the missed time turn into permanent stop.</p>
-
- <div class="coach-quote">
- <strong>Missing a day doesn't make you someone who gives up. Getting back up does.</strong>
- </div>
-
- <p><strong>When you miss:</strong></p>
-
- <div class="setback-step">
- <div class="step-num">1</div>
- <div class="step-content">
- <h3>Notice without judgement</h3>
- <p>"I missed [X] days. That's information, not a verdict." Guilt keeps you stuck. Observation lets you adjust.</p>
- </div>
- </div>
-
- <div class="setback-step">
- <div class="step-num">2</div>
- <div class="step-content">
- <h3>Ask why (factually, not emotionally)</h3>
- <p>Was it illness? Schedule chaos? Emotional overload? Or did the habit just not stick yet? The reason determines the fix.</p>
- </div>
- </div>
-
- <div class="setback-step">
- <div class="step-num">3</div>
- <div class="step-content">
- <h3>Shrink the habit, don't abandon it</h3>
- <p>If you can't do the full addition, do a micro version. One bite of a vegetable. One glass of water. Five minutes of movement. The act of doing <em>something</em> reinforces the identity.</p>
- </div>
- </div>
-
- <div class="setback-step">
- <div class="step-num">4</div>
- <div class="step-content">
- <h3>Resume without compensation</h3>
- <p>Do NOT try to "make up" for missed days. No extra workouts. No stricter eating. Compensation leads to burnout and the all-or-nothing cycle. Just continue from today.</p>
- </div>
- </div>
-
- <div class="info-box" style="margin-top:10pt;">
- <p><strong>If you've missed more than two weeks:</strong> Consider dropping down a level (e.g. Level 2 to Level 1). This is not failure — it's intelligent restarting. You'll advance faster from a level you can actually sustain.</p>
- </div>
- </div>
- <div class="page-footer">
- <span>muscleos.coach</span>
- <a href="https://wa.me/201040796017">Start your coaching journey now &rarr;</a>
- </div>
-</div>
-
-<!-- ==================== PAGES 24-25: NON-SCALE VICTORIES ==================== -->
-<div class="page">
- <div class="page-header">
- <h1>Non-Scale Victories</h1>
- <span class="page-label">What Actually Matters</span>
- </div>
- <div class="page-inner">
- <p>Body weight tells you almost nothing about whether you're making progress. It shifts with hydration, hormones, meal timing, and a dozen other factors that have nothing to do with fat loss or fitness gains.</p>
- <p>Track these instead. They're the real signals.</p>
-
- <div class="positive-box">
- <p style="font-size:10pt;margin:0;"><strong>Energy:</strong> Do you have more energy during the day?</p>
- </div>
- <div class="positive-box">
- <p style="font-size:10pt;margin:0;"><strong>Sleep:</strong> Are you falling asleep faster? Waking less?</p>
- </div>
- <div class="positive-box">
- <p style="font-size:10pt;margin:0;"><strong>Mood:</strong> Do you feel more stable, less reactive?</p>
- </div>
- <div class="positive-box">
- <p style="font-size:10pt;margin:0;"><strong>Clothes fit:</strong> How do your clothes feel — not just "looser" but do you feel differently in them?</p>
- </div>
- <div class="positive-box">
- <p style="font-size:10pt;margin:0;"><strong>Training:</strong> Can you do more than before? Even one more rep, one more minute?</p>
- </div>
- <div class="positive-box">
- <p style="font-size:10pt;margin:0;"><strong>Relationship with food:</strong> Do you think about it less? Feel less guilt? Less anxiety? This is the most important metric of all.</p>
- </div>
- </div>
- <div class="page-footer">
- <span>muscleos.coach</span>
- <a href="https://wa.me/201040796017">Start your coaching journey now &rarr;</a>
- </div>
-</div>
-
-<div class="page">
- <div class="page-header">
- <h1>NSV Log</h1>
- <span class="page-label">Ongoing Record</span>
- </div>
- <div class="page-inner">
- <p>Write one entry per week. Just a line. Over time, this becomes the evidence that change is real — even when the scale says nothing.</p>
- <div class="nsv-entry">
- <div class="nsv-date">Week 1</div>
- <input class="nsv-field" type="text" placeholder="e.g. I had more energy after lunch this week">
- </div>
- <div class="nsv-entry">
- <div class="nsv-date">Week 2</div>
- <input class="nsv-field" type="text" placeholder="...">
- </div>
- <div class="nsv-entry">
- <div class="nsv-date">Week 3</div>
- <input class="nsv-field" type="text" placeholder="...">
- </div>
- <div class="nsv-entry">
- <div class="nsv-date">Week 4</div>
- <input class="nsv-field" type="text" placeholder="...">
- </div>
- <div class="nsv-entry">
- <div class="nsv-date">Week 5</div>
- <input class="nsv-field" type="text" placeholder="...">
- </div>
- <div class="nsv-entry">
- <div class="nsv-date">Week 6</div>
- <input class="nsv-field" type="text" placeholder="...">
- </div>
- <div class="nsv-entry">
- <div class="nsv-date">Week 7</div>
- <input class="nsv-field" type="text" placeholder="...">
- </div>
- <div class="nsv-entry">
- <div class="nsv-date">Week 8</div>
- <input class="nsv-field" type="text" placeholder="...">
- </div>
- <div class="nsv-entry">
- <div class="nsv-date">Week 9</div>
- <input class="nsv-field" type="text" placeholder="...">
- </div>
- <div class="nsv-entry">
- <div class="nsv-date">Week 10</div>
- <input class="nsv-field" type="text" placeholder="...">
- </div>
- <div class="nsv-entry">
- <div class="nsv-date">Week 11</div>
- <input class="nsv-field" type="text" placeholder="...">
- </div>
- <div class="nsv-entry">
- <div class="nsv-date">Week 12</div>
- <input class="nsv-field" type="text" placeholder="...">
- </div>
- </div>
- <div class="page-footer">
- <span>muscleos.coach</span>
- <a href="https://wa.me/201040796017">Start your coaching journey now &rarr;</a>
- </div>
-</div>
-
-<!-- ==================== PAGE 26: WHAT'S NEXT ==================== -->
-<div class="page">
- <div class="page-header">
- <h1>What's Next?</h1>
- <span class="page-label">Your Next Step</span>
- </div>
- <div class="page-inner">
- <p>You've completed six weeks of consistency work. That's more than most people ever do. Where you go from here depends on what you need next.</p>
-
- <div class="positive-box">
- <p style="font-size:11pt;margin:0;"><strong>If you need the "what":</strong></p>
- <p style="font-size:10pt;color:#555;margin-top:4pt;">The <strong>Diet Maxing Quick-Start Guide</strong> gives you calories, macros, and meal structure — the information layer without the behavior layer. Use it now that you've built the consistency habit to actually follow it.</p>
- </div>
-
- <div class="positive-box">
- <p style="font-size:11pt;margin:0;"><strong>If you need accountability:</strong></p>
- <p style="font-size:10pt;color:#555;margin-top:4pt;">One-on-one coaching gives you someone to report to, adjust with, and not want to disappoint. This workbook is self-directed; coaching is guided. They work best together.</p>
- </div>
-
- <div class="positive-box">
- <p style="font-size:11pt;margin:0;"><strong>If you want to run this workbook again:</strong></p>
- <p style="font-size:10pt;color:#555;margin-top:4pt;">Six more weeks. New additions. Higher level. The template works at any stage.</p>
- </div>
-
- <div class="upsell">
- <p style="font-size:12pt;font-weight:600;color:#E2E8F0;">Ready for the next step?</p>
- <p>Start your coaching journey now and let's build a plan that actually fits your life.</p>
- <a href="https://wa.me/201040796017">Start your coaching journey now →</a>
- </div>
- <div class="guide-upsell">
- <div class="guide-upsell-inner">
- <h3>Ready to go deeper?</h3>
- <p>This workbook gives you the behaviour layer. The full Training &amp; Programming Book and Diet &amp; Nutrition Book deliver 50+ chapters of periodisation, nutrition science, programme design, and evidence-based protocols — with 53 scientific references across both volumes.</p>
- <a href="../books/muscle_os_training_book.html" class="guide-upsell-cta">Read the Full Reference Books &rarr;</a>
- </div>
- </div>
- </div>
- <footer class="mos-footer"><div class="mos-footer-inner"><div class="mos-fbrand">ANAS MO'MEN <span>COACHING</span></div><div class="mos-fnav"><a href="../index.html">Home</a><a href="../tools/">Tools</a><a href="../guides/">Guides</a><a href="../books/">Books</a></div><div class="mos-fsocial"><a href="https://wa.me/201040796017">WhatsApp</a><a href="https://instagram.com/anas_moamen1">Instagram</a></div></div><div class="mos-fcopy">muscleos.coach — Coach Anas Mo'men</div></footer>
-</div>
-
-<script>
-(function(){
-  var bar = document.getElementById('mosReadProgress');
-  if(!bar) return;
-  function upd(){
-    var st = window.pageYOffset || document.documentElement.scrollTop || 0;
-    var sh = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-    bar.style.width = (sh > 0 ? Math.min(100, (st / sh) * 100) : 0) + '%';
+.guide { display: grid; grid-template-columns: 230px minmax(0,1fr); gap: clamp(32px,6vw,88px); align-items: start; }
+  .toc { position: sticky; top: 100px; }
+  .toc a { display: block; padding: 10px 0; border-bottom: 1px solid var(--rule); text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .site .prose > section:first-child > h2 { margin-top: 0; }
+  .prose section > * + * { margin-top: 1.1em; }
+  @media (max-width: 560px) { .site .prose th, .site .prose td { padding-right: 10px; } }
+  .prose .notice p + p { margin-top: .6em; }
+  .next .lead { margin-top: 14px; }
+  .next .actions { margin-top: 26px; }
+  @media (max-width: 860px) { .guide { grid-template-columns: minmax(0,1fr); } .toc { position: static; } .toc a { padding: 12px 0; } .toc-short { display: none; } }
+  .write textarea, .write input[type=text] { width: 100%; min-height: 50px; padding: 11px 14px; background: var(--white); color: var(--iron); border: 2px solid #7F9298; border-radius: 6px; font-size: 1rem; line-height: 1.5; }
+  .site .write textarea { min-height: 50px; resize: vertical; field-sizing: content; }
+  .write input[type=checkbox] { width: 26px; height: 26px; margin: 0; accent-color: var(--iron); flex: none; }
+  .three { display: grid; grid-template-columns: repeat(auto-fit,minmax(150px,1fr)); gap: 16px; align-items: end; }
+  .site .prose .three { margin-top: 18px; }
+  .site .three .field { margin-top: 0; }
+  .saved { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+  .saved p { flex: 1 1 260px; }
+
+  .site .prose ul.checks { list-style: none; padding-left: 0; }
+  .checks label { display: flex; gap: 14px; align-items: flex-start; padding: 12px 0; cursor: pointer; border-bottom: 1px solid var(--rule); }
+  .track th:first-child { width: 3.6em; } .site .track td, .site .track tbody th { vertical-align: middle; border-bottom: 1px solid var(--rule); }
+  .site .track td:last-child, .site .track th:last-child { padding-right: 0; width: 100%; }
+  .track th { white-space: nowrap; }
+  .tick { display: grid; place-items: center; width: 48px; height: 48px; cursor: pointer; }
+  .week > * + * { margin-top: 24px; }
+  .site .faq .week { max-width: none; }
+  @media print { .faq details + details { break-before: page; } .faq summary::after { content: none !important; } }
+  @page { margin: 16mm; }
+  @media print {
+    body.site, .site .hero-plain, .site .band, .site .notice, .site .panel { background: #fff; color: #000; }
+    .site .hero-plain .lead, .site .muted { color: #000; }
+    .site .hero-plain, .site .band { padding-block: 0 12pt; }
+    .site .wrap { padding-inline: 0; }
+    .guide { display: block; }
+    .toc, .next, .actions, .noprint { display: none !important; }
+    .site h1 { font-size: 24pt; } .site .prose h2 { font-size: 16pt; margin-top: 18pt; }
+    .site .prose { max-width: none; font-size: 11pt; line-height: 1.5; }
+    .site .notice, .site .panel { border: 1px solid #000; border-radius: 0; }
+    .site h2, .site h3 { break-after: avoid; }
+    .site tr, .site li, .site p, .notice, .panel, .field { break-inside: avoid; }
+    .new-page { break-before: page; }
   }
-  window.addEventListener('scroll', upd, {passive: true});
-  upd();
+  @media print { .write ::placeholder { color: transparent; } .site .write textarea, .site .write input[type=text], .site .write .field input[type=text] { border: 1px solid #000; border-radius: 0; min-height: 34px; padding: 5px 8px; resize: none; }
+    .site .write .field { margin-top: 10pt; } .week > * + * { margin-top: 10pt; } .site .track td, .site .track th { padding-block: 3px; } .tick { height: 34px; } }
+</style>
+</head>
+<body class="site">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- SITE HEADER: same on every page, only the ../ depth and aria-current change -->
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Anas Mo'men</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html#coaching">Coaching</a>
+      <a href="../app.html">App</a>
+      <a href="../books/index.html">Books</a>
+      <a href="../tools/index.html">Free tools</a>
+    </nav>
+    <a class="login" href="../portal.html">Log in</a>
+    <a class="btn btn-line btn-sm" href="https://wa.me/201040796017?text=Hi%20Coach%20Anas%2C%20I%20want%20to%20apply%20for%201-on-1%20coaching." target="_blank" rel="noopener noreferrer">Apply for coaching</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteMenu">Menu</button>
+  </div>
+  <div class="site-menu" id="siteMenu">
+    <a href="../index.html#coaching">Coaching</a>
+    <a href="../app.html">App</a>
+    <a href="../books/index.html">Books</a>
+    <a href="../tools/index.html">Free tools</a>
+    <a href="../guides/index.html">Free guides</a>
+    <a href="../portal.html">Log in</a>
+    <a class="btn btn-primary btn-lg" href="https://wa.me/201040796017?text=Hi%20Coach%20Anas%2C%20I%20want%20to%20apply%20for%201-on-1%20coaching." target="_blank" rel="noopener noreferrer">Apply for coaching</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero-plain">
+  <div class="wrap">
+    <h1>The consistency workbook</h1>
+    <p class="lead">For people who already know what to do. Add one small habit a week for six weeks. Fill it in here or print it.</p>
+    <div class="actions"><button class="btn btn-line" type="button" onclick="window.print()">Print this guide</button><a class="link" href="index.html">All free guides</a></div>
+  </div>
+</section>
+
+<section class="band band-white">
+  <div class="wrap guide">
+    <nav class="toc" aria-label="In this guide">
+      <a href="#start">Start here</a>
+      <a href="#rule">The one rule</a>
+      <a href="#pattern">Your pattern</a>
+      <a href="#triggers">Your triggers</a>
+      <a href="#level">Your level</a>
+      <a href="#identity">Who you're becoming</a>
+      <a href="#stack">Attach new habits</a>
+      <a href="#weeks">Your six weeks</a>
+      <a href="#ten">The 10-minute rule</a>
+      <a href="#setback">When you miss a day</a>
+      <a href="#wins">Wins off the scale</a>
+      <a href="#next">After six weeks</a>
+    </nav>
+    <div class="prose write" data-save="mos_consistency_workbook">
+<section id="start">
+<h2>This isn't a diet plan</h2>
+<p>You already know what to eat. You've read the articles, followed the plans, maybe even seen results, once. The problem was never information. It was doing it consistently enough for long enough to matter.</p>
+<p>This workbook will not tell you what to eat. It contains no calorie targets, no macro splits, no meal plans, no food lists. If that's what you're looking for, use the <a href="diet_maxing_quick_start.html">diet quick start</a> instead.</p>
+<p>What you will find inside:</p>
+<ul>
+<li>A single rule that replaces guilt with momentum</li>
+<li>A self-assessment to identify your specific pattern of inconsistency</li>
+<li>A starting level that fits where you are right now</li>
+<li>Weekly trackers that measure what matters (and it's not body weight)</li>
+<li>A setback protocol that won't punish you for falling off</li>
+</ul>
+<p>Work through this in order. If you're tempted to jump ahead to the trackers, start at the <a href="#pattern">self-assessment</a> instead.</p>
+<div class="notice saved noprint"><p id="saveNote">What you type is saved in this browser only. It isn't sent to anyone.</p><button class="btn btn-line btn-sm" type="button" id="clearAll">Clear my answers</button></div>
+</section>
+<section id="rule">
+<h2>The one rule: add, never subtract</h2>
+<p>Every diet you've ever tried started with subtraction: fewer calories, less sugar, smaller portions, no carbs. Subtraction creates scarcity, and scarcity creates binges, guilt, and the all-or-nothing cycle that derails every attempt.</p>
+<p>This workbook uses one rule instead, from the Gentle Entry Protocol: <strong>You never remove anything. You only add.</strong></p>
+<p>If you're eating fast food five times a week, the answer isn't "eat fast food zero times a week." The answer is <strong>add one home-cooked meal</strong>. If you're drinking two sodas a day, the answer isn't "cut soda." The answer is <strong>add one glass of water</strong> before the first soda.</p>
+<p>Additions crowd out the old behavior naturally. No willpower required. No guilt when you "fail", because you didn't remove anything. You just didn't add today. And you can try again tomorrow without the weight of another broken rule.</p>
+<div class="notice"><p><strong>Your one rule for this workbook:</strong> Every week, you add exactly one thing. That's it. Everything else stays as it is. Next week, you add another. By the end of six weeks, you've built six new habits, without a single day of deprivation.</p></div>
+</section>
+<section id="pattern" class="new-page">
+<h2>Which pattern sounds most like you?</h2>
+<p>Be honest. This is for you, not for anyone else. You can tick more than one.</p>
+<ul class="checks">
+<li><label for="sa1"><input type="checkbox" id="sa1"><span><strong>All or nothing.</strong> You're either perfect or you've given up entirely. If one meal goes "off plan," the whole day is a write-off.</span></label></li>
+<li><label for="sa2"><input type="checkbox" id="sa2"><span><strong>The weekend derailment.</strong> Weekdays are clean. Friday night hits and it all falls apart. Monday you restart. Repeat.</span></label></li>
+<li><label for="sa3"><input type="checkbox" id="sa3"><span><strong>Knowledge without action.</strong> You know exactly what to do. You've read every article. You just don't do it. Not laziness, but paralysis by analysis.</span></label></li>
+<li><label for="sa4"><input type="checkbox" id="sa4"><span><strong>Emotional eating.</strong> Stress, boredom, loneliness, anger: you eat. Not because you're hungry. Because it's the only coping mechanism that's always available.</span></label></li>
+<li><label for="sa5"><input type="checkbox" id="sa5"><span><strong>The start-stop cycle.</strong> You start strong every time. Two weeks in, you stop. No particular reason. You just lose momentum.</span></label></li>
+<li><label for="sa6"><input type="checkbox" id="sa6"><span><strong>Quiet quitting.</strong> You never explicitly give up. You just slowly do less. Skip one workout. Skip another. Then you're back to zero without making a decision.</span></label></li>
+</ul>
+<h3>What this means for your workbook</h3>
+<p><strong>All or nothing, weekend derailment, start-stop cycle:</strong> Focus on <a href="#level">Level 1</a>. The all-or-nothing mindset needs the gentlest possible start. Your tracker priority: consistency, no matter how small.</p>
+<p><strong>Emotional eating:</strong> The <a href="#triggers">trigger log</a> and the <a href="#ten">10-minute rule</a> will be your most important tools. Your tracker priority: awareness before change.</p>
+<p><strong>Knowledge without action, quiet quitting:</strong> You need external structure more than information. Start at whichever level you honestly think you'll maintain. Your tracker priority: accountability.</p>
+</section>
+<section id="triggers">
+<h2>Your triggers</h2>
+<p>Fill this out after you've observed yourself for a few days. Don't guess. Wait until you notice a pattern.</p>
+<div class="field"><label for="tr-situation">Situation</label><textarea id="tr-situation" rows="1" placeholder="e.g. after work, before bed, when alone"></textarea></div><div class="field"><label for="tr-felt">What I felt</label><textarea id="tr-felt" rows="1" placeholder="e.g. stressed, bored, anxious, tired"></textarea></div><div class="field"><label for="tr-did">What I did</label><textarea id="tr-did" rows="1" placeholder="e.g. ate, scrolled phone, skipped workout"></textarea></div><div class="field"><label for="tr-needed">What I actually needed</label><textarea id="tr-needed" rows="1" placeholder="e.g. rest, connection, a break, fun"></textarea></div><div class="field"><label for="tr-patterns">Patterns I notice (write after 3+ entries)</label><textarea id="tr-patterns" rows="1" placeholder="I notice that I tend to..."></textarea></div>
+</section>
+<section id="level" class="new-page">
+<h2>Your starting level</h2>
+<p>Pick the level that honestly matches where you are right now, not where you wish you were. The goal is to stay consistent at your chosen level, not to advance as fast as possible.</p>
+<h3>Level 1, awareness only: "I just need to start"</h3>
+<p>No tracking. No rules. No targets. You add one thing per week from a simple list. The only metric is: did you do it? Training is whatever feels good, 20-40 minutes. No performance tracking. No bodyweight measurement.</p>
+<p><strong>Duration:</strong> Minimum 4 weeks. Stay here until the addition feels automatic.</p>
+<h3>Level 2, gentle structure: "I can handle some guidelines"</h3>
+<p>You keep the addition habit from Level 1, and add minimal structure: three meals with a protein source, a regular training schedule (track which exercises you do, not the weight), and optional snack timing. Still no calorie counting, no deficits, no banned foods.</p>
+<p><strong>Duration:</strong> 4 weeks minimum before considering Level 3.</p>
+<h3>Level 3, full structure: "I'm stable and I want more"</h3>
+<p>Full tracking: exercises, sets, reps, weight. Protein awareness (aim for 1.6 g/kg). Still no calorie deficit, no banned foods, no rules that can be "broken." If tracking triggers restriction thoughts, return to Level 2 immediately.</p>
+<p><strong>Requires:</strong> 8+ consecutive weeks of consistency at Level 2 first.</p>
+<div class="three"><div class="field"><label for="lv-level">My chosen level</label><input type="text" id="lv-level" placeholder="Level 1 / 2 / 3"></div><div class="field"><label for="lv-weeks">I commit to staying here for</label><input type="text" id="lv-weeks" placeholder="4 weeks"></div></div>
+</section>
+<section id="identity">
+<h2>Who are you becoming?</h2>
+<p>Outcome goals ("lose 10 kg") don't sustain consistency. Identity goals ("become someone who trains") do. Because once you see yourself as that person, the behavior is just what that person does.</p>
+<p><strong>Don't ask what you want to achieve. Ask who you want to become.</strong></p>
+<div class="field"><label for="id-who">Who do you want to become? (one sentence, present tense)</label><textarea id="id-who" rows="1" placeholder="e.g. I am someone who moves my body every day."></textarea></div><div class="field"><label for="id-today">What would that person do today? (one action)</label><textarea id="id-today" rows="1" placeholder="e.g. Take a 15-minute walk after lunch."></textarea></div><div class="field"><label for="id-min">What would they do when they don't feel like it? (your non-negotiable minimum)</label><textarea id="id-min" rows="1" placeholder="e.g. They would do 5 minutes instead of skipping."></textarea></div><div class="field"><label for="id-add">What's one thing you can add today that this version of you would do?</label><textarea id="id-add" rows="1" placeholder="e.g. Drink a glass of water before coffee."></textarea></div>
+</section>
+<section id="stack" class="new-page">
+<h2>Attach new habits to old ones</h2>
+<p>New habits stick best when attached to existing routines. The formula: <strong>After [existing habit], I will [new habit].</strong></p>
+<p><strong>Example:</strong> I pour my morning coffee every day. So: <strong>after</strong> I pour my morning coffee, <strong>I will</strong> drink one full glass of water before taking the first sip.</p>
+<p><strong>Why it works:</strong> Coffee-making is automatic. No willpower required. The water addition rides on top of an existing loop.</p>
+<div class="notice"><p><strong>Rule:</strong> The new habit must take less than 2 minutes. If it takes longer, break it into a smaller version. "Do one rep" instead of "complete a full workout." The micro-action builds the identity; the full workout comes naturally.</p></div>
+<p>Write your own. Start with the most automatic part of your day.</p>
+<div class="field"><label for="hs-old1">Existing habit 1 (something you do every day without fail)</label><textarea id="hs-old1" rows="1" placeholder="e.g. Brush my teeth in the morning"></textarea></div><div class="field"><label for="hs-new1">New habit to add after habit 1</label><textarea id="hs-new1" rows="1" placeholder="e.g. Do 5 deep breaths"></textarea></div><div class="field"><label for="hs-old2">Existing habit 2</label><textarea id="hs-old2" rows="1" placeholder="e.g. I sit down for lunch"></textarea></div><div class="field"><label for="hs-new2">New habit to add after habit 2</label><textarea id="hs-new2" rows="1" placeholder="e.g. Eat one vegetable serving first"></textarea></div><div class="field"><label for="hs-old3">Existing habit 3</label><textarea id="hs-old3" rows="1" placeholder="e.g. I change out of work clothes"></textarea></div><div class="field"><label for="hs-new3">New habit to add after habit 3</label><textarea id="hs-new3" rows="1" placeholder="e.g. Put on training clothes"></textarea></div><div class="field"><label for="hs-week1">Week 1 addition (from habit 1, 2, or 3 above)</label><textarea id="hs-week1" rows="1" placeholder="The one thing you'll actually do this week"></textarea></div>
+</section>
+<section id="weeks" class="new-page">
+<h2>Your six weeks</h2>
+<p>Open the week you're on. One addition a week, one tick a day.</p>
+<div class="faq">
+<details open><summary>Week 1</summary><div class="week">
+<div class="field"><label for="w1-add">My one addition this week</label><textarea id="w1-add" rows="1" placeholder="e.g. Drink one glass of water before morning coffee"></textarea></div>
+<table class="track">
+  <thead><tr><th scope="col">Day</th><th scope="col">Did it</th><th scope="col">Notes</th></tr></thead>
+  <tbody>
+  <tr><th scope="row">Mon</th><td><label class="tick"><input type="checkbox" id="w1-mon" aria-label="Week 1, Monday: I did it"></label></td><td><textarea id="w1-mon-note" rows="1" aria-label="Week 1, Monday: notes" placeholder="How did it feel?"></textarea></td></tr>
+  <tr><th scope="row">Tue</th><td><label class="tick"><input type="checkbox" id="w1-tue" aria-label="Week 1, Tuesday: I did it"></label></td><td><textarea id="w1-tue-note" rows="1" aria-label="Week 1, Tuesday: notes"></textarea></td></tr>
+  <tr><th scope="row">Wed</th><td><label class="tick"><input type="checkbox" id="w1-wed" aria-label="Week 1, Wednesday: I did it"></label></td><td><textarea id="w1-wed-note" rows="1" aria-label="Week 1, Wednesday: notes"></textarea></td></tr>
+  <tr><th scope="row">Thu</th><td><label class="tick"><input type="checkbox" id="w1-thu" aria-label="Week 1, Thursday: I did it"></label></td><td><textarea id="w1-thu-note" rows="1" aria-label="Week 1, Thursday: notes"></textarea></td></tr>
+  <tr><th scope="row">Fri</th><td><label class="tick"><input type="checkbox" id="w1-fri" aria-label="Week 1, Friday: I did it"></label></td><td><textarea id="w1-fri-note" rows="1" aria-label="Week 1, Friday: notes"></textarea></td></tr>
+  <tr><th scope="row">Sat</th><td><label class="tick"><input type="checkbox" id="w1-sat" aria-label="Week 1, Saturday: I did it"></label></td><td><textarea id="w1-sat-note" rows="1" aria-label="Week 1, Saturday: notes"></textarea></td></tr>
+  <tr><th scope="row">Sun</th><td><label class="tick"><input type="checkbox" id="w1-sun" aria-label="Week 1, Sunday: I did it"></label></td><td><textarea id="w1-sun-note" rows="1" aria-label="Week 1, Sunday: notes"></textarea></td></tr>
+  </tbody>
+</table>
+<div class="field"><label for="w1-reflect">What got in the way?</label><textarea id="w1-reflect" rows="1" placeholder="Be specific. No judgment. Just observe."></textarea></div>
+<div class="three"><div class="field"><label for="w1-energy">Energy this week</label><input type="text" id="w1-energy" placeholder="1-10"></div><div class="field"><label for="w1-mood">Mood this week</label><input type="text" id="w1-mood" placeholder="1-10"></div><div class="field"><label for="w1-extra">I felt most consistent when</label><input type="text" id="w1-extra"></div></div>
+</div></details>
+<details><summary>Week 2</summary><div class="week">
+<div class="field"><label for="w2-add">My one addition this week (new or keep previous? Your call.)</label><textarea id="w2-add" rows="1" placeholder="e.g. Add a vegetable to one meal"></textarea></div>
+<table class="track">
+  <thead><tr><th scope="col">Day</th><th scope="col">Did it</th><th scope="col">Notes</th></tr></thead>
+  <tbody>
+  <tr><th scope="row">Mon</th><td><label class="tick"><input type="checkbox" id="w2-mon" aria-label="Week 2, Monday: I did it"></label></td><td><textarea id="w2-mon-note" rows="1" aria-label="Week 2, Monday: notes"></textarea></td></tr>
+  <tr><th scope="row">Tue</th><td><label class="tick"><input type="checkbox" id="w2-tue" aria-label="Week 2, Tuesday: I did it"></label></td><td><textarea id="w2-tue-note" rows="1" aria-label="Week 2, Tuesday: notes"></textarea></td></tr>
+  <tr><th scope="row">Wed</th><td><label class="tick"><input type="checkbox" id="w2-wed" aria-label="Week 2, Wednesday: I did it"></label></td><td><textarea id="w2-wed-note" rows="1" aria-label="Week 2, Wednesday: notes"></textarea></td></tr>
+  <tr><th scope="row">Thu</th><td><label class="tick"><input type="checkbox" id="w2-thu" aria-label="Week 2, Thursday: I did it"></label></td><td><textarea id="w2-thu-note" rows="1" aria-label="Week 2, Thursday: notes"></textarea></td></tr>
+  <tr><th scope="row">Fri</th><td><label class="tick"><input type="checkbox" id="w2-fri" aria-label="Week 2, Friday: I did it"></label></td><td><textarea id="w2-fri-note" rows="1" aria-label="Week 2, Friday: notes"></textarea></td></tr>
+  <tr><th scope="row">Sat</th><td><label class="tick"><input type="checkbox" id="w2-sat" aria-label="Week 2, Saturday: I did it"></label></td><td><textarea id="w2-sat-note" rows="1" aria-label="Week 2, Saturday: notes"></textarea></td></tr>
+  <tr><th scope="row">Sun</th><td><label class="tick"><input type="checkbox" id="w2-sun" aria-label="Week 2, Sunday: I did it"></label></td><td><textarea id="w2-sun-note" rows="1" aria-label="Week 2, Sunday: notes"></textarea></td></tr>
+  </tbody>
+</table>
+<div class="field"><label for="w2-reflect">What got in the way?</label><textarea id="w2-reflect" rows="1" placeholder="Same observation. Different week."></textarea></div>
+<div class="three"><div class="field"><label for="w2-energy">Energy this week</label><input type="text" id="w2-energy" placeholder="1-10"></div><div class="field"><label for="w2-mood">Mood this week</label><input type="text" id="w2-mood" placeholder="1-10"></div><div class="field"><label for="w2-extra">Compared to last week</label><input type="text" id="w2-extra" placeholder="Better / Same / Harder"></div></div>
+</div></details>
+<details><summary>Week 3</summary><div class="week">
+<div class="field"><label for="w3-add">My one addition this week</label><textarea id="w3-add" rows="1" placeholder="e.g. 15-minute walk after lunch"></textarea></div>
+<table class="track">
+  <thead><tr><th scope="col">Day</th><th scope="col">Did it</th><th scope="col">Notes</th></tr></thead>
+  <tbody>
+  <tr><th scope="row">Mon</th><td><label class="tick"><input type="checkbox" id="w3-mon" aria-label="Week 3, Monday: I did it"></label></td><td><textarea id="w3-mon-note" rows="1" aria-label="Week 3, Monday: notes"></textarea></td></tr>
+  <tr><th scope="row">Tue</th><td><label class="tick"><input type="checkbox" id="w3-tue" aria-label="Week 3, Tuesday: I did it"></label></td><td><textarea id="w3-tue-note" rows="1" aria-label="Week 3, Tuesday: notes"></textarea></td></tr>
+  <tr><th scope="row">Wed</th><td><label class="tick"><input type="checkbox" id="w3-wed" aria-label="Week 3, Wednesday: I did it"></label></td><td><textarea id="w3-wed-note" rows="1" aria-label="Week 3, Wednesday: notes"></textarea></td></tr>
+  <tr><th scope="row">Thu</th><td><label class="tick"><input type="checkbox" id="w3-thu" aria-label="Week 3, Thursday: I did it"></label></td><td><textarea id="w3-thu-note" rows="1" aria-label="Week 3, Thursday: notes"></textarea></td></tr>
+  <tr><th scope="row">Fri</th><td><label class="tick"><input type="checkbox" id="w3-fri" aria-label="Week 3, Friday: I did it"></label></td><td><textarea id="w3-fri-note" rows="1" aria-label="Week 3, Friday: notes"></textarea></td></tr>
+  <tr><th scope="row">Sat</th><td><label class="tick"><input type="checkbox" id="w3-sat" aria-label="Week 3, Saturday: I did it"></label></td><td><textarea id="w3-sat-note" rows="1" aria-label="Week 3, Saturday: notes"></textarea></td></tr>
+  <tr><th scope="row">Sun</th><td><label class="tick"><input type="checkbox" id="w3-sun" aria-label="Week 3, Sunday: I did it"></label></td><td><textarea id="w3-sun-note" rows="1" aria-label="Week 3, Sunday: notes"></textarea></td></tr>
+  </tbody>
+</table>
+<div class="field"><label for="w3-reflect">What got in the way?</label><textarea id="w3-reflect" rows="1" placeholder="Notice any patterns yet?"></textarea></div>
+<div class="three"><div class="field"><label for="w3-energy">Energy this week</label><input type="text" id="w3-energy" placeholder="1-10"></div><div class="field"><label for="w3-mood">Mood this week</label><input type="text" id="w3-mood" placeholder="1-10"></div><div class="field"><label for="w3-extra">Am I still on my chosen level?</label><input type="text" id="w3-extra" placeholder="Yes / Considering a change"></div></div>
+</div></details>
+<details><summary>Week 4</summary><div class="week">
+<div class="field"><label for="w4-add">My one addition this week</label><textarea id="w4-add" rows="1" placeholder="e.g. One workout session this week"></textarea></div>
+<table class="track">
+  <thead><tr><th scope="col">Day</th><th scope="col">Did it</th><th scope="col">Notes</th></tr></thead>
+  <tbody>
+  <tr><th scope="row">Mon</th><td><label class="tick"><input type="checkbox" id="w4-mon" aria-label="Week 4, Monday: I did it"></label></td><td><textarea id="w4-mon-note" rows="1" aria-label="Week 4, Monday: notes"></textarea></td></tr>
+  <tr><th scope="row">Tue</th><td><label class="tick"><input type="checkbox" id="w4-tue" aria-label="Week 4, Tuesday: I did it"></label></td><td><textarea id="w4-tue-note" rows="1" aria-label="Week 4, Tuesday: notes"></textarea></td></tr>
+  <tr><th scope="row">Wed</th><td><label class="tick"><input type="checkbox" id="w4-wed" aria-label="Week 4, Wednesday: I did it"></label></td><td><textarea id="w4-wed-note" rows="1" aria-label="Week 4, Wednesday: notes"></textarea></td></tr>
+  <tr><th scope="row">Thu</th><td><label class="tick"><input type="checkbox" id="w4-thu" aria-label="Week 4, Thursday: I did it"></label></td><td><textarea id="w4-thu-note" rows="1" aria-label="Week 4, Thursday: notes"></textarea></td></tr>
+  <tr><th scope="row">Fri</th><td><label class="tick"><input type="checkbox" id="w4-fri" aria-label="Week 4, Friday: I did it"></label></td><td><textarea id="w4-fri-note" rows="1" aria-label="Week 4, Friday: notes"></textarea></td></tr>
+  <tr><th scope="row">Sat</th><td><label class="tick"><input type="checkbox" id="w4-sat" aria-label="Week 4, Saturday: I did it"></label></td><td><textarea id="w4-sat-note" rows="1" aria-label="Week 4, Saturday: notes"></textarea></td></tr>
+  <tr><th scope="row">Sun</th><td><label class="tick"><input type="checkbox" id="w4-sun" aria-label="Week 4, Sunday: I did it"></label></td><td><textarea id="w4-sun-note" rows="1" aria-label="Week 4, Sunday: notes"></textarea></td></tr>
+  </tbody>
+</table>
+<div class="field"><label for="w4-reflect">Midpoint reflection: what's different from 4 weeks ago?</label><textarea id="w4-reflect" rows="1" placeholder="Think about energy, mood, how you talk to yourself, not just what you did."></textarea></div>
+<div class="three"><div class="field"><label for="w4-energy">Energy this week</label><input type="text" id="w4-energy" placeholder="1-10"></div><div class="field"><label for="w4-mood">Mood this week</label><input type="text" id="w4-mood" placeholder="1-10"></div><div class="field"><label for="w4-extra">Rate your consistency</label><input type="text" id="w4-extra" placeholder="1-10"></div></div>
+</div></details>
+<details><summary>Week 5</summary><div class="week">
+<div class="field"><label for="w5-add">My one addition this week</label><textarea id="w5-add" rows="1" placeholder="e.g. One glass of water with dinner"></textarea></div>
+<table class="track">
+  <thead><tr><th scope="col">Day</th><th scope="col">Did it</th><th scope="col">Notes</th></tr></thead>
+  <tbody>
+  <tr><th scope="row">Mon</th><td><label class="tick"><input type="checkbox" id="w5-mon" aria-label="Week 5, Monday: I did it"></label></td><td><textarea id="w5-mon-note" rows="1" aria-label="Week 5, Monday: notes"></textarea></td></tr>
+  <tr><th scope="row">Tue</th><td><label class="tick"><input type="checkbox" id="w5-tue" aria-label="Week 5, Tuesday: I did it"></label></td><td><textarea id="w5-tue-note" rows="1" aria-label="Week 5, Tuesday: notes"></textarea></td></tr>
+  <tr><th scope="row">Wed</th><td><label class="tick"><input type="checkbox" id="w5-wed" aria-label="Week 5, Wednesday: I did it"></label></td><td><textarea id="w5-wed-note" rows="1" aria-label="Week 5, Wednesday: notes"></textarea></td></tr>
+  <tr><th scope="row">Thu</th><td><label class="tick"><input type="checkbox" id="w5-thu" aria-label="Week 5, Thursday: I did it"></label></td><td><textarea id="w5-thu-note" rows="1" aria-label="Week 5, Thursday: notes"></textarea></td></tr>
+  <tr><th scope="row">Fri</th><td><label class="tick"><input type="checkbox" id="w5-fri" aria-label="Week 5, Friday: I did it"></label></td><td><textarea id="w5-fri-note" rows="1" aria-label="Week 5, Friday: notes"></textarea></td></tr>
+  <tr><th scope="row">Sat</th><td><label class="tick"><input type="checkbox" id="w5-sat" aria-label="Week 5, Saturday: I did it"></label></td><td><textarea id="w5-sat-note" rows="1" aria-label="Week 5, Saturday: notes"></textarea></td></tr>
+  <tr><th scope="row">Sun</th><td><label class="tick"><input type="checkbox" id="w5-sun" aria-label="Week 5, Sunday: I did it"></label></td><td><textarea id="w5-sun-note" rows="1" aria-label="Week 5, Sunday: notes"></textarea></td></tr>
+  </tbody>
+</table>
+<div class="field"><label for="w5-reflect">What got in the way?</label><textarea id="w5-reflect" rows="1" placeholder="By now you might see a clear pattern."></textarea></div>
+<div class="three"><div class="field"><label for="w5-energy">Energy this week</label><input type="text" id="w5-energy" placeholder="1-10"></div><div class="field"><label for="w5-mood">Mood this week</label><input type="text" id="w5-mood" placeholder="1-10"></div><div class="field"><label for="w5-extra">Which addition felt easiest?</label><input type="text" id="w5-extra"></div></div>
+</div></details>
+<details><summary>Week 6</summary><div class="week">
+<div class="field"><label for="w6-add">My one addition this week</label><textarea id="w6-add" rows="1" placeholder="e.g. A 5-minute post-dinner walk"></textarea></div>
+<table class="track">
+  <thead><tr><th scope="col">Day</th><th scope="col">Did it</th><th scope="col">Notes</th></tr></thead>
+  <tbody>
+  <tr><th scope="row">Mon</th><td><label class="tick"><input type="checkbox" id="w6-mon" aria-label="Week 6, Monday: I did it"></label></td><td><textarea id="w6-mon-note" rows="1" aria-label="Week 6, Monday: notes"></textarea></td></tr>
+  <tr><th scope="row">Tue</th><td><label class="tick"><input type="checkbox" id="w6-tue" aria-label="Week 6, Tuesday: I did it"></label></td><td><textarea id="w6-tue-note" rows="1" aria-label="Week 6, Tuesday: notes"></textarea></td></tr>
+  <tr><th scope="row">Wed</th><td><label class="tick"><input type="checkbox" id="w6-wed" aria-label="Week 6, Wednesday: I did it"></label></td><td><textarea id="w6-wed-note" rows="1" aria-label="Week 6, Wednesday: notes"></textarea></td></tr>
+  <tr><th scope="row">Thu</th><td><label class="tick"><input type="checkbox" id="w6-thu" aria-label="Week 6, Thursday: I did it"></label></td><td><textarea id="w6-thu-note" rows="1" aria-label="Week 6, Thursday: notes"></textarea></td></tr>
+  <tr><th scope="row">Fri</th><td><label class="tick"><input type="checkbox" id="w6-fri" aria-label="Week 6, Friday: I did it"></label></td><td><textarea id="w6-fri-note" rows="1" aria-label="Week 6, Friday: notes"></textarea></td></tr>
+  <tr><th scope="row">Sat</th><td><label class="tick"><input type="checkbox" id="w6-sat" aria-label="Week 6, Saturday: I did it"></label></td><td><textarea id="w6-sat-note" rows="1" aria-label="Week 6, Saturday: notes"></textarea></td></tr>
+  <tr><th scope="row">Sun</th><td><label class="tick"><input type="checkbox" id="w6-sun" aria-label="Week 6, Sunday: I did it"></label></td><td><textarea id="w6-sun-note" rows="1" aria-label="Week 6, Sunday: notes"></textarea></td></tr>
+  </tbody>
+</table>
+<div class="field"><label for="w6-reflect">Six-week reflection: what has changed?</label><textarea id="w6-reflect" rows="1" placeholder="Look back at Week 1. What's different? Not just physically. How do you think about yourself now?"></textarea></div>
+
+</div></details>
+</div>
+</section>
+<section id="ten" class="new-page">
+<h2>The 10-minute rule</h2>
+<p>Use this when the urge to do the thing you're trying not to do arises: eat, skip a workout, scroll instead of sleep. It works for any urge, not just food.</p>
+<ol>
+<li><strong>Notice.</strong> Say it: "I am having the urge to binge / skip / eat." No judgment. No shame. Just noticing.</li>
+<li><strong>Wait.</strong> Set a timer for 10 minutes. Do not act during this time.</li>
+<li><strong>Do something else.</strong> Walk, text someone, shower, breathe (4-7-8 pattern), hold an ice cube, brush your teeth.</li>
+<li><strong>After 10 minutes.</strong> Urge passed? Great. Continue. Still there? Do the thing. No guilt. The 10 minutes built awareness, even if you acted.</li>
+<li><strong>Record it (optional).</strong></li>
+</ol>
+<div class="field"><label for="tm-urge">I am having the urge to</label><textarea id="tm-urge" rows="1" placeholder="binge / skip / eat"></textarea></div>
+<h3>My common triggers</h3>
+<table class="track">
+  <thead><tr><th scope="col">Trigger</th><th scope="col">My alternative action</th></tr></thead>
+  <tbody>
+  <tr><th scope="row"><label for="tm-stress">Stress</label></th><td><textarea id="tm-stress" rows="1" placeholder="e.g. 2 minutes of breathing"></textarea></td></tr>
+  <tr><th scope="row"><label for="tm-restriction">Restriction</label></th><td><textarea id="tm-restriction" rows="1" placeholder="e.g. Eat something pre-emptively"></textarea></td></tr>
+  <tr><th scope="row"><label for="tm-boredom">Boredom</label></th><td><textarea id="tm-boredom" rows="1" placeholder="e.g. Walk, call someone"></textarea></td></tr>
+  <tr><th scope="row"><label for="tm-social">Social</label></th><td><textarea id="tm-social" rows="1" placeholder="e.g. Anchor phrase"></textarea></td></tr>
+  <tr><th scope="row"><label for="tm-emotional">Emotional</label></th><td><textarea id="tm-emotional" rows="1" placeholder="e.g. Non-food comfort list"></textarea></td></tr>
+  </tbody>
+</table>
+</section>
+<section id="setback">
+<h2>When you miss a day</h2>
+<p>You will miss a day. You might miss a week. This is not failure, it's part of the cycle. The only real failure is letting the missed time turn into a permanent stop.</p>
+<p><strong>Missing a day doesn't make you someone who gives up. Getting back up does.</strong></p>
+<ol>
+<li><strong>Notice without judgement.</strong> "I missed [X] days. That's information, not a verdict." Guilt keeps you stuck. Observation lets you adjust.</li>
+<li><strong>Ask why (factually, not emotionally).</strong> Was it illness? Schedule chaos? Emotional overload? Or did the habit just not stick yet? The reason determines the fix.</li>
+<li><strong>Shrink the habit, don't abandon it.</strong> If you can't do the full addition, do a micro version. One bite of a vegetable. One glass of water. Five minutes of movement. The act of doing <em>something</em> reinforces the identity.</li>
+<li><strong>Resume without compensation.</strong> Do NOT try to "make up" for missed days. No extra workouts. No stricter eating. Compensation leads to burnout and the all-or-nothing cycle. Just continue from today.</li>
+</ol>
+<div class="notice"><p><strong>If you've missed more than two weeks:</strong> Consider dropping down a level (e.g. Level 2 to Level 1). This is not failure, it's intelligent restarting. You'll advance faster from a level you can actually sustain.</p></div>
+</section>
+<section id="wins" class="new-page">
+<h2>Wins that aren't on the scale</h2>
+<p>Body weight tells you almost nothing about whether you're making progress. It shifts with hydration, hormones, meal timing, and a dozen other factors that have nothing to do with fat loss or fitness gains. Track these instead.</p>
+<ul>
+<li><strong>Energy:</strong> Do you have more energy during the day?</li>
+<li><strong>Sleep:</strong> Are you falling asleep faster? Waking less?</li>
+<li><strong>Mood:</strong> Do you feel more stable, less reactive?</li>
+<li><strong>Clothes fit:</strong> How do your clothes feel? Not just "looser", but do you feel differently in them?</li>
+<li><strong>Training:</strong> Can you do more than before? Even one more rep, one more minute?</li>
+<li><strong>Relationship with food:</strong> Do you think about it less? Feel less guilt? Less anxiety? This is the most important metric of all.</li>
+</ul>
+<h3>Your log</h3>
+<p>Write one entry per week. Just a line. Over time, this becomes the evidence that change is real, even when the scale says nothing.</p>
+<div class="field"><label for="nsv1">Week 1</label><textarea id="nsv1" rows="1" placeholder="e.g. I had more energy after lunch this week"></textarea></div><div class="field"><label for="nsv2">Week 2</label><textarea id="nsv2" rows="1"></textarea></div><div class="field"><label for="nsv3">Week 3</label><textarea id="nsv3" rows="1"></textarea></div><div class="field"><label for="nsv4">Week 4</label><textarea id="nsv4" rows="1"></textarea></div><div class="field"><label for="nsv5">Week 5</label><textarea id="nsv5" rows="1"></textarea></div><div class="field"><label for="nsv6">Week 6</label><textarea id="nsv6" rows="1"></textarea></div><div class="field"><label for="nsv7">Week 7</label><textarea id="nsv7" rows="1"></textarea></div><div class="field"><label for="nsv8">Week 8</label><textarea id="nsv8" rows="1"></textarea></div><div class="field"><label for="nsv9">Week 9</label><textarea id="nsv9" rows="1"></textarea></div><div class="field"><label for="nsv10">Week 10</label><textarea id="nsv10" rows="1"></textarea></div><div class="field"><label for="nsv11">Week 11</label><textarea id="nsv11" rows="1"></textarea></div><div class="field"><label for="nsv12">Week 12</label><textarea id="nsv12" rows="1"></textarea></div>
+</section>
+<section id="next">
+<h2>After six weeks</h2>
+<p><strong>If you need to know what to eat:</strong> The <a href="diet_maxing_quick_start.html">diet quick start</a> gives you calories, macros, and meal structure. Use it now that you've built the consistency habit to actually follow it.</p>
+<p><strong>If you need accountability:</strong> One-on-one coaching gives you someone to report to, adjust with, and not want to disappoint. This workbook is self-directed; coaching is guided. They work best together.</p>
+<p><strong>If you want to run this workbook again:</strong> Six more weeks. New additions. Higher level. The template works at any stage.</p>
+</section>
+    </div>
+  </div>
+</section>
+
+<section class="band band-tight band-plate next">
+  <div class="wrap">
+    <h2>Read a free chapter on nutrition</h2>
+    <p class="lead">The first chapter of my diet and nutrition book. No sign-up.</p>
+    <div class="actions"><a class="btn btn-primary btn-lg" data-main-cta href="../books/sample_diet.html">Read the free chapter</a><span>Need someone to report to? <a class="link" href="https://wa.me/201040796017?text=Hi%20Coach%20Anas%2C%20I%20want%20to%20apply%20for%201-on-1%20coaching." target="_blank" rel="noopener noreferrer">Apply for coaching</a></span></div>
+  </div>
+</section>
+</main>
+
+<!-- SITE FOOTER: same on every page -->
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div class="stack">
+        <a class="brand" href="../index.html">Anas Mo'men</a>
+        <p>Strength and muscle coaching, the Muscle OS app and books.</p>
+        <p><a href="https://wa.me/201040796017" target="_blank" rel="noopener noreferrer">WhatsApp</a> &nbsp; <a href="https://instagram.com/anas_moamen1" target="_blank" rel="noopener noreferrer">Instagram</a></p>
+      </div>
+      <div><h3>Train</h3><ul>
+        <li><a href="../index.html#coaching">Coaching</a></li><li><a href="../app.html">Muscle OS app</a></li><li><a href="../books/index.html">Books</a></li><li><a href="../order.html">Order</a></li></ul></div>
+      <div><h3>Free</h3><ul>
+        <li><a href="../tools/index.html">Calculators</a></li><li><a href="../guides/index.html">Guides</a></li><li><a href="../books/muscle_os_sample.html">Book sample</a></li><li><a href="../knowledge-hub/index.html">Knowledge hub</a></li></ul></div>
+      <div><h3>Your account</h3><ul>
+        <li><a href="../portal.html">Log in</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li><li><a href="../refund.html">Refunds</a></li></ul></div>
+    </div>
+    <div class="legal">
+      <p>For education, not medical advice. Talk to a doctor before you change your training or diet if you have a health condition.</p>
+      <button type="button" onclick="openMosCookiePreferences()">Cookie options</button>
+      <span>&copy; 2026 Anas Mo'men</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/shell.js"></script>
+<script src="../assets/js/mos-consent.js"></script>
+<script src="../assets/tracking.js"></script>
+<script>
+/* Keeps what people type on this device only. */
+(function () {
+  var box = document.querySelector('[data-save]'), key = box.getAttribute('data-save');
+  var fields = box.querySelectorAll('input, textarea'), note = document.getElementById('saveNote');
+  function read() { try { return JSON.parse(localStorage.getItem(key)) || {}; } catch (e) { return {}; } }
+  function failed() { note.textContent = "This browser isn't saving what you type. Print the page before you leave it."; }
+  var data = read();
+  fields.forEach(function (f) {
+    if (data[f.id] === undefined) return;
+    if (f.type === 'checkbox') f.checked = data[f.id]; else f.value = data[f.id];
+  });
+  try { localStorage.setItem(key + '_test', '1'); localStorage.removeItem(key + '_test'); } catch (e) { failed(); }
+  box.addEventListener('input', function (e) {
+    var f = e.target, now = read();
+    now[f.id] = f.type === 'checkbox' ? f.checked : f.value;
+    try { localStorage.setItem(key, JSON.stringify(now)); } catch (err) { failed(); }
+  });
+  document.getElementById('clearAll').addEventListener('click', function () {
+    if (!window.confirm('Delete everything you wrote on this page? You can\'t undo this.')) return;
+    try { localStorage.removeItem(key); } catch (e) {}
+    fields.forEach(function (f) { if (f.type === 'checkbox') f.checked = false; else f.value = ''; });
+  });
+  /* Closed sections must open to print, and long answers must show in full. */
+  var opened = [];
+  window.addEventListener('beforeprint', function () {
+    opened = Array.prototype.filter.call(document.querySelectorAll('details'), function (d) { return !d.open; });
+    opened.forEach(function (d) { d.open = true; });
+    box.querySelectorAll('textarea').forEach(function (t) { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 4) + 'px'; });
+  });
+  window.addEventListener('afterprint', function () {
+    opened.forEach(function (d) { d.open = false; });
+    box.querySelectorAll('textarea').forEach(function (t) { t.style.height = ''; });
+  });
 })();
 </script>
 </body>

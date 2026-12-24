@@ -36,7 +36,7 @@
  justify-content: space-between;
  gap: 12px;
  animation: slideUpIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
- font-family: 'Inter', sans-serif;
+ font-family: 'Archivo', sans-serif;
  }
  @keyframes slideUpIn {
  from { transform: translate(-50%, 100px); opacity: 0; }
@@ -61,7 +61,7 @@
  }
  .update-btn-action {
  background: linear-gradient(135deg, #FFFFFF, #CBD5E1);
- color: #08090C;
+ color: #0E1C22;
  border: none;
  border-radius: 8px;
  padding: 8px 14px;

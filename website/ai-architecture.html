@@ -1,148 +1,214 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client https://accounts.google.com https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style https://www.gstatic.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: https://*.googleusercontent.com https://accounts.google.com https://www.gstatic.com https://ssl.gstatic.com; frame-src 'self' https://accounts.google.com/gsi/ https://accounts.google.com; connect-src 'self' https://muscleos-access-control.muscleos.workers.dev https://accounts.google.com/gsi/ https://accounts.google.com; frame-ancestors 'self'; base-uri 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Proof of AI &amp; Technical Architecture — Muscle OS</title>
-<meta name="description" content="Technical architecture, algorithmic disclosure, and proof of AI for Muscle OS: FAISS vector RAG, deterministic physiological formulas, and LLM coaching pipelines.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proof of AI and technical architecture | Muscle OS</title>
+<meta name="description" content="How the AI in Muscle OS works: fixed formulas, research search, language models and coach review.">
+<link rel="canonical" href="https://anas-xi.github.io/muscle-os-website/ai-architecture.html">
+<meta name="theme-color" content="#10222A">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/site.css">
 <link rel="stylesheet" href="assets/css/mos-consent.css">
-<link rel="stylesheet" href="assets/css/tokens.css">
 <style>
-  *{margin:0;padding:0;box-sizing:border-box}
-  body{background:#08090C;color:#FAFAF8;font-family:'Inter',sans-serif;line-height:1.75}
-  header{padding:28px 0;border-bottom:1px solid rgba(250,250,248,.08);background:rgba(20,21,26,0.95);position:sticky;top:0;z-index:100;backdrop-filter:blur(8px)}
-  .wrap{max-width:800px;margin:0 auto;padding:0 24px}
-  .header-inner{display:flex;align-items:center;justify-content:space-between}
-  .brand{font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:1px;font-size:1.05rem;color:#fff;text-decoration:none}
-  .brand span{color:#E2E8F0}
-  .nav-back{font-size:.8rem;color:#8A8D96;text-decoration:none;font-weight:600;text-transform:uppercase;letter-spacing:.5px;transition:color .2s}
-  .nav-back:hover{color:#E2E8F0}
-  main{padding:48px 0 64px}
-  h1{font-family:'Oswald',sans-serif;font-size:2.2rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;color:#fff}
-  .updated{font-size:.75rem;color:#8A8D96;font-family:'JetBrains Mono',monospace;margin-bottom:32px}
-  .hero-box{background:linear-gradient(135deg, rgba(226, 232, 240,0.1), rgba(20,21,26,0.95));border:1.5px solid rgba(226, 232, 240,0.3);border-radius:12px;padding:24px;margin-bottom:36px}
-  .hero-box h3{font-family:'Oswald',sans-serif;font-size:1.2rem;color:#E2E8F0;text-transform:uppercase;margin-bottom:8px;letter-spacing:.5px}
-  .hero-box p{font-size:.92rem;color:rgba(250,250,248,0.9);margin-bottom:0}
-  h2{font-family:'Oswald',sans-serif;font-size:1.2rem;text-transform:uppercase;letter-spacing:1.2px;color:#E2E8F0;margin:36px 0 12px;border-bottom:1px solid rgba(226, 232, 240,0.2);padding-bottom:6px}
-  p{margin-bottom:14px;color:rgba(250,250,248,.8);font-size:.94rem}
-  ul, ol{margin:0 0 16px 22px;color:rgba(250,250,248,.8);font-size:.94rem}
-  li{margin-bottom:8px}
-  code{background:rgba(255,255,255,0.08);padding:2px 6px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:.85rem;color:#E2E8F0}
-  .code-block{background:#0D0E12;border:1px solid #2C2E37;border-radius:8px;padding:16px;margin:20px 0;font-family:'JetBrains Mono',monospace;font-size:.82rem;color:#8A8D96;overflow-x:auto;line-height:1.5}
-  .code-block span.hl{color:#E2E8F0}
-  .code-block span.comment{color:#555}
-  footer{padding:32px 0;border-top:1px solid rgba(250,250,248,.08);text-align:center;font-size:.8rem;color:#8A8D96}
-  footer a{color:#8A8D96;margin:0 10px;text-decoration:none}
-  footer a:hover{color:#E2E8F0}
+  .doc { display: grid; gap: 32px clamp(40px, 6vw, 88px); }
+  .doc > * { min-width: 0; }
+  .doc .prose { overflow-wrap: break-word; }
+  .doc .prose > :first-child { margin-top: 0; }
+  .prose code { padding: 1px 5px; border-radius: 4px; background: var(--white); font: inherit; font-size: .95em; overflow-wrap: anywhere; }
+  .hero-plain h1 { max-width: 18ch; font-size: clamp(2.1rem, 4.6vw, 3.6rem); }
+
+  .policies { margin-top: 64px; padding-top: 28px; border-top: 2px solid currentColor; max-width: 70ch; }
+  .site .policies h2 { font-size: 1.3rem; }
+  .policies ul { display: flex; flex-wrap: wrap; gap: 0 26px; margin-top: 10px; }
+  .policies a { display: inline-block; padding: 10px 0; }
+  .policies a[aria-current] { font-weight: 700; text-decoration: none; }
+
+  .toc { align-self: start; border-block: 2px solid currentColor; }
+  .toc summary { padding: 14px 0; font-weight: 700; cursor: pointer; }
+  .toc li { border-top: 1px solid var(--rule); }
+  .toc a { display: block; padding: 11px 0; font-size: .98rem; line-height: 1.35; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  @media (min-width: 1000px) {
+    .doc { grid-template-columns: 290px minmax(0,1fr); }
+    .toc { position: sticky; top: 92px; max-height: calc(100vh - 116px); overflow: auto; }
+  }
+  .table-scroll table { min-width: 860px; }
+  .site .prose .panel :is(h2, h3) { margin-top: 0; font-size: 1.25rem; }
+  .prose .panel p { margin-top: 10px; }
 </style>
-<link rel="stylesheet" href="assets/css/mos-tables.css">
 </head>
-<body>
-<header>
-  <div class="wrap header-inner">
-    <a href="index.html" class="brand">ANAS MO'MEN <span>COACHING</span></a>
-    <a href="index.html" class="nav-back">&larr; Back to Home</a>
+<body class="site">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- SITE HEADER: same on every page, only the ../ depth and aria-current change -->
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html">Anas Mo'men</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html#coaching">Coaching</a>
+      <a href="app.html">App</a>
+      <a href="books/index.html">Books</a>
+      <a href="tools/index.html">Free tools</a>
+    </nav>
+    <a class="login" href="portal.html">Log in</a>
+    <a class="btn btn-line btn-sm" href="https://wa.me/201040796017?text=Hi%20Coach%20Anas%2C%20I%20want%20to%20apply%20for%201-on-1%20coaching." target="_blank" rel="noopener noreferrer">Apply for coaching</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteMenu">Menu</button>
+  </div>
+  <div class="site-menu" id="siteMenu">
+    <a href="index.html#coaching">Coaching</a>
+    <a href="app.html">App</a>
+    <a href="books/index.html">Books</a>
+    <a href="tools/index.html">Free tools</a>
+    <a href="guides/index.html">Free guides</a>
+    <a href="portal.html">Log in</a>
+    <a class="btn btn-primary btn-lg" href="https://wa.me/201040796017?text=Hi%20Coach%20Anas%2C%20I%20want%20to%20apply%20for%201-on-1%20coaching." target="_blank" rel="noopener noreferrer">Apply for coaching</a>
   </div>
 </header>
-<main>
+
+<main id="main">
+<section class="hero-plain">
   <div class="wrap">
-    <h1>Proof of AI &amp; Technical Architecture</h1>
-    <div class="updated">Published: September 2026 &middot; Technical Disclosure &amp; FTC Substantiation Specification</div>
-
-    <div class="hero-box">
-      <h3>FTC &amp; Regulatory Technical Substantiation</h3>
+    <h1>Proof of AI and technical architecture</h1>
+    <p class="lead">Published: September 2026. Technical Disclosure &amp; FTC Substantiation Specification.</p>
+  </div>
+</section>
+<section class="band band-tight">
+  <div class="wrap doc">
+    <details class="toc">
+      <summary>Contents</summary>
+      <ul>
+        <li><a href="#s1">1. The four-tier system architecture</a></li>
+        <li><a href="#s2">2. Vector RAG engine specification</a></li>
+        <li><a href="#s3">3. Deterministic physiological guardrails</a></li>
+        <li><a href="#s4">4. Independent verification and auditing</a></li>
+      </ul>
+    </details>
+    <div>
+      <article class="prose">
+      <div class="panel">
+      <h2>FTC and regulatory technical substantiation</h2>
       <p>This technical document substantiates all claims of "AI-powered", "algorithmic", and "adaptive" features within Muscle OS, in full compliance with the Federal Trade Commission's (FTC) Truth in Advertising standards and AI enforcement mandates. Muscle OS uses a verified hybrid architecture: deterministic sports science algorithms coupled with dense vector retrieval (RAG) and LLM coaching pipelines.</p>
-    </div>
+      </div>
 
-    <h2>1. The Four-Tier System Architecture</h2>
-    <p>Muscle OS does not make unsubstantiated marketing claims. Our system is composed of four distinctly verifiable engineering components:</p>
+      <h2 id="s1">1. The four-tier system architecture</h2>
+      <p>Muscle OS does not make unsubstantiated marketing claims. Our system is composed of four distinctly verifiable engineering components:</p>
 
-    <div class="mos-table-wrap" role="region" aria-label="System components" tabindex="0">
-<table class="mos-table mos-table--wide">
+      <div class="table-scroll" role="region" aria-label="System components" tabindex="0">
+      <table>
       <thead>
-        <tr>
-          <th scope="col">Tier</th>
-          <th scope="col">Technology &amp; Models</th>
-          <th scope="col">Function</th>
-          <th scope="col">Verification Evidence</th>
-        </tr>
+      <tr>
+      <th scope="col">Tier</th>
+      <th scope="col">Technology &amp; Models</th>
+      <th scope="col">Function</th>
+      <th scope="col">Verification Evidence</th>
+      </tr>
       </thead>
       <tbody>
-        <tr>
-          <td><strong>1. Deterministic Math Core</strong></td>
-          <td>Peer-reviewed physiological formulas implemented in TypeScript &amp; Python.</td>
-          <td>Calculates TDEE, macronutrient distributions, RPE loading curves, and weekly volume landmarks.</td>
-          <td>Mifflin-St Jeor (1990), Katch-McArdle, Helms &amp; Schoenfeld (2016). Deterministic unit tests.</td>
-        </tr>
-        <tr>
-          <td><strong>2. Vector RAG Engine</strong></td>
-          <td>FAISS (Facebook AI Similarity Search) + <code>all-MiniLM-L6-v2</code> 384-dim dense embeddings.</td>
-          <td>Semantic search over 1,563 research chunks extracted from Coach Anas's 277 scientific book chapters.</td>
-          <td>Local vector index cached at <code>mos_os/vault_index/</code> with graph traversal edges.</td>
-        </tr>
-        <tr>
-          <td><strong>3. LLM Coaching Pipeline</strong></td>
-          <td>Google Gemini 1.5 Pro / Flash &amp; Groq LLaMA 3.3 70B inference via secured REST API.</td>
-          <td>Natural language question answering, qualitative fatigue evaluation, and check-in synthesis.</td>
-          <td>Zero-retention enterprise API keys with structured JSON schema outputs and safety system prompts.</td>
-        </tr>
-        <tr>
-          <td><strong>4. Human Coach Oversight</strong></td>
-          <td>Coach Anas Mo'men personal review &amp; escalation protocol.</td>
-          <td>Supervision of all red-flag intake responses, severe plateaus, and weekly check-ins.</td>
-          <td>Direct WhatsApp athlete communication channel and weekly audit logs.</td>
-        </tr>
+      <tr>
+      <td><strong>1. Deterministic Math Core</strong></td>
+      <td>Peer-reviewed physiological formulas implemented in TypeScript &amp; Python.</td>
+      <td>Calculates TDEE, macronutrient distributions, RPE loading curves, and weekly volume landmarks.</td>
+      <td>Mifflin-St Jeor (1990), Katch-McArdle, Helms &amp; Schoenfeld (2016). Deterministic unit tests.</td>
+      </tr>
+      <tr>
+      <td><strong>2. Vector RAG Engine</strong></td>
+      <td>FAISS (Facebook AI Similarity Search) + <code>all-MiniLM-L6-v2</code> 384-dim dense embeddings.</td>
+      <td>Semantic search over 1,563 research chunks extracted from Coach Anas's 277 scientific book chapters.</td>
+      <td>Local vector index cached at <code>mos_os/vault_index/</code> with graph traversal edges.</td>
+      </tr>
+      <tr>
+      <td><strong>3. LLM Coaching Pipeline</strong></td>
+      <td>Google Gemini 1.5 Pro / Flash &amp; Groq LLaMA 3.3 70B inference via secured REST API.</td>
+      <td>Natural language question answering, qualitative fatigue evaluation, and check-in synthesis.</td>
+      <td>Zero-retention enterprise API keys with structured JSON schema outputs and safety system prompts.</td>
+      </tr>
+      <tr>
+      <td><strong>4. Human Coach Oversight</strong></td>
+      <td>Coach Anas Mo'men personal review &amp; escalation protocol.</td>
+      <td>Supervision of all red-flag intake responses, severe plateaus, and weekly check-ins.</td>
+      <td>Direct WhatsApp athlete communication channel and weekly audit logs.</td>
+      </tr>
       </tbody>
-    </table>
-</div>
+      </table>
+      </div>
 
-    <h2>2. Vector RAG Engine Specification</h2>
-    <p>Our research retrieval engine (implemented in <code>mos_os/core/vault_rag.py</code>) allows our system to synthesize answers based on empirical exercise literature rather than ungrounded LLM completions.</p>
+      <h2 id="s2">2. Vector RAG engine specification</h2>
+      <p>Our research retrieval engine (implemented in <code>mos_os/core/vault_rag.py</code>) allows our system to synthesize answers based on empirical exercise literature rather than ungrounded LLM completions.</p>
 
-    <div class="code-block">
-<span class="comment"># Muscle OS FAISS Retrieval & Graph Expansion Pipeline</span>
-<span class="hl">Input:</span> Athlete Check-in / Coaching Query
-  &darr;
-<span class="hl">Embedding:</span> sentence-transformers/all-MiniLM-L6-v2 (384-dimensional dense vector)
-  &darr;
-<span class="hl">Vector Index:</span> FAISS IndexFlatIP (Cosine Similarity over 1,563 vault chunks)
-  &darr;
-<span class="hl">Graph Expansion:</span> BFS graph traversal across same-pillar & wikilink nodes
-  &darr;
-<span class="hl">Context Injection:</span> Top-k validated passages injected into LLM System Prompt with citations
-    </div>
+      <h3>Muscle OS FAISS retrieval and graph expansion pipeline</h3>
+      <ol>
+      <li><strong>Input:</strong> Athlete Check-in / Coaching Query</li>
+      <li><strong>Embedding:</strong> sentence-transformers/all-MiniLM-L6-v2 (384-dimensional dense vector)</li>
+      <li><strong>Vector Index:</strong> FAISS IndexFlatIP (Cosine Similarity over 1,563 vault chunks)</li>
+      <li><strong>Graph Expansion:</strong> BFS graph traversal across same-pillar &amp; wikilink nodes</li>
+      <li><strong>Context Injection:</strong> Top-k validated passages injected into LLM System Prompt with citations</li>
+      </ol>
 
-    <h2>3. Deterministic Physiological Guardrails</h2>
-    <p>Unlike pure generative AI chatbots that hallucinate arbitrary workout numbers, Muscle OS bounds all AI outputs with rigid physiological guardrails:</p>
-    <ul>
+      <h2 id="s3">3. Deterministic physiological guardrails</h2>
+      <p>Unlike pure generative AI chatbots that hallucinate arbitrary workout numbers, Muscle OS bounds all AI outputs with rigid physiological guardrails:</p>
+      <ul>
       <li><strong>Caloric Floor Enforcer:</strong> Energy intake calculations enforce a mandatory biological floor based on Fat-Free Mass (FFM) and Mifflin-St Jeor basal metabolic rate (BMR). The engine physically refuses to prescribe deficits below safe thresholds.</li>
       <li><strong>Volume Landmark Bounding:</strong> Weekly training volume is strictly bounded by Maintenance Volume (MV), Minimum Effective Volume (MEV), Maximum Adaptive Volume (MAV), and Maximum Recoverable Volume (MRV) matrices per muscle group.</li>
       <li><strong>RPE-to-%1RM Validation:</strong> Working load conversions strictly adhere to the Mike Tuchscherer and Eric Helms RPE/RIR percentage conversion tables.</li>
-    </ul>
+      </ul>
 
-    <h2>4. Independent Verification &amp; Auditing</h2>
-    <p>Muscle OS maintains open documentation and technical transparency. If an academic, regulatory, or technical body requests evidence of our AI systems or mathematical derivations, full technical demonstrations are available upon request.</p>
-    <p>For technical inquiries or algorithmic review, contact Coach Anas Mo'men directly at <a href="mailto:engineering@muscleos.coach">engineering@muscleos.coach</a>.</p>
+      <h2 id="s4">4. Independent verification and auditing</h2>
+      <p>Muscle OS maintains open documentation and technical transparency. If an academic, regulatory, or technical body requests evidence of our AI systems or mathematical derivations, full technical demonstrations are available upon request.</p>
+      <p>For technical inquiries or algorithmic review, contact Coach Anas Mo'men directly at <a href="mailto:engineering@muscleos.coach">engineering@muscleos.coach</a>.</p>
+      </article>
+      <nav class="policies" aria-labelledby="otherPolicies">
+        <h2 id="otherPolicies">Other policies</h2>
+        <ul>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="refund.html">Refunds</a></li>
+          <li><a href="dmca.html">Copyright and DMCA</a></li>
+          <li><a href="ai-policy.html">AI policy</a></li>
+          <li><a href="ai-architecture.html" aria-current="page">How the AI works</a></li>
+          <li><a href="security.html">Security</a></li>
+          <li><a href="unsubscribe.html">Unsubscribe</a></li>
+        </ul>
+      </nav>
+    </div>
   </div>
+</section>
 </main>
-<footer>
+
+<!-- SITE FOOTER: same on every page -->
+<footer class="site-foot">
   <div class="wrap">
-    <a href="index.html">Home</a>
-    <a href="privacy.html">Privacy Policy</a>
-    <a href="terms.html">Terms of Service</a>
-    <a href="dmca.html">DMCA</a>
-    <a href="ai-policy.html">AI Policy</a>
-    <a href="ai-architecture.html" style="color:#E2E8F0;">AI Architecture</a>
-    <a href="security.html">Security</a>
-    <a href="unsubscribe.html">Unsubscribe</a>
+    <div class="cols">
+      <div class="stack">
+        <a class="brand" href="index.html">Anas Mo'men</a>
+        <p>Strength and muscle coaching, the Muscle OS app and books.</p>
+        <p><a href="https://wa.me/201040796017" target="_blank" rel="noopener noreferrer">WhatsApp</a> &nbsp; <a href="https://instagram.com/anas_moamen1" target="_blank" rel="noopener noreferrer">Instagram</a></p>
+      </div>
+      <div><h3>Train</h3><ul>
+        <li><a href="index.html#coaching">Coaching</a></li><li><a href="app.html">Muscle OS app</a></li><li><a href="books/index.html">Books</a></li><li><a href="order.html">Order</a></li></ul></div>
+      <div><h3>Free</h3><ul>
+        <li><a href="tools/index.html">Calculators</a></li><li><a href="guides/index.html">Guides</a></li><li><a href="books/muscle_os_sample.html">Book sample</a></li><li><a href="knowledge-hub/index.html">Knowledge hub</a></li></ul></div>
+      <div><h3>Your account</h3><ul>
+        <li><a href="portal.html">Log in</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><a href="refund.html">Refunds</a></li></ul></div>
+    </div>
+    <div class="legal">
+      <p>For education, not medical advice. Talk to a doctor before you change your training or diet if you have a health condition.</p>
+      <button type="button" onclick="openMosCookiePreferences()">Cookie options</button>
+      <span>&copy; 2026 Anas Mo'men</span>
+    </div>
   </div>
 </footer>
+
+<script>
+  // The contents list starts open where there is room for it beside the text.
+  if (window.matchMedia('(min-width: 1000px)').matches) document.querySelector('.toc').open = true;
+</script>
+<script src="assets/js/shell.js"></script>
 <script src="assets/js/mos-consent.js"></script>
+<script src="assets/tracking.js"></script>
 </body>
 </html>

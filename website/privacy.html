@@ -1,161 +1,253 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
+<meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client https://accounts.google.com https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style https://www.gstatic.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: https://*.googleusercontent.com https://accounts.google.com https://www.gstatic.com https://ssl.gstatic.com; frame-src 'self' https://accounts.google.com/gsi/ https://accounts.google.com; connect-src 'self' https://muscleos-access-control.muscleos.workers.dev https://accounts.google.com/gsi/ https://accounts.google.com; frame-ancestors 'self'; base-uri 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Privacy Policy — Coach Anas Mo'men</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy | Coach Anas Mo'men</title>
+<meta name="description" content="What personal data Coach Anas Mo'men and Muscle OS collect, why, how long it is kept, and your rights.">
 <meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/tokens.css">
+<meta name="theme-color" content="#10222A">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/mos-consent.css">
 <style>
- *{margin:0;padding:0;box-sizing:border-box}
- body{background:#08090C;color:#FAFAF8;font-family:'Inter',sans-serif;line-height:1.75}
- header{padding:28px 0;border-bottom:1px solid rgba(250,250,248,.08)}
- .wrap{max-width:720px;margin:0 auto;padding:0 24px}
- .brand{font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:1px;font-size:1.05rem}
- .brand span{color:#E2E8F0}
- main{padding:48px 0 64px}
- h1{font-family:'Oswald',sans-serif;font-size:2rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
- .updated{font-size:.75rem;color:#8A8D96;font-family:'JetBrains Mono',monospace;margin-bottom:32px}
- h2{font-family:'Oswald',sans-serif;font-size:1.05rem;text-transform:uppercase;letter-spacing:1.2px;color:#E2E8F0;margin:28px 0 8px}
- p{margin-bottom:12px;color:rgba(250,250,248,.75);font-size:.93rem}
- ul{margin:0 0 12px 20px;color:rgba(250,250,248,.75);font-size:.93rem}
- li{margin-bottom:6px}
- a{color:#E2E8F0}
- footer{padding:24px 0;border-top:1px solid rgba(250,250,248,.08);text-align:center;font-size:.8rem;color:#8A8D96}
- footer a{color:#8A8D96;margin:0 10px}
+  .doc { display: grid; gap: 32px clamp(40px, 6vw, 88px); }
+  .doc > * { min-width: 0; }
+  .doc .prose { overflow-wrap: break-word; }
+  .doc .prose > :first-child { margin-top: 0; }
+  .prose code { padding: 1px 5px; border-radius: 4px; background: var(--white); font: inherit; font-size: .95em; overflow-wrap: anywhere; }
+  .hero-plain h1 { max-width: 18ch; font-size: clamp(2.1rem, 4.6vw, 3.6rem); }
+
+  .policies { margin-top: 64px; padding-top: 28px; border-top: 2px solid currentColor; max-width: 70ch; }
+  .site .policies h2 { font-size: 1.3rem; }
+  .policies ul { display: flex; flex-wrap: wrap; gap: 0 26px; margin-top: 10px; }
+  .policies a { display: inline-block; padding: 10px 0; }
+  .policies a[aria-current] { font-weight: 700; text-decoration: none; }
+
+  .toc { align-self: start; border-block: 2px solid currentColor; }
+  .toc summary { padding: 14px 0; font-weight: 700; cursor: pointer; }
+  .toc li { border-top: 1px solid var(--rule); }
+  .toc a { display: block; padding: 11px 0; font-size: .98rem; line-height: 1.35; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  @media (min-width: 1000px) {
+    .doc { grid-template-columns: 290px minmax(0,1fr); }
+    .toc { position: sticky; top: 92px; max-height: calc(100vh - 116px); overflow: auto; }
+  }
+  .linkbtn { padding: 0; border: 0; background: none; color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 </style>
 </head>
-<body>
-<header>
- <div class="wrap"><div class="brand">ANAS MO'MEN <span>COACHING</span></div></div>
-</header>
-<main>
- <div class="wrap">
- <h1>Privacy Policy</h1>
- <div class="updated">Last updated: September 2026 &middot; Compliant with GDPR, BIPA, CAN-SPAM &amp; Egyptian Law 151/2020</div>
+<body class="site">
+<a class="skip" href="#main">Skip to content</a>
 
- <p>This privacy policy explains how Coach Anas Mo'men ("we", "us", or "our") collects, uses, and protects your personal data when you use muscleos.coach and associated tools, programs, and services.</p>
-
- <h2>1. Data Controller</h2>
- <p>The data controller is Coach Anas Mo'men (muscleos.coach). You can contact us directly via WhatsApp at <a href="https://wa.me/201040796017" target="_blank" rel="noopener">https://wa.me/201040796017</a> or email at <a href="mailto:privacy@muscleos.coach">privacy@muscleos.coach</a>.</p>
-
- <h2>2. What We Collect</h2>
- <ul>
- <li><strong>Google account info:</strong> Name, email address, and profile picture collected via Google Sign-In.</li>
- <li><strong>Training data:</strong> Workout logs, RPE, volume, and exercise history, which are stored locally in your browser and optionally synced to the cloud.</li>
- <li><strong>Nutrition data:</strong> Calories, macros, weight logs, and TDEE calculations.</li>
- <li><strong>Health screening data:</strong> Injury history, cardiac conditions, SCOFF eating disorder screening, gut health, sleep, and alcohol habits, collected via Telegram bot intake.</li>
- <li><strong>Order &amp; onboarding data:</strong> Name, WhatsApp number, email, and training goals.</li>
- <li><strong>Usage analytics:</strong> Anonymous page views and feature usage collected only after cookie consent is granted.</li>
- <li><strong>Device &amp; browser info:</strong> IP address and user agent via our hosting and CDN provider (Cloudflare).</li>
- </ul>
-
- <h2>3. Legal Basis for Processing (GDPR Art. 6)</h2>
- <ul>
- <li><strong>Contract performance:</strong> To deliver coaching services, training programs, and tool access you requested.</li>
- <li><strong>Legitimate interest:</strong> For analytics, service improvement, and maintaining platform security.</li>
- <li><strong>Affirmative Consent:</strong> For processing special category health data (GDPR Art. 9), marketing communications, and tracking cookies/analytics.</li>
- </ul>
-
- <h2>4. Biometric Information Privacy Policy &amp; FaceID Disclaimer</h2>
- <p><strong>Muscle OS does NOT collect, capture, purchase, obtain, scan, or process biometric identifiers or biometric information</strong> (including retina or iris scans, fingerprints, voiceprints, or scans of hand or face geometry / FaceID) as defined under the Illinois Biometric Information Privacy Act (BIPA 740 ILCS 14/), Texas CUBI, Washington RCW 19.375, and GDPR Article 9.</p>
- <ul>
- <li><strong>Athlete Photo Upload Policy:</strong> Athletes utilizing physique check-in tools are strictly instructed to <strong>crop, blur, or conceal their faces</strong> in all physique progress photos.</li>
- <li><strong>Zero Facial Recognition:</strong> Uploaded physique photos are stored locally in your browser sandbox or encrypted coach vault strictly for muscle silhouette progress comparison. No automated facial identification, geometric facial extraction, or biometric templates are ever generated.</li>
- <li><strong>Data Deletion:</strong> Any uploaded check-in photo can be deleted immediately by the athlete at any time.</li>
- </ul>
-
- <h2>5. Special Category Health Data (GDPR Art. 9)</h2>
- <p>We collect health-related data (including injury history, cardiac screening, and eating disorder screening) ONLY with your explicit affirmative consent. This data is used solely for the purpose of personalizing your training program and ensuring your physical safety. You can withdraw your consent at any time; however, this will not affect the lawfulness of processing based on consent before its withdrawal.</p>
-
- <h2>6. Direct Marketing &amp; Electronic Communications (Law 151/2020 &amp; CAN-SPAM)</h2>
- <p>In strict compliance with Egyptian Personal Data Protection Law No. 151 of 2020 (Article 17) and the US CAN-SPAM Act, Muscle OS maintains a strict opt-in marketing policy:</p>
- <ul>
- <li>We only send promotional emails, newsletters, and WhatsApp announcements to individuals who have provided <strong>affirmative, opt-in consent</strong> via an unticked checkbox or explicit form submission.</li>
- <li>We never sell, rent, or trade your contact information to third-party advertisers.</li>
- <li>Every communication includes an immediate, free opt-out mechanism. You may unsubscribe at any time via our <a href="unsubscribe.html">Unsubscribe Center</a> or by replying <strong>"STOP"</strong> or <strong>"UNSUBSCRIBE"</strong> on WhatsApp or Telegram.</li>
- <li>All testimonials and before/after transformation stories are published exclusively with written client consent and model release.</li>
- </ul>
-
- <h2>7. Third-Party Services &amp; AI Processing</h2>
- <p>We use trusted third-party services to operate our platform, which may process your data according to their own privacy policies:</p>
- <ul>
- <li><strong>Google OAuth:</strong> Authentication (Google Privacy Policy)</li>
- <li><strong>Cloudflare Workers &amp; KV:</strong> API, edge computing, and data storage (Cloudflare Privacy Policy)</li>
- <li><strong>Supabase:</strong> Encrypted PostgreSQL database infrastructure (Supabase Privacy Policy)</li>
- <li><strong>Paymob &amp; Vodafone Cash:</strong> Payment processing (PCI-DSS compliant)</li>
- <li><strong>Groq &amp; Google Gemini:</strong> Enterprise AI processing governed by zero-retention terms (user health data is <strong>never</strong> used to train public foundation models; see our <a href="ai-policy.html">AI Policy</a>)</li>
- <li><strong>WhatsApp / Meta:</strong> Direct coaching communication (Meta Privacy Policy)</li>
- </ul>
-
- <h2>8. Cookies &amp; Tracking Consent Gate</h2>
- <p>We respect your browsing privacy and deploy a strict consent gate:</p>
- <ul>
- <li><strong>Essential Storage:</strong> Used strictly for authentication, theme, and calculator calculations. These do not require consent under ePrivacy Directive exemptions.</li>
- <li><strong>Analytics &amp; Marketing Trackers:</strong> Analytics tracking and any marketing pixels (such as Meta Pixel or Google Ads) are <strong>permanently blocked</strong> from executing or injecting scripts until you grant explicit opt-in consent via our Cookie Banner.</li>
- <li>You can review or revoke your consent preferences at any time by clicking <a href="javascript:void(0)" onclick="if(window.openMosCookiePreferences)window.openMosCookiePreferences()">Cookie Preferences</a> in the footer.</li>
- </ul>
-
- <h2>9. Security &amp; Data Encryption (GDPR Art. 32)</h2>
- <p>Muscle OS implements state-of-the-art cryptographic safeguards detailed in our <a href="security.html">Security Architecture</a>:</p>
- <ul>
- <li><strong>In Transit:</strong> Mandatory TLS 1.3 encryption across all web traffic with 1-year HSTS enforcement.</li>
- <li><strong>At Rest:</strong> Cloud databases and KV stores are encrypted using AES-256 block ciphers.</li>
- <li><strong>Client-Side:</strong> Sensitive local intake drafts and health notes are obfuscated and salted via client-side cryptography.</li>
- </ul>
-
- <h2>10. Data Retention</h2>
- <ul>
- <li><strong>Session tokens:</strong> 7 days</li>
- <li><strong>Trial access records:</strong> 30 days</li>
- <li><strong>Training/nutrition logs:</strong> Retained in browser sandbox until cleared or deletion requested</li>
- <li><strong>Cloud athlete profiles:</strong> Retained until account deletion request</li>
- <li><strong>Order &amp; tax records:</strong> Retained for 5 years as required by Egyptian tax regulations</li>
- <li><strong>Analytics logs:</strong> 12 months maximum</li>
- </ul>
-
- <h2>11. Your Rights (GDPR/CCPA/Law 151)</h2>
- <p>Depending on your location, you hold statutory rights regarding your personal data:</p>
- <ul>
- <li><strong>Access:</strong> Request a copy of your personal data.</li>
- <li><strong>Rectification:</strong> Request correction of inaccurate data.</li>
- <li><strong>Erasure:</strong> Request permanent deletion of your profile and data.</li>
- <li><strong>Data Portability:</strong> Receive your data in a structured, portable JSON/CSV format.</li>
- <li><strong>Object / Opt-Out:</strong> Object to marketing or processing at any time via <a href="unsubscribe.html">unsubscribe.html</a>.</li>
- <li><strong>Withdraw Consent:</strong> Instantly withdraw consent for health screening data.</li>
- <li><strong>No Sale of Data:</strong> We do NOT sell, rent, or monetize your personal data.</li>
- </ul>
- <p>To exercise any of these rights, contact us via WhatsApp at <a href="https://wa.me/201040796017" target="_blank" rel="noopener">https://wa.me/201040796017</a> or email <a href="mailto:privacy@muscleos.coach">privacy@muscleos.coach</a>. We respond within 30 days.</p>
-
- <h2>12. Age Eligibility &amp; Children's Privacy</h2>
- <p><strong>Muscle OS services are intended exclusively for individuals aged 18 years or older</strong> (or individuals aged 16–17 who possess verifiable written parental or legal guardian consent). We strictly prohibit use by anyone under the age of 16 in compliance with COPPA and GDPR Article 8. If we discover that personal data of an individual under 16 has been collected without parental consent, we will immediately delete that data.</p>
-
- <h2>13. Changes to This Policy</h2>
- <p>We may update this privacy policy periodically. The "Last updated" date indicates when revisions took effect. Continued use of our services constitutes acceptance of the updated policy.</p>
-
- <h2>14. Contact</h2>
- <p>For privacy inquiries, contact Coach Anas Mo'men via WhatsApp at <a href="https://wa.me/201040796017" target="_blank" rel="noopener">https://wa.me/201040796017</a>, email <a href="mailto:privacy@muscleos.coach">privacy@muscleos.coach</a>, or Instagram <a href="https://instagram.com/anas_moamen1" target="_blank" rel="noopener">@anas_moamen1</a>.</p>
+<!-- SITE HEADER: same on every page, only the ../ depth and aria-current change -->
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html">Anas Mo'men</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html#coaching">Coaching</a>
+      <a href="app.html">App</a>
+      <a href="books/index.html">Books</a>
+      <a href="tools/index.html">Free tools</a>
+    </nav>
+    <a class="login" href="portal.html">Log in</a>
+    <a class="btn btn-line btn-sm" href="https://wa.me/201040796017?text=Hi%20Coach%20Anas%2C%20I%20want%20to%20apply%20for%201-on-1%20coaching." target="_blank" rel="noopener noreferrer">Apply for coaching</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteMenu">Menu</button>
   </div>
+  <div class="site-menu" id="siteMenu">
+    <a href="index.html#coaching">Coaching</a>
+    <a href="app.html">App</a>
+    <a href="books/index.html">Books</a>
+    <a href="tools/index.html">Free tools</a>
+    <a href="guides/index.html">Free guides</a>
+    <a href="portal.html">Log in</a>
+    <a class="btn btn-primary btn-lg" href="https://wa.me/201040796017?text=Hi%20Coach%20Anas%2C%20I%20want%20to%20apply%20for%201-on-1%20coaching." target="_blank" rel="noopener noreferrer">Apply for coaching</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero-plain">
+  <div class="wrap">
+    <h1>Privacy policy</h1>
+    <p class="lead">Last updated: September 2026. Compliant with GDPR, BIPA, CAN-SPAM &amp; Egyptian Law 151/2020.</p>
+  </div>
+</section>
+<section class="band band-tight">
+  <div class="wrap doc">
+    <details class="toc">
+      <summary>Contents</summary>
+      <ul>
+        <li><a href="#s1">1. Data controller</a></li>
+        <li><a href="#s2">2. What we collect</a></li>
+        <li><a href="#s3">3. Legal basis for processing (GDPR Art. 6)</a></li>
+        <li><a href="#s4">4. Biometric information privacy policy and FaceID disclaimer</a></li>
+        <li><a href="#s5">5. Special category health data (GDPR Art. 9)</a></li>
+        <li><a href="#s6">6. Direct marketing and electronic communications (Law 151/2020 and CAN-SPAM)</a></li>
+        <li><a href="#s7">7. Third-party services and AI processing</a></li>
+        <li><a href="#s8">8. Cookies and tracking consent gate</a></li>
+        <li><a href="#s9">9. Security and data encryption (GDPR Art. 32)</a></li>
+        <li><a href="#s10">10. Data retention</a></li>
+        <li><a href="#s11">11. Your rights (GDPR/CCPA/Law 151)</a></li>
+        <li><a href="#s12">12. Age eligibility and children's privacy</a></li>
+        <li><a href="#s13">13. Changes to this policy</a></li>
+        <li><a href="#s14">14. Contact</a></li>
+      </ul>
+    </details>
+    <div>
+      <article class="prose">
+      <p>This privacy policy explains how Coach Anas Mo'men ("we", "us", or "our") collects, uses, and protects your personal data when you use muscleos.coach and associated tools, programs, and services.</p>
+
+      <h2 id="s1">1. Data controller</h2>
+      <p>The data controller is Coach Anas Mo'men (muscleos.coach). You can contact us directly via WhatsApp at <a href="https://wa.me/201040796017" target="_blank" rel="noopener">https://wa.me/201040796017</a> or email at <a href="mailto:privacy@muscleos.coach">privacy@muscleos.coach</a>.</p>
+
+      <h2 id="s2">2. What we collect</h2>
+      <ul>
+      <li><strong>Google account info:</strong> Name, email address, and profile picture collected via Google Sign-In.</li>
+      <li><strong>Training data:</strong> Workout logs, RPE, volume, and exercise history, which are stored locally in your browser and optionally synced to the cloud.</li>
+      <li><strong>Nutrition data:</strong> Calories, macros, weight logs, and TDEE calculations.</li>
+      <li><strong>Health screening data:</strong> Injury history, cardiac conditions, SCOFF eating disorder screening, gut health, sleep, and alcohol habits, collected via Telegram bot intake.</li>
+      <li><strong>Order &amp; onboarding data:</strong> Name, WhatsApp number, email, and training goals.</li>
+      <li><strong>Usage analytics:</strong> Anonymous page views and feature usage collected only after cookie consent is granted.</li>
+      <li><strong>Device &amp; browser info:</strong> IP address and user agent via our hosting and CDN provider (Cloudflare).</li>
+      </ul>
+
+      <h2 id="s3">3. Legal basis for processing (GDPR Art. 6)</h2>
+      <ul>
+      <li><strong>Contract performance:</strong> To deliver coaching services, training programs, and tool access you requested.</li>
+      <li><strong>Legitimate interest:</strong> For analytics, service improvement, and maintaining platform security.</li>
+      <li><strong>Affirmative Consent:</strong> For processing special category health data (GDPR Art. 9), marketing communications, and tracking cookies/analytics.</li>
+      </ul>
+
+      <h2 id="s4">4. Biometric information privacy policy and FaceID disclaimer</h2>
+      <p><strong>Muscle OS does NOT collect, capture, purchase, obtain, scan, or process biometric identifiers or biometric information</strong> (including retina or iris scans, fingerprints, voiceprints, or scans of hand or face geometry / FaceID) as defined under the Illinois Biometric Information Privacy Act (BIPA 740 ILCS 14/), Texas CUBI, Washington RCW 19.375, and GDPR Article 9.</p>
+      <ul>
+      <li><strong>Athlete Photo Upload Policy:</strong> Athletes utilizing physique check-in tools are strictly instructed to <strong>crop, blur, or conceal their faces</strong> in all physique progress photos.</li>
+      <li><strong>Zero Facial Recognition:</strong> Uploaded physique photos are stored locally in your browser sandbox or encrypted coach vault strictly for muscle silhouette progress comparison. No automated facial identification, geometric facial extraction, or biometric templates are ever generated.</li>
+      <li><strong>Data Deletion:</strong> Any uploaded check-in photo can be deleted immediately by the athlete at any time.</li>
+      </ul>
+
+      <h2 id="s5">5. Special category health data (GDPR Art. 9)</h2>
+      <p>We collect health-related data (including injury history, cardiac screening, and eating disorder screening) ONLY with your explicit affirmative consent. This data is used solely for the purpose of personalizing your training program and ensuring your physical safety. You can withdraw your consent at any time; however, this will not affect the lawfulness of processing based on consent before its withdrawal.</p>
+
+      <h2 id="s6">6. Direct marketing and electronic communications (Law 151/2020 and CAN-SPAM)</h2>
+      <p>In strict compliance with Egyptian Personal Data Protection Law No. 151 of 2020 (Article 17) and the US CAN-SPAM Act, Muscle OS maintains a strict opt-in marketing policy:</p>
+      <ul>
+      <li>We only send promotional emails, newsletters, and WhatsApp announcements to individuals who have provided <strong>affirmative, opt-in consent</strong> via an unticked checkbox or explicit form submission.</li>
+      <li>We never sell, rent, or trade your contact information to third-party advertisers.</li>
+      <li>Every communication includes an immediate, free opt-out mechanism. You may unsubscribe at any time via our <a href="unsubscribe.html">Unsubscribe Center</a> or by replying <strong>"STOP"</strong> or <strong>"UNSUBSCRIBE"</strong> on WhatsApp or Telegram.</li>
+      <li>All testimonials and before/after transformation stories are published exclusively with written client consent and model release.</li>
+      </ul>
+
+      <h2 id="s7">7. Third-party services and AI processing</h2>
+      <p>We use trusted third-party services to operate our platform, which may process your data according to their own privacy policies:</p>
+      <ul>
+      <li><strong>Google OAuth:</strong> Authentication (Google Privacy Policy)</li>
+      <li><strong>Cloudflare Workers &amp; KV:</strong> API, edge computing, and data storage (Cloudflare Privacy Policy)</li>
+      <li><strong>Supabase:</strong> Encrypted PostgreSQL database infrastructure (Supabase Privacy Policy)</li>
+      <li><strong>Paymob &amp; Vodafone Cash:</strong> Payment processing (PCI-DSS compliant)</li>
+      <li><strong>Groq &amp; Google Gemini:</strong> Enterprise AI processing governed by zero-retention terms (user health data is <strong>never</strong> used to train public foundation models; see our <a href="ai-policy.html">AI Policy</a>)</li>
+      <li><strong>WhatsApp / Meta:</strong> Direct coaching communication (Meta Privacy Policy)</li>
+      </ul>
+
+      <h2 id="s8">8. Cookies and tracking consent gate</h2>
+      <p>We respect your browsing privacy and deploy a strict consent gate:</p>
+      <ul>
+      <li><strong>Essential Storage:</strong> Used strictly for authentication, theme, and calculator calculations. These do not require consent under ePrivacy Directive exemptions.</li>
+      <li><strong>Analytics &amp; Marketing Trackers:</strong> Analytics tracking and any marketing pixels (such as Meta Pixel or Google Ads) are <strong>permanently blocked</strong> from executing or injecting scripts until you grant explicit opt-in consent via our Cookie Banner.</li>
+      <li>You can review or revoke your consent preferences at any time by clicking <button type="button" class="linkbtn" onclick="if(window.openMosCookiePreferences)window.openMosCookiePreferences()">Cookie options</button> in the footer.</li>
+      </ul>
+
+      <h2 id="s9">9. Security and data encryption (GDPR Art. 32)</h2>
+      <p>Muscle OS implements state-of-the-art cryptographic safeguards detailed in our <a href="security.html">Security Architecture</a>:</p>
+      <ul>
+      <li><strong>In Transit:</strong> Mandatory TLS 1.3 encryption across all web traffic with 1-year HSTS enforcement.</li>
+      <li><strong>At Rest:</strong> Cloud databases and KV stores are encrypted using AES-256 block ciphers.</li>
+      <li><strong>Client-Side:</strong> Sensitive local intake drafts and health notes are obfuscated and salted via client-side cryptography.</li>
+      </ul>
+
+      <h2 id="s10">10. Data retention</h2>
+      <ul>
+      <li><strong>Session tokens:</strong> 7 days</li>
+      <li><strong>Trial access records:</strong> 30 days</li>
+      <li><strong>Training/nutrition logs:</strong> Retained in browser sandbox until cleared or deletion requested</li>
+      <li><strong>Cloud athlete profiles:</strong> Retained until account deletion request</li>
+      <li><strong>Order &amp; tax records:</strong> Retained for 5 years as required by Egyptian tax regulations</li>
+      <li><strong>Analytics logs:</strong> 12 months maximum</li>
+      </ul>
+
+      <h2 id="s11">11. Your rights (GDPR/CCPA/Law 151)</h2>
+      <p>Depending on your location, you hold statutory rights regarding your personal data:</p>
+      <ul>
+      <li><strong>Access:</strong> Request a copy of your personal data.</li>
+      <li><strong>Rectification:</strong> Request correction of inaccurate data.</li>
+      <li><strong>Erasure:</strong> Request permanent deletion of your profile and data.</li>
+      <li><strong>Data Portability:</strong> Receive your data in a structured, portable JSON/CSV format.</li>
+      <li><strong>Object / Opt-Out:</strong> Object to marketing or processing at any time via <a href="unsubscribe.html">unsubscribe.html</a>.</li>
+      <li><strong>Withdraw Consent:</strong> Instantly withdraw consent for health screening data.</li>
+      <li><strong>No Sale of Data:</strong> We do NOT sell, rent, or monetize your personal data.</li>
+      </ul>
+      <p>To exercise any of these rights, contact us via WhatsApp at <a href="https://wa.me/201040796017" target="_blank" rel="noopener">https://wa.me/201040796017</a> or email <a href="mailto:privacy@muscleos.coach">privacy@muscleos.coach</a>. We respond within 30 days.</p>
+
+      <h2 id="s12">12. Age eligibility and children's privacy</h2>
+      <p><strong>Muscle OS services are intended exclusively for individuals aged 18 years or older</strong> (or individuals aged 16–17 who possess verifiable written parental or legal guardian consent). We strictly prohibit use by anyone under the age of 16 in compliance with COPPA and GDPR Article 8. If we discover that personal data of an individual under 16 has been collected without parental consent, we will immediately delete that data.</p>
+
+      <h2 id="s13">13. Changes to this policy</h2>
+      <p>We may update this privacy policy periodically. The "Last updated" date indicates when revisions took effect. Continued use of our services constitutes acceptance of the updated policy.</p>
+
+      <h2 id="s14">14. Contact</h2>
+      <p>For privacy inquiries, contact Coach Anas Mo'men via WhatsApp at <a href="https://wa.me/201040796017" target="_blank" rel="noopener">https://wa.me/201040796017</a>, email <a href="mailto:privacy@muscleos.coach">privacy@muscleos.coach</a>, or Instagram <a href="https://instagram.com/anas_moamen1" target="_blank" rel="noopener">@anas_moamen1</a>.</p>
+      </article>
+      <nav class="policies" aria-labelledby="otherPolicies">
+        <h2 id="otherPolicies">Other policies</h2>
+        <ul>
+          <li><a href="privacy.html" aria-current="page">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="refund.html">Refunds</a></li>
+          <li><a href="dmca.html">Copyright and DMCA</a></li>
+          <li><a href="ai-policy.html">AI policy</a></li>
+          <li><a href="ai-architecture.html">How the AI works</a></li>
+          <li><a href="security.html">Security</a></li>
+          <li><a href="unsubscribe.html">Unsubscribe</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</section>
 </main>
-<footer>
- <div class="wrap">
- <a href="index.html">Home</a>
- <a href="privacy.html">Privacy Policy</a>
- <a href="terms.html">Terms of Service</a>
- <a href="dmca.html">DMCA</a>
- <a href="ai-policy.html">AI Policy</a>
- <a href="security.html">Security</a>
- <a href="unsubscribe.html">Unsubscribe</a>
- <a href="javascript:void(0)" onclick="if(window.openMosCookiePreferences)window.openMosCookiePreferences()">Cookie Preferences</a>
- </div>
+
+<!-- SITE FOOTER: same on every page -->
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div class="stack">
+        <a class="brand" href="index.html">Anas Mo'men</a>
+        <p>Strength and muscle coaching, the Muscle OS app and books.</p>
+        <p><a href="https://wa.me/201040796017" target="_blank" rel="noopener noreferrer">WhatsApp</a> &nbsp; <a href="https://instagram.com/anas_moamen1" target="_blank" rel="noopener noreferrer">Instagram</a></p>
+      </div>
+      <div><h3>Train</h3><ul>
+        <li><a href="index.html#coaching">Coaching</a></li><li><a href="app.html">Muscle OS app</a></li><li><a href="books/index.html">Books</a></li><li><a href="order.html">Order</a></li></ul></div>
+      <div><h3>Free</h3><ul>
+        <li><a href="tools/index.html">Calculators</a></li><li><a href="guides/index.html">Guides</a></li><li><a href="books/muscle_os_sample.html">Book sample</a></li><li><a href="knowledge-hub/index.html">Knowledge hub</a></li></ul></div>
+      <div><h3>Your account</h3><ul>
+        <li><a href="portal.html">Log in</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><a href="refund.html">Refunds</a></li></ul></div>
+    </div>
+    <div class="legal">
+      <p>For education, not medical advice. Talk to a doctor before you change your training or diet if you have a health condition.</p>
+      <button type="button" onclick="openMosCookiePreferences()">Cookie options</button>
+      <span>&copy; 2026 Anas Mo'men</span>
+    </div>
+  </div>
 </footer>
+
+<script>
+  // The contents list starts open where there is room for it beside the text.
+  if (window.matchMedia('(min-width: 1000px)').matches) document.querySelector('.toc').open = true;
+</script>
+<script src="assets/js/shell.js"></script>
 <script src="assets/js/mos-consent.js"></script>
+<script src="assets/tracking.js"></script>
 </body>
 </html>

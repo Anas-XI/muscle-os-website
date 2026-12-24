@@ -132,7 +132,7 @@
       box.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;">
           <div class="mos-modal-title">⚡ Welcome to Muscle OS</div>
-          <span style="font-size:0.75rem;color:var(--accent);font-family:'JetBrains Mono',monospace;" id="onboardStepIndicator">Step 1 of 3</span>
+          <span style="font-size:0.75rem;color:var(--accent);font-family:'Archivo',monospace;" id="onboardStepIndicator">Step 1 of 3</span>
         </div>
 
         <!-- Step 1: Goal Selection -->

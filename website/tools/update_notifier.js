@@ -26,11 +26,10 @@
  z-index: 99999;
  width: 90%;
  max-width: 480px;
- background: #161822;
- border: 1.5px solid #E2E8F0;
+ background: #10222A;
+ border: 1.5px solid #F2BE22;
  border-radius: 14px;
  padding: 14px 18px;
- box-shadow: 0 10px 40px rgba(0,0,0,0.6);
  display: flex;
  align-items: center;
  justify-content: space-between;
@@ -46,34 +45,34 @@
  flex: 1;
  }
  .update-banner-title {
- font-size: 0.85rem;
+ font-size: 1rem;
  font-weight: 700;
- color: #E2E8F0;
+ color: #F2BE22;
  margin-bottom: 2px;
  display: flex;
  align-items: center;
  gap: 6px;
  }
  .update-banner-sub {
- font-size: 0.72rem;
+ font-size: 0.94rem;
  color: rgba(250,250,248,0.7);
  line-height: 1.3;
  }
  .update-btn-action {
- background: linear-gradient(135deg, #FFFFFF, #CBD5E1);
+ background: #F2BE22;
  color: #08090C;
  border: none;
  border-radius: 8px;
  padding: 8px 14px;
- font-size: 0.75rem;
+ min-height: 44px;
+ font-size: 1rem;
  font-weight: 700;
  cursor: pointer;
  white-space: nowrap;
  transition: transform 0.15s, background 0.15s;
  }
  .update-btn-action:hover {
- background: #E2E8F0;
- transform: scale(1.03);
+ background: #F2BE22;
  }
  .update-btn-close {
  background: transparent;
@@ -95,11 +94,11 @@
  banner.className = 'update-banner-overlay';
  banner.innerHTML = `
  <div class="update-banner-text">
- <div class="update-banner-title"> Update Available (${APP_VERSION})</div>
- <div class="update-banner-sub">${msg || 'New features & 1000+ Food DB available. Tap to apply.'}</div>
+ <div class="update-banner-title">There is a new version</div>
+ <div class="update-banner-sub">${msg || 'Update to get the latest changes.'}</div>
  </div>
- <button class="update-btn-action" id="applyUpdateBtn">Update Now</button>
- <button class="update-btn-close" id="dismissUpdateBtn">&times;</button>
+ <button class="update-btn-action" id="applyUpdateBtn">Update</button>
+ <button class="update-btn-close" id="dismissUpdateBtn" aria-label="Not now">&times;</button>
  `;
  document.body.appendChild(banner);
 
@@ -140,8 +139,8 @@
  function sendNotificationReminder(msg) {
  if ('Notification' in window && Notification.permission === 'granted') {
  try {
- new Notification('MuscleOS Tools Update Available ', {
- body: msg || 'New 1000+ Food DB & Welcome Back features available. Tap to reload.',
+ new Notification('Muscle OS tools have an update', {
+ body: msg || 'Tap to update.',
  icon: './icons/icon-192.png',
  badge: './icons/icon-192.png'
  });
@@ -161,7 +160,7 @@
  installingWorker.onstatechange = function() {
  if (installingWorker.state === 'installed') {
  if (navigator.serviceWorker.controller) {
- showUpdateBanner('New updates available! Tap to refresh cache.');
+ showUpdateBanner('Update to get the latest changes.');
  }
  }
  };

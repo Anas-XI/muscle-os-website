@@ -1090,9 +1090,9 @@ numbersHtml += '<div class="dash-macro-grid">' +
 
     modal.innerHTML = `
       <div class="card" style="max-width:480px;width:92%;border:1.5px solid #262936;box-shadow:0 20px 50px rgba(0,0,0,0.85), 0 0 24px rgba(226,232,240,.18);background:rgba(22,24,34,0.96);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:16px;padding:20px;">
-        <div style="font-family:'Oswald',sans-serif;font-size:1.15rem;color:#E2E8F0;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;">
+        <div style="font-family:'Archivo',sans-serif;font-size:1.15rem;color:#E2E8F0;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;">
           <span>${step.title}</span>
-          <span style="font-family:'Inter',sans-serif;font-size:0.65rem;color:rgba(250,250,248,0.4);font-weight:600;">Metabolix Guide</span>
+          <span style="font-family:'Archivo',sans-serif;font-size:0.65rem;color:rgba(250,250,248,0.4);font-weight:600;">Metabolix Guide</span>
         </div>
         <div style="font-size:.78rem;line-height:1.6;color:rgba(250,250,248,.88);margin-bottom:16px;">${step.desc}</div>
         <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -1884,7 +1884,7 @@ function renderPlateBar() {
     <div class="plate-info">
       <span>🥗 Plate</span>
       <span class="plate-count-badge">${window.currentPlate.length} items</span>
-      <span style="font-family:'JetBrains Mono',monospace;font-size:0.85rem;color:var(--accent);">${totalCals} kcal</span>
+      <span style="font-family:'Archivo',monospace;font-size:0.85rem;color:var(--accent);">${totalCals} kcal</span>
     </div>
     <div style="display:flex;gap:8px;">
       <button class="btn-plate-action" onclick="openPlateDrawerModal()">Review &amp; Log &rarr;</button>
@@ -1944,7 +1944,7 @@ window.openPlateDrawerModal = function() {
         ${itemsHtml}
       </div>
 
-      <div style="background:rgba(0,0,0,0.4);padding:10px 14px;border-radius:10px;border:1px solid var(--line);display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:0.85rem;margin-bottom:12px;">
+      <div style="background:rgba(0,0,0,0.4);padding:10px 14px;border-radius:10px;border:1px solid var(--line);display:flex;justify-content:space-between;font-family:'Archivo',monospace;font-size:0.85rem;margin-bottom:12px;">
         <span style="color:#fff;font-weight:700;">Total: ${totalCals} kcal</span>
         <span style="color:#60a5fa;">P: ${totalP}g</span>
         <span style="color:var(--accent);">C: ${totalC}g</span>

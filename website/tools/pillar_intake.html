@@ -1,306 +1,179 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client https://accounts.google.com https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style https://www.gstatic.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: https://*.googleusercontent.com https://accounts.google.com https://www.gstatic.com https://ssl.gstatic.com; frame-src 'self' https://accounts.google.com/gsi/ https://accounts.google.com; connect-src 'self' https://muscleos-access-control.muscleos.workers.dev https://accounts.google.com/gsi/ https://accounts.google.com; frame-ancestors 'self'; base-uri 'self'">
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pillar Intake — Muscle OS</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/tokens.css">
-<link rel="stylesheet" href="../assets/css/mos-nav.css">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client https://accounts.google.com https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style https://www.gstatic.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: https://*.googleusercontent.com https://accounts.google.com https://www.gstatic.com https://ssl.gstatic.com; frame-src 'self' https://accounts.google.com/gsi/ https://accounts.google.com; connect-src 'self' https://muscleos-access-control.muscleos.workers.dev https://accounts.google.com/gsi/ https://accounts.google.com; frame-ancestors 'self'; base-uri 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What should I work on first? | Coach Anas Mo'men</title>
+<meta name="description" content="Rate your food, training, sleep and habits and see what to work on first. Free, no sign-up.">
+<meta name="theme-color" content="#10222A">
+<link rel="canonical" href="https://anas-xi.github.io/muscle-os-website/tools/pillar_intake.html">
+<meta property="og:title" content="What should I work on first?">
+<meta property="og:description" content="Rate your food, training, sleep and habits and see what to work on first. Free, no sign-up.">
+<meta property="og:image" content="https://anas-xi.github.io/muscle-os-website/assets/photos/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://anas-xi.github.io/muscle-os-website/tools/pillar_intake.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/mos-consent.css">
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-body{font-family:var(--mos-font-body);background:var(--mos-bg);color:var(--mos-text);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:24px 16px}
-.container{width:100%;max-width:820px}
-.header{text-align:center;margin-bottom:20px}
-.header h1{font-family:var(--mos-font-display);font-size:1.95rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:1px}
-.header p{font-size:.86rem;color:var(--mos-text-muted);margin-top:6px}
-.stepper{display:flex;gap:4px;background:rgba(8, 9, 12,.6);border:1px solid var(--mos-border);border-radius:12px;padding:4px;margin-bottom:18px}
-.step{flex:1;text-align:center;padding:10px 6px;min-height:44px;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.4px;color:var(--mos-text-muted);cursor:pointer;transition:all .2s;border-radius:8px}
-.step:hover{color:var(--mos-text)}
-.step.active{background:var(--accent);color:var(--mos-bg);font-weight:700}
-.step.done{color:var(--mos-text-secondary);background:rgba(226,232,240,0.06)}
-.step .num{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;font-size:.72rem;font-weight:700;margin-right:6px;background:rgba(255,255,255,0.08)}
-.step.active .num{background:var(--mos-bg);color:var(--accent)}
-.step.done .num{background:rgba(226,232,240,.18);color:var(--mos-text)}
-.step-content{display:none;animation:fadeSlideIn .35s ease-out}
-.step-content.active{display:block}
-@keyframes fadeSlideIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-.card{background:var(--mos-card);border:1px solid var(--mos-border);border-radius:16px;padding:22px;margin-bottom:16px}
-.card-title{font-family:var(--mos-font-display);font-size:1.05rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--accent);border-bottom:1px solid var(--mos-border-subtle);padding-bottom:8px;margin-bottom:16px}
-.form-group{margin-bottom:14px}
-.form-group label{display:block;font-size:.76rem;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--mos-text-secondary);margin-bottom:6px}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.form-row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
-input,select,textarea{width:100%;min-height:44px;padding:10px 12px;background:rgba(8, 9, 12,.65);border:1.5px solid var(--mos-border);border-radius:8px;color:var(--mos-text);font-family:var(--mos-font-mono);font-size:.86rem;outline:none;transition:border-color .2s}
-input:focus,select:focus,textarea:focus{border-color:var(--accent)}
-textarea{font-family:var(--mos-font-body);resize:vertical;min-height:64px}
-select{font-family:var(--mos-font-body);cursor:pointer;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7' viewBox='0 0 12 8'%3E%3Cpath fill='%23FAFAF8' opacity='0.65' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;padding-right:32px}
-select option{background:var(--mos-card);color:var(--mos-text)}
-
-/* Pillar Cards */
-.pillar-card{background:rgba(8, 9, 12,.45);border-radius:12px;padding:16px;margin-bottom:12px;border:1px solid var(--mos-border-subtle);transition:border-color .2s}
-.pillar-card:hover{border-color:var(--mos-border)}
-.pillar-card .p-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
-.pillar-card .p-name{font-family:var(--mos-font-display);font-size:.95rem;font-weight:600;color:var(--mos-text);text-transform:uppercase;letter-spacing:.4px}
-.pillar-card .p-code{font-size:.72rem;color:var(--mos-text-muted);font-weight:600;letter-spacing:1px;margin-left:6px}
-.pillar-card .p-desc{font-size:.8rem;color:var(--mos-text-muted);margin-bottom:10px;line-height:1.45}
-.slider-row{display:grid;grid-template-columns:72px 1fr 72px;gap:10px;align-items:center}
-.slider-label{font-size:.74rem;font-weight:600;text-transform:uppercase;letter-spacing:.6px;text-align:center}
-.slider-label.current{color:var(--mos-text-muted)}
-.slider-label.desired{color:var(--accent)}
-.slider-wrap{position:relative;padding:6px 0;display:flex;flex-direction:column;gap:8px}
-.slider-wrap input[type=range]{width:100%;min-height:auto;padding:0;border:none;height:6px;-webkit-appearance:none;appearance:none;background:rgba(250,250,248,.14);border-radius:4px;outline:none;cursor:pointer}
-.slider-wrap input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--accent);cursor:pointer;border:2px solid var(--mos-card);transition:transform .15s}
-.slider-wrap input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.15)}
-.slider-wrap input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--accent);cursor:pointer;border:2px solid var(--mos-card)}
-.slider-value{font-family:var(--mos-font-mono);font-size:.92rem;font-weight:700;text-align:center;min-width:24px}
-.slider-value.current{color:var(--mos-text-secondary)}
-.slider-value.desired{color:var(--accent)}
-.gap-bar{height:5px;border-radius:3px;margin:4px auto 0;transition:all .3s;background:rgba(250,250,248,.08);max-width:140px}
-.gap-bar.high{background:var(--accent);width:100%}
-.gap-bar.medium{background:rgba(226, 232, 240,.55);width:60%}
-.gap-bar.low{background:rgba(250,250,248,.2);width:30%}
-.gap-bar.zero{background:rgba(16,185,129,.45);width:20%}
-.gap-label{font-size:.74rem;padding-right:2px;margin-top:2px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;display:block}
-.gap-label.high{color:var(--accent)}
-.gap-label.medium{color:var(--mos-text-secondary)}
-.gap-label.low{color:var(--mos-text-muted)}
-.gap-label.zero{color:var(--mos-emerald)}
-
-/* Buttons */
-.btn-group{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
-.btn-primary{padding:12px 18px;min-height:46px;background:linear-gradient(135deg, #FFFFFF, #CBD5E1);color:var(--mos-bg);border:none;border-radius:10px;font-family:var(--mos-font-display);font-size:.95rem;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;cursor:pointer;transition:opacity .2s,transform .15s;flex:1;min-width:160px;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
-.btn-primary:hover{opacity:.92}
-.btn-primary:active{transform:scale(.98)}
-.btn-primary:disabled{opacity:.35;cursor:default}
-.btn-secondary{padding:12px 20px;min-height:46px;background:transparent;border:1.5px solid var(--mos-border);border-radius:10px;color:var(--mos-text-secondary);font-family:var(--mos-font-body);font-size:.82rem;font-weight:600;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
-.btn-secondary:hover{border-color:var(--accent);color:var(--mos-text)}
-
-/* Results */
-.result-box{display:none;background:var(--mos-card);border-radius:16px;padding:24px 20px;margin-top:16px;text-align:center;border:1.5px solid rgba(226, 232, 240,.25)}
-.result-box.show{display:block;animation:fadeSlideIn .4s ease-out}
-.result-box .rb-icon{font-size:2.4rem;margin-bottom:8px}
-.result-box .rb-title{font-family:var(--mos-font-display);font-size:1.25rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.5px}
-.result-box .rb-detail{font-size:.86rem;color:var(--mos-text-secondary);margin-top:8px;line-height:1.6}
-.result-box .rb-pillars{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
-.result-box .rb-pill{background:var(--mos-accent-dim);border:1px solid rgba(226, 232, 240,.28);border-radius:6px;padding:5px 10px;font-size:.75rem;font-weight:600;color:var(--accent)}
-.result-box .rb-pill.sec{background:rgba(250,250,248,.04);border-color:var(--mos-border);color:var(--mos-text-muted)}
-.result-box .rb-error{color:var(--mos-danger);font-size:.82rem;margin-top:10px}
-
-/* Summary review */
-.review-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
-.review-item{padding:10px 12px;background:rgba(8, 9, 12,.45);border:1px solid var(--mos-border-subtle);border-radius:8px}
-.review-item .ri-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.8px;color:var(--mos-text-muted);font-weight:600}
-.review-item .ri-value{font-family:var(--mos-font-mono);font-size:.85rem;color:var(--mos-text);margin-top:4px}
-.review-section{margin-bottom:14px}
-.review-section .rs-title{font-family:var(--mos-font-display);font-size:.9rem;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:.4px;margin-bottom:8px;border-bottom:1px solid var(--mos-border-subtle);padding-bottom:4px}
-
-/* Loading */
-.loading{display:none;text-align:center;padding:30px 0}
-.loading.show{display:block}
-.spinner{width:32px;height:32px;border:3px solid rgba(226, 232, 240,.15);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite;margin:0 auto 10px}
-@keyframes spin{to{transform:rotate(360deg)}}
-.loading .lt{font-size:.86rem;color:var(--mos-text-secondary)}
-.loading .ld{font-size:.76rem;color:var(--mos-text-muted);margin-top:4px}
-
-.footer{text-align:center;margin-top:24px;font-size:.78rem;color:var(--mos-text-muted)}
-.footer a{color:var(--accent);text-decoration:none;font-weight:500}
-
-@media(max-width:600px){
-  .form-row,.form-row-3{grid-template-columns:1fr}
-  .slider-row{grid-template-columns:56px 1fr 56px;gap:6px}
-  .review-grid{grid-template-columns:1fr}
-  .pillar-card{padding:14px}
-  .step{font-size:.72rem;padding:8px 4px}
-  .step .num{width:16px;height:16px;font-size:.7rem;margin-right:3px}
-}
+  .calc { display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,.95fr); gap: 32px; align-items: start; }
+  .calc .result { position: sticky; top: 92px; }
+  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 20px; }
+  .pair > .field + .field { margin-top: 0; }
+  button.btn { font-weight: 700; }
+  .form-gap > * + *, .form-gap > .field + .field { margin-top: 20px; }
+  .more { border-top: 2px solid var(--rule); }
+  .more + .more { margin-top: 0; }
+  .more summary { min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 0; font-weight: 700; cursor: pointer; }
+  .more summary::-webkit-details-marker { display: none; }
+  .more summary::after { content: '+'; font-size: 1.5rem; font-weight: 500; }
+  .more[open] summary::after { content: '\2212'; }
+  .more > div { padding-bottom: 24px; }
+  .calc h2 { font-size: 1.35rem; }
+  .big { font-stretch: 118%; font-weight: 800; font-size: clamp(3rem, 8vw, 4.4rem); line-height: 1; letter-spacing: -.03em; }
+  .tool-head { padding-block: clamp(32px, 5vw, 64px) clamp(24px, 3vw, 40px); }
+  .tool-head .lead { margin-top: 14px; }
+  .tool-body { padding-bottom: var(--gap-band); }
+  @media (max-width: 860px) { .calc { grid-template-columns: minmax(0,1fr); } .calc .result { position: static; } }
+  .stepper { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; list-style: none; padding: 0; margin: 0 0 20px; scroll-margin-top: 90px; }
+  .step { padding-top: 8px; border-top: 5px solid var(--rule); color: var(--steel); }
+  .step.done { border-color: var(--iron); }
+  .step.active { border-color: var(--iron); color: var(--iron); font-weight: 700; }
+  .step-content, .loading, .result-box { display: none; }
+  .step-content.active, .loading.show, .result-box.show { display: block; }
+  .result-box > * + * { margin-top: 14px; }
+  .pillar-card { padding: 20px 0; border-top: 1px solid var(--rule); }
+  .slide { display: grid; grid-template-columns: 3em 1fr 2em; gap: 12px; align-items: center; min-height: 48px; }
+  .slide input { width: 100%; height: 44px; accent-color: var(--iron); }
+  .slide output { font-weight: 700; text-align: end; }
+  .gap-label.high { color: var(--bad); }
+  .gap-label.high, .gap-label.medium { font-weight: 700; }
+  .review-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; }
+  .ri-label { color: var(--steel); }
+  .ri-value { font-weight: 700; overflow-wrap: anywhere; }
+  .gap-row { display: grid; grid-template-columns: 1.2fr 1fr 1.2fr; gap: 12px; padding: 12px 0; border-top: 1px solid var(--rule); }
+  .gap-row.high span:last-child { color: var(--bad); font-weight: 700; }
+  @media (max-width: 560px) { .gap-row { grid-template-columns: 1fr 1fr; } .gap-row span:last-child { grid-column: 1 / -1; } }
 </style>
 </head>
-<body>
-<nav class="mos-nav"></nav>
+<body class="site">
+<a class="skip" href="#main">Skip to content</a>
 
-<div class="container" id="app">
-  <div class="header">
-    <h1>Muscle OS</h1>
-    <p>Pillar-Based Program Intake — powered by vault science</p>
+<!-- SITE HEADER: same on every page, only the ../ depth and aria-current change -->
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Anas Mo'men</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html#coaching">Coaching</a>
+      <a href="../app.html">App</a>
+      <a href="../books/index.html">Books</a>
+      <a href="../tools/index.html" aria-current="page">Free tools</a>
+    </nav>
+    <a class="login" href="../portal.html">Log in</a>
+    <a class="btn btn-line btn-sm" href="https://wa.me/201040796017?text=Hi%20Coach%20Anas%2C%20I%20want%20to%20apply%20for%201-on-1%20coaching." target="_blank" rel="noopener noreferrer">Apply for coaching</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteMenu">Menu</button>
   </div>
-
-  <div class="stepper">
-    <div class="step active" data-step="1"><span class="num">1</span> Basics</div>
-    <div class="step" data-step="2"><span class="num">2</span> Training</div>
-    <div class="step" data-step="3"><span class="num">3</span> Pillars</div>
-    <div class="step" data-step="4"><span class="num">4</span> Review</div>
+  <div class="site-menu" id="siteMenu">
+    <a href="../index.html#coaching">Coaching</a>
+    <a href="../app.html">App</a>
+    <a href="../books/index.html">Books</a>
+    <a href="../tools/index.html" aria-current="page">Free tools</a>
+    <a href="../guides/index.html">Free guides</a>
+    <a href="../portal.html">Log in</a>
+    <a class="btn btn-primary btn-lg" href="https://wa.me/201040796017?text=Hi%20Coach%20Anas%2C%20I%20want%20to%20apply%20for%201-on-1%20coaching." target="_blank" rel="noopener noreferrer">Apply for coaching</a>
   </div>
+</header>
 
-  <!-- STEP 1: Basic Info -->
-  <div class="step-content active" data-step="1">
-    <div class="card">
-      <div class="card-title">Client Information</div>
-      <div class="form-group">
-        <label>Full Name</label>
-        <input type="text" id="name" placeholder="e.g. John Doe" value="">
-      </div>
-      <div class="form-row">
-        <div class="form-group">
-          <label>Age</label>
-          <input type="number" id="age" placeholder="30" min="16" max="99" value="30">
-        </div>
-        <div class="form-group">
-          <label>Sex</label>
-          <select id="sex"><option value="male">Male</option><option value="female">Female</option></select>
-        </div>
-      </div>
-      <div class="form-row">
-        <div class="form-group">
-          <label>Body Weight</label>
-          <input type="text" id="bodyweight" placeholder="e.g. 80 kg or 176 lb" value="80 kg">
-        </div>
-        <div class="form-group">
-          <label>Height</label>
-          <input type="text" id="height" placeholder="e.g. 175 cm or 5'9" value="175 cm">
-        </div>
-      </div>
-    </div>
-    <div class="btn-group">
-      <div style="flex:1"></div>
-      <button class="btn-primary" onclick="goStep(2)">Next →</button>
-    </div>
+<main id="main">
+<section class="tool-head"><div class="wrap wrap-narrow">
+  <h1>What should I work on first?</h1>
+  <p class="lead">Rate where you are now and where you want to be. You get a short list, in order, and a training split that fits your days.</p>
+</div></section>
+<section class="tool-body"><div class="wrap wrap-narrow" id="app">
+  <ol class="stepper" aria-label="Steps">
+    <li class="step active" data-step="1" aria-current="step">You</li><li class="step" data-step="2">Training</li><li class="step" data-step="3">Ratings</li><li class="step" data-step="4">Result</li>
+  </ol>
+  <div class="panel">
+  <div class="step-content form-gap active" data-step="1"><h2>About you</h2>
+    <div class="field"><label for="name">Name (optional)</label><input type="text" id="name" autocomplete="given-name"></div>
+    <div class="pair"><div class="field"><label for="age">Age</label><input type="number" inputmode="numeric" id="age" min="16" max="99" value="30"></div><div class="field"><label for="sex">Sex</label><select id="sex"><option value="male">Male</option><option value="female">Female</option></select></div></div>
+    <div class="pair"><div class="field"><label for="bodyweight">Weight</label><input type="text" id="bodyweight" value="80 kg"><span class="hint">Like 80 kg or 176 lb</span></div>
+    <div class="field"><label for="height">Height</label><input type="text" id="height" value="175 cm"><span class="hint">Like 175 cm or 5'9</span></div></div>
+    <p class="actions"><button type="button" class="btn btn-primary btn-lg" onclick="goStep(2)">Next</button></p></div>
+  <div class="step-content form-gap" data-step="2"><h2>Your training</h2>
+    <div class="field"><label for="goal">Your main goal</label><select id="goal"><option value="muscle">Build muscle</option><option value="fat_loss">Lose fat</option><option value="strength">Get stronger</option><option value="recomp">Lose fat and build muscle</option></select></div>
+    <div class="pair"><div class="field"><label for="experience">How long have you trained?</label><select id="experience"><option value="beginner">Less than 1 year</option><option value="intermediate" selected>1 to 3 years</option><option value="advanced">More than 3 years</option></select></div>
+    <div class="field"><label for="training_days">Days a week</label><select id="training_days"><option value="1-2">1 or 2</option><option value="3-4" selected>3 or 4</option><option value="5+">5 or more</option></select></div></div>
+    <div class="pair"><div class="field"><label for="session_length">Time for each session</label><select id="session_length"><option value="under45">Under 45 minutes</option><option value="45-75" selected>45 to 75 minutes</option><option value="75-100">75 to 100 minutes</option><option value="over100">More than 100 minutes</option></select></div>
+    <div class="field"><label for="current_split">Your split now</label><select id="current_split"><option value="">None, or not sure</option><option value="full_body">Full body</option><option value="upper_lower">Upper and lower</option><option value="push_pull_legs">Push, pull, legs</option><option value="bro_split">One body part a day</option></select></div></div>
+    <div class="field"><label for="injuries">Injuries or pain (optional)</label><textarea id="injuries" rows="3"></textarea><span class="hint">Put a comma between each one</span></div>
+    <p class="actions"><button type="button" class="btn btn-primary btn-lg" onclick="goStep(3)">Next</button> <button type="button" class="btn btn-line btn-lg" onclick="goStep(1)">Back</button></p></div>
+  <div class="step-content form-gap" data-step="3"><h2>Rate yourself from 1 to 10</h2>
+    <p>Set where you are now, then where you want to be.</p>
+    <div id="pillarContainer"></div><p class="actions"><button type="button" class="btn btn-primary btn-lg" onclick="goStep(4)">Check my answers</button> <button type="button" class="btn btn-line btn-lg" onclick="goStep(2)">Back</button></p></div>
+  <div class="step-content form-gap" data-step="4"><h2>Check your answers</h2>
+    <div class="review-grid" id="reviewClient"></div><div id="reviewPillars"></div>
+    <p class="loading" id="loading" role="status">Working it out</p>
+    <div class="result-box panel panel-line" id="resultBox" role="status"><h3 id="resultTitle">What to work on first</h3><p id="resultDetail"></p><ol id="resultPillars"></ol>
+      <p><a id="downloadLink" class="btn btn-dark" href="volume_set_calculator.html">Work out my weekly sets</a></p>
+      <p class="muted">Want me to plan it for you? <a href="../index.html#coaching">Read about coaching</a></p></div>
+    <p class="error" id="resultError"></p>
+    <p class="actions"><button type="button" class="btn btn-primary btn-lg" id="generateBtn" onclick="generateProgram()" data-main-cta>Show what to work on</button> <button type="button" class="btn btn-line btn-lg" onclick="goStep(3)">Back</button></p></div>
   </div>
+  <p class="muted small">Your answers are saved in this browser. This is not medical advice.</p>
+</div></section>
+</main>
 
-  <!-- STEP 2: Training & Goals -->
-  <div class="step-content" data-step="2">
-    <div class="card">
-      <div class="card-title">Goals &amp; Training Background</div>
-      <div class="form-group">
-        <label>Primary Goal</label>
-        <select id="goal">
-          <option value="muscle">Build Muscle (Hypertrophy)</option>
-          <option value="fat_loss">Fat Loss</option>
-          <option value="strength">Get Stronger</option>
-          <option value="recomp">Body Recomposition</option>
-        </select>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div class="stack">
+        <a class="brand" href="../index.html">Anas Mo'men</a>
+        <p>Strength and muscle coaching, the Muscle OS app and books.</p>
+        <p><a href="https://wa.me/201040796017" target="_blank" rel="noopener noreferrer">WhatsApp</a> &nbsp; <a href="https://instagram.com/anas_moamen1" target="_blank" rel="noopener noreferrer">Instagram</a></p>
       </div>
-      <div class="form-row">
-        <div class="form-group">
-          <label>Training Experience</label>
-          <select id="experience">
-            <option value="beginner">Less than 1 year</option>
-            <option value="intermediate" selected>1-3 years</option>
-            <option value="advanced">3+ years</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>Training Days / Week</label>
-          <select id="training_days">
-            <option value="1-2">1-2 days</option>
-            <option value="3-4" selected>3-4 days</option>
-            <option value="5+">5+ days</option>
-          </select>
-        </div>
-      </div>
-      <div class="form-row">
-        <div class="form-group">
-          <label>Session Length</label>
-          <select id="session_length">
-            <option value="under45">Under 45 min</option>
-            <option value="45-75" selected>45-75 min</option>
-            <option value="75-100">75-100 min</option>
-            <option value="over100">100+ min</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>Current Split</label>
-          <select id="current_split">
-            <option value="">None / not sure</option>
-            <option value="full_body">Full Body</option>
-            <option value="upper_lower">Upper / Lower</option>
-            <option value="push_pull_legs">Push / Pull / Legs</option>
-            <option value="bro_split">Body Part Split</option>
-          </select>
-        </div>
-      </div>
-      <div class="form-group">
-        <label>Injuries or Limitations (comma-separated, optional)</label>
-        <textarea id="injuries" placeholder="e.g. knee pain, lower back tightness"></textarea>
-      </div>
+      <div><h3>Train</h3><ul>
+        <li><a href="../index.html#coaching">Coaching</a></li><li><a href="../app.html">Muscle OS app</a></li><li><a href="../books/index.html">Books</a></li><li><a href="../order.html">Order</a></li></ul></div>
+      <div><h3>Free</h3><ul>
+        <li><a href="../tools/index.html">Calculators</a></li><li><a href="../guides/index.html">Guides</a></li><li><a href="../books/muscle_os_sample.html">Book sample</a></li><li><a href="../knowledge-hub/index.html">Knowledge hub</a></li></ul></div>
+      <div><h3>Your account</h3><ul>
+        <li><a href="../portal.html">Log in</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li><li><a href="../refund.html">Refunds</a></li></ul></div>
     </div>
-    <div class="btn-group">
-      <button class="btn-secondary" onclick="goStep(1)">← Back</button>
-      <button class="btn-primary" onclick="goStep(3)">Next →</button>
+    <div class="legal">
+      <p>For education, not medical advice. Talk to a doctor before you change your training or diet if you have a health condition.</p>
+      <button type="button" onclick="openMosCookiePreferences()">Cookie options</button>
+      <span>&copy; 2026 Anas Mo'men</span>
     </div>
   </div>
+</footer>
 
-  <!-- STEP 3: Pillar Sliders -->
-  <div class="step-content" data-step="3">
-    <div class="card">
-      <div class="card-title">Pillar Assessment</div>
-      <p style="font-size:.6rem;color:var(--mos-text-muted, #8B95A7);margin-bottom:12px;line-height:1.4">
-        For each pillar, rate where you are <strong>currently</strong> (left) and where you
-        <strong>want to be</strong> (right). The gap tells us what to prioritise.
-      </p>
-      <div id="pillarContainer"></div>
-    </div>
-    <div class="btn-group">
-      <button class="btn-secondary" onclick="goStep(2)">← Back</button>
-      <button class="btn-primary" onclick="goStep(4)">Review →</button>
-    </div>
-  </div>
-
-  <!-- STEP 4: Review & Generate -->
-  <div class="step-content" data-step="4">
-    <div class="card">
-      <div class="card-title">Review &amp; Generate Program</div>
-      <div class="review-section">
-        <div class="rs-title">Client</div>
-        <div class="review-grid" id="reviewClient"></div>
-      </div>
-      <div class="review-section">
-        <div class="rs-title">Pillar Gaps (highest first)</div>
-        <div id="reviewPillars"></div>
-      </div>
-    </div>
-    <div class="loading" id="loading">
-      <div class="spinner"></div>
-      <div class="lt">Generating your program...</div>
-      <div class="ld">Querying vault, applying book engine rules, and rendering PDF</div>
-    </div>
-    <div class="result-box" id="resultBox">
-      <div class="rb-icon">✅</div>
-      <div class="rb-title" id="resultTitle">Program Generated</div>
-      <div class="rb-detail" id="resultDetail"></div>
-      <div class="rb-pillars" id="resultPillars"></div>
-      <div style="margin-top:14px">
-        <a id="downloadLink" class="btn-primary" style="display:inline-block;padding:10px 28px;text-decoration:none;font-size:.8rem" href="#">Download PDF</a>
-      </div>
-      <div class="rb-error" id="resultError"></div>
-    </div>
-    <div class="btn-group">
-      <button class="btn-secondary" onclick="goStep(3)">← Back</button>
-      <button class="btn-primary" id="generateBtn" onclick="generateProgram()">Generate Program</button>
-    </div>
-  </div>
-
-  <div class="footer">
-    Muscle OS — Pillar Intake Tool &bull; Data processed locally
-  </div>
-</div>
-
+<script src="../assets/js/shell.js"></script>
 <script>
 const PILLARS = [
-  { code:"P1", name:"P1 - Diet Maxing", desc:"How optimised is your nutrition for your goals? (calories, macros, food quality, meal timing)" },
-  { code:"P2", name:"P2 - Training Maxing", desc:"How effective is your training? (progressive overload, exercise selection, periodisation)" },
-  { code:"P3", name:"P3 - Sleep Maxing", desc:"How consistent and restorative is your sleep? (duration, quality, schedule, hygiene)" },
-  { code:"P4", name:"P4 - Recovery Maxing", desc:"How well does your body recover between sessions? (deloads, mobility, stress management)" },
-  { code:"P5", name:"P5 - Strength Maxing", desc:"How focused are you on building strength? (intensity, heavy compounds, peaking protocols)" },
-  { code:"P6", name:"P6 - Fatigue Management", desc:"How well do you manage accumulated fatigue? (volume balance, CNS recovery, auto-regulation)" },
-  { code:"P7", name:"P7 - Adherence Engineering", desc:"How consistent are you with your routine? (habit systems, barriers, accountability)" },
-  { code:"P8", name:"P8 - Individualization", desc:"How well does your program fit your unique context? (schedule, preferences, lifestyle)" },
-  { code:"P9", name:"P9 - Measurement and Feedback Systems", desc:"How well do you track progress? (metrics, data-driven adjustments, feedback loops)" },
-  { code:"P10", name:"P10 - Integration", desc:"How well do all elements work together? (training + nutrition + recovery synergy)" },
+  { code:"P1", name:"P1 - Diet Maxing", label:"Food", desc:"Do your calories, protein and food choices fit your goal?" },
+  { code:"P2", name:"P2 - Training Maxing", label:"Training", desc:"Do you pick good exercises and add weight or reps over time?" },
+  { code:"P3", name:"P3 - Sleep Maxing", label:"Sleep", desc:"Do you sleep long enough, at regular times?" },
+  { code:"P4", name:"P4 - Recovery Maxing", label:"Recovery", desc:"Do you feel ready again by your next session?" },
+  { code:"P5", name:"P5 - Strength Maxing", label:"Strength", desc:"How much do you work on heavy lifts?" },
+  { code:"P6", name:"P6 - Fatigue Management", label:"Tiredness", desc:"Do you ease off when tiredness builds up?" },
+  { code:"P7", name:"P7 - Adherence Engineering", label:"Consistency", desc:"Do you stick to your routine?" },
+  { code:"P8", name:"P8 - Individualization", label:"Fit with your life", desc:"Does your plan suit your schedule and what you like?" },
+  { code:"P9", name:"P9 - Measurement and Feedback Systems", label:"Tracking", desc:"Do you write down your numbers and act on them?" },
+  { code:"P10", name:"P10 - Integration", label:"Putting it together", desc:"Do your training, food and rest work together?" },
 ];
+
+// Shown names only. The stored names above are sent and saved, so they stay the same.
+const pillarLabel = name => (PILLARS.find(p => name.startsWith(p.name)) || { label: name }).label;
+const SPLIT_LABELS = { '1-2': 'Full body, 2 days a week', '3-4': 'Upper and lower, 4 days a week', '5+': 'Push, pull, legs, plus a day for weak points' };
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
 let currentStep = 1;
 
@@ -310,27 +183,16 @@ function initPillars() {
     const div = document.createElement('div');
     div.className = 'pillar-card';
     div.innerHTML = `
-      <div class="p-header">
-        <div><span class="p-name">${p.name}</span></div>
-      </div>
-      <div class="p-desc">${p.desc}</div>
-      <div class="slider-row">
-        <div class="slider-label current">Current</div>
-        <div class="slider-wrap">
-          <input type="range" min="1" max="10" value="5" class="s-current" data-pillar="${p.code}" oninput="updatePillar('${p.code}')">
-          <input type="range" min="1" max="10" value="5" class="s-desired" data-pillar="${p.code}" oninput="updatePillar('${p.code}')">
-        </div>
-        <div class="slider-label desired">Desired</div>
-      </div>
-      <div class="slider-row" style="margin-top:2px">
-        <div class="slider-value current" id="curVal_${p.code}">5</div>
-        <div style="text-align:center">
-          <span class="gap-label" id="gapLabel_${p.code}">gap 0</span>
-          <div class="gap-bar" id="gap_${p.code}"></div>
-        </div>
-        <div class="slider-value desired" id="desVal_${p.code}">5</div>
-      </div>
-    `;
+      <h3>${p.label}</h3>
+      <p class="muted">${p.desc}</p>
+      <div class="slide"><label for="cur_${p.code}">Now</label>
+        <input type="range" min="1" max="10" value="5" id="cur_${p.code}" class="s-current" data-pillar="${p.code}" oninput="updatePillar('${p.code}')">
+        <output class="num" id="curVal_${p.code}">5</output></div>
+      <div class="slide"><label for="des_${p.code}">Goal</label>
+        <input type="range" min="1" max="10" value="5" id="des_${p.code}" class="s-desired" data-pillar="${p.code}" oninput="updatePillar('${p.code}')">
+        <output class="num" id="desVal_${p.code}">5</output></div>
+      <p class="gap-label" id="gapLabel_${p.code}">Keep as it is</p>
+      <div class="gap-bar" id="gap_${p.code}" hidden></div>`;
     container.appendChild(div);
   });
 }
@@ -353,18 +215,18 @@ function updatePillar(code) {
   if (gap >= 4) {
     gapBar.classList.add('high');
     gapLabel.classList.add('high');
-    gapLabel.textContent = `priority ${gap}`;
+    gapLabel.textContent = `Work on this first, ${gap} to go`;
   } else if (gap >= 2) {
     gapBar.classList.add('medium');
     gapLabel.classList.add('medium');
-    gapLabel.textContent = `moderate ${gap}`;
+    gapLabel.textContent = `Worth working on, ${gap} to go`;
   } else if (gap > 0) {
     gapBar.classList.add('low');
     gapLabel.classList.add('low');
-    gapLabel.textContent = `minor ${gap}`;
+    gapLabel.textContent = `Small change, ${gap} to go`;
   } else {
     gapLabel.classList.add('zero');
-    gapLabel.textContent = gap === 0 ? 'maintain' : 'already set';
+    gapLabel.textContent = gap === 0 ? 'Keep as it is' : 'Already past your goal';
   }
 }
 
@@ -374,16 +236,17 @@ function goStep(n) {
     const s = parseInt(el.dataset.step);
     el.classList.toggle('active', s === n);
     el.classList.toggle('done', s < n);
+    if (s === n) el.setAttribute('aria-current', 'step'); else el.removeAttribute('aria-current');
   });
   document.querySelectorAll('.step-content').forEach(el => {
     el.classList.toggle('active', parseInt(el.dataset.step) === n);
   });
   if (n === 4) buildReview();
-  window.scrollTo({top:0,behavior:'smooth'});
+  document.querySelector('.stepper').scrollIntoView();
 }
 
 function buildReview() {
-  const name = document.getElementById('name').value || 'Client';
+  const name = document.getElementById('name').value || 'Not given';
   const goalEl = document.getElementById('goal');
   const goal = goalEl.options[goalEl.selectedIndex].text;
   const bw = document.getElementById('bodyweight').value;
@@ -391,31 +254,25 @@ function buildReview() {
   const age = document.getElementById('age').value;
 
   document.getElementById('reviewClient').innerHTML = `
-    <div class="review-item"><div class="ri-label">Name</div><div class="ri-value">${name}</div></div>
+    <div class="review-item"><div class="ri-label">Name</div><div class="ri-value">${esc(name)}</div></div>
     <div class="review-item"><div class="ri-label">Goal</div><div class="ri-value">${goal}</div></div>
-    <div class="review-item"><div class="ri-label">Weight / Height</div><div class="ri-value">${bw} / ${ht}</div></div>
-    <div class="review-item"><div class="ri-label">Age</div><div class="ri-value">${age} yrs</div></div>
+    <div class="review-item"><div class="ri-label">Weight and height</div><div class="ri-value">${esc(bw)}, ${esc(ht)}</div></div>
+    <div class="review-item"><div class="ri-label">Age</div><div class="ri-value">${esc(age)}</div></div>
   `;
 
   const gaps = [];
   PILLARS.forEach(p => {
     const cur = parseInt(document.querySelector(`.s-current[data-pillar="${p.code}"]`).value);
     const des = parseInt(document.querySelector(`.s-desired[data-pillar="${p.code}"]`).value);
-    gaps.push({code:p.code, name:p.name, cur, des, gap: des - cur});
+    gaps.push({code:p.code, name:p.name, cur, des, gap: des - cur, label: p.label});
   });
   gaps.sort((a,b) => b.gap - a.gap);
 
   const container = document.getElementById('reviewPillars');
   container.innerHTML = gaps.map(g => {
     const cls = g.gap >= 4 ? 'high' : g.gap >= 2 ? 'medium' : g.gap > 0 ? 'low' : 'zero';
-    const lbl = g.gap >= 4 ? 'Priority' : g.gap >= 2 ? 'Moderate' : g.gap > 0 ? 'Minor' : g.gap === 0 ? 'Maintain' : 'Already set';
-    return `<div style="display:flex;justify-content:space-between;padding:8px 10px;background:rgba(8, 9, 12,.35);border-radius:6px;margin-bottom:4px;font-size:.8rem">
-      <span style="color:#FAFAF8;font-weight:500">${g.name}</span>
-      <span style="display:flex;gap:10px">
-        <span style="color:var(--mos-text-muted)">${g.cur} → ${g.des}</span>
-        <span style="color:${g.gap >= 4 ? '#E2E8F0' : g.gap >= 2 ? 'var(--mos-text-secondary)' : 'var(--mos-text-muted)'};font-weight:600">${lbl} (${g.gap})</span>
-      </span>
-    </div>`;
+    const lbl = g.gap >= 4 ? 'Work on this first' : g.gap >= 2 ? 'Worth working on' : g.gap > 0 ? 'Small change' : g.gap === 0 ? 'Keep as it is' : 'Already past your goal';
+    return `<div class="gap-row ${cls}"><strong>${g.label}</strong><span>${g.cur} now, ${g.des} goal</span><span>${lbl}</span></div>`;
   }).join('');
 }
 
@@ -530,20 +387,17 @@ async function generateProgram() {
     try {
       localStorage.setItem('mos_pillar_blueprint', JSON.stringify({ ...bp, payload, ts: new Date().toISOString() }));
     } catch (e) {}
-    document.getElementById('resultTitle').textContent = `Blueprint Ready for ${payload.name}`;
-    document.getElementById('resultDetail').innerHTML = `
-      Recommended Split: <strong style="color:var(--accent)">${bp.split}</strong><br>
-      Experience: ${payload.experience} &bull; Session Window: ${payload.session_length} min
-    `;
+    document.getElementById('resultTitle').textContent = 'What to work on first';
+    document.getElementById('resultDetail').innerHTML = `A split that fits your days: <strong>${SPLIT_LABELS[payload.training_days] || bp.split}</strong>. These need the most work, in order:`;
     const pillContainer = document.getElementById('resultPillars');
     pillContainer.innerHTML = bp.primary.map(p =>
-      `<span class="rb-pill">${p}</span>`
+      `<li><strong>${pillarLabel(p)}</strong></li>`
     ).join('') + bp.secondary.map(p =>
-      `<span class="rb-pill sec">${p}</span>`
+      `<li>${pillarLabel(p)}</li>`
     ).join('');
     const dl = document.getElementById('downloadLink');
-    dl.textContent = 'Launch Training Tool →';
-    dl.href = 'training_tool.html';
+    dl.textContent = 'Work out my weekly sets';
+    dl.href = 'volume_set_calculator.html';
     resultBox.classList.add('show');
   };
 
@@ -553,24 +407,23 @@ async function generateProgram() {
       headers: {'Content-Type': 'application/json'},
       body: JSON.stringify(payload),
     });
-    if (!res.ok) throw new Error('Offline / Static mode');
+    if (!res.ok) throw new Error('No server here');
     const data = await res.json();
     loading.classList.remove('show');
 
     if (data && data.success) {
-      document.getElementById('resultTitle').textContent = `Program ready for ${data.client_name}`;
+      document.getElementById('resultTitle').textContent = `Your program is ready, ${data.client_name}`;
       document.getElementById('resultDetail').innerHTML = `
-        Generated at ${new Date().toLocaleString()}<br>
-        Primary pillars: ${data.pillars.primary.join(', ')}
+        Work on these first: ${data.pillars.primary.map(pillarLabel).join(', ')}
       `;
       const pillContainer = document.getElementById('resultPillars');
       pillContainer.innerHTML = data.pillars.primary.map(p =>
-        `<span class="rb-pill">${p}</span>`
+        `<li><strong>${pillarLabel(p)}</strong></li>`
       ).join('') + data.pillars.secondary.map(p =>
-        `<span class="rb-pill sec">${p}</span>`
+        `<li>${pillarLabel(p)}</li>`
       ).join('');
       const dl = document.getElementById('downloadLink');
-      dl.textContent = 'Download PDF';
+      dl.textContent = 'Download the PDF';
       dl.href = data.pdf_path;
       resultBox.classList.add('show');
     } else {
@@ -589,6 +442,7 @@ loadIntakeDraft();
 document.getElementById('app').addEventListener('input', saveIntakeDraft);
 document.getElementById('app').addEventListener('change', saveIntakeDraft);
 </script>
-<script src="../assets/js/mos-nav.js"></script>
+<script src="../assets/js/mos-consent.js"></script>
+<script src="../assets/tracking.js"></script>
 </body>
 </html>

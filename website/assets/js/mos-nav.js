@@ -1,9 +1,6 @@
 /**
- * ═══════════════════════════════════════════════════════════
- * MUSCLE OS // UNIFIED TACTICAL NAVIGATION COMPONENT
- * Self-initializing, zero-dependency, high-contrast dark UI.
- * Provides Command Tool Switcher, Mobile Bottom Dock, and Drawer.
- * ═══════════════════════════════════════════════════════════
+ * Header, phone bar and menu for the older dark tool pages.
+ * Fills <nav class="mos-nav"> and adds the bottom bar and the slide-out menu.
  */
 
 (function () {
@@ -11,75 +8,68 @@
 
   var TOOL_CATALOG = [
     {
-      category: '100% Free Science Calculators',
-      items: [
+      "category": "Free calculators",
+      "items": [
         {
-          id: 'tdee_macro_calculator',
-          name: 'TDEE & Macro Calculator',
-          desc: 'Fast metabolic baseline & macro targets with bio-factors',
-          icon: '⚡',
-          badge: 'FREE',
-          file: 'tdee_macro_calculator.html',
-          context: 'MACROS // TDEE CALC'
+          "id": "tdee_macro_calculator",
+          "name": "How much should I eat?",
+          "desc": "Your daily calories, protein, carbs and fat",
+          "badge": "Free",
+          "file": "tdee_macro_calculator.html",
+          "context": "Calories"
         },
         {
-          id: 'volume_set_calculator',
-          name: 'Weekly Volume Calculator',
-          desc: 'MEV, MAV & MRV hypertrophy set distribution curves',
-          icon: '📊',
-          badge: 'FREE',
-          file: 'volume_set_calculator.html',
-          context: 'VOLUME // SET MATRIX'
+          "id": "volume_set_calculator",
+          "name": "How many sets should I do?",
+          "desc": "Hard sets a week for each muscle",
+          "badge": "Free",
+          "file": "volume_set_calculator.html",
+          "context": "Weekly sets"
         },
         {
-          id: 'rpe_load_calculator',
-          name: 'RPE & Load Calculator',
-          desc: 'RIR load progression, e1RM math & systemic deload tracker',
-          icon: '🧮',
-          badge: 'FREE',
-          file: 'rpe_load_calculator.html',
-          context: 'STRENGTH // RPE LOAD'
+          "id": "rpe_load_calculator",
+          "name": "What weight goes on the bar?",
+          "desc": "Your next weight, and a workout log",
+          "badge": "Free",
+          "file": "rpe_load_calculator.html",
+          "context": "Weights"
         },
         {
-          id: 'split_selector_quiz',
-          name: 'Training Split Quiz',
-          desc: 'Find your optimal split by schedule, recovery & training age',
-          icon: '🧩',
-          badge: 'FREE',
-          file: 'split_selector_quiz.html',
-          context: 'PROGRAMMING // SPLIT'
+          "id": "split_selector_quiz",
+          "name": "Which split fits my week?",
+          "desc": "Five short questions",
+          "badge": "Free",
+          "file": "split_selector_quiz.html",
+          "context": "Split quiz"
         }
       ]
     },
     {
-      category: 'Muscle OS Mobile App (iOS & Android)',
-      items: [
+      "category": "Muscle OS app",
+      "items": [
         {
-          id: 'muscle_os_app',
-          name: 'Muscle OS Mobile App',
-          desc: '1-Tap Logger, 98-Muscle 3D Z-Anatomy, FTS5 Food DB & AI Coach',
-          icon: '📱',
-          badge: 'FLAGSHIP',
-          file: 'muscle_os_app.html',
-          context: 'MOBILE APP // OMNI SUITE'
+          "id": "muscle_os_app",
+          "name": "Training and food together",
+          "desc": "Workouts, food and calories in one app",
+          "badge": "App",
+          "file": "muscle_os_app.html",
+          "context": "The app"
         },
         {
-          id: 'training_tool',
-          name: 'HyperKinetix Mobile Engine',
-          desc: 'Autoregulated workout logger & 98-muscle 3D recovery rig',
-          icon: '🏋️',
-          badge: 'MOBILE',
-          file: 'training_tool.html',
-          context: 'MOBILE // HYPERKINETIX'
+          "id": "training_tool",
+          "name": "The training tool",
+          "desc": "Log sets and get your next weight",
+          "badge": "App",
+          "file": "training_tool.html",
+          "context": "Training tool"
         },
         {
-          id: 'tdee_adaptive_engine',
-          name: 'Metabolix Mobile Engine',
-          desc: 'Calendar-aware EMA TDEE & SQLite FTS5 Multi-Add Plate',
-          icon: '🥗',
-          badge: 'MOBILE',
-          file: 'tdee_adaptive_engine.html',
-          context: 'MOBILE // METABOLIX'
+          "id": "tdee_adaptive_engine",
+          "name": "The calorie tool",
+          "desc": "A calorie target that follows your weight",
+          "badge": "App",
+          "file": "tdee_adaptive_engine.html",
+          "context": "Calorie tool"
         }
       ]
     }
@@ -111,7 +101,7 @@
   }
 
   function buildNavHTML(paths, currentTool) {
-    var currentBadgeText = currentTool ? currentTool.context : 'SUITE // NAVIGATION';
+    var currentBadgeText = currentTool ? currentTool.context : 'Tools';
     var isToolsIndex = paths.currentFile === 'index.html' || paths.currentFile === '';
 
     // Switcher items HTML
@@ -124,13 +114,12 @@
         var item = cat.items[i];
         var isCurr = currentTool && currentTool.id === item.id;
         var href = paths.tools + item.file;
-        switcherHTML += '<a href="' + href + '" class="mos-menu-item' + (isCurr ? ' is-current' : '') + '">' +
-          '<div class="mos-item-icon">' + item.icon + '</div>' +
+        switcherHTML += '<a href="' + href + '" class="mos-menu-item' + (isCurr ? ' is-current" aria-current="page' : '') + '">' +
           '<div class="mos-item-info">' +
             '<div class="mos-item-header">' +
               '<span class="mos-item-name">' + item.name + '</span>' +
-              '<span class="mos-item-badge ' + (isCurr ? 'mos-badge-active' : (item.badge === 'FLAGSHIP' ? 'mos-badge-flagship' : '')) + '">' +
-                (isCurr ? 'CURRENT' : item.badge) +
+              '<span class="mos-item-badge ' + (isCurr ? 'mos-badge-active' : (item.badge === 'App' ? 'mos-badge-flagship' : '')) + '">' +
+                (isCurr ? 'You are here' : item.badge) +
               '</span>' +
             '</div>' +
             '<div class="mos-item-desc">' + item.desc + '</div>' +
@@ -145,21 +134,18 @@
       '<div class="mos-nav-inner">' +
         '<div class="mos-nav-left">' +
           '<a href="' + paths.home + 'index.html" class="mos-brand">' +
-            'ANAS MO\'MEN <span>COACHING</span>' +
+            'Anas Mo\'men' +
           '</a>' +
-          '<span class="mos-context-sep">/</span>' +
           '<span class="mos-context-badge">' + currentBadgeText + '</span>' +
           '<div class="mos-switcher-wrap">' +
-            '<button class="mos-switcher-btn" id="mosSwitcherBtn" aria-expanded="false" aria-label="Quick Switch Tools">' +
-              '<span class="mos-switcher-icon">⚡</span>' +
-              '<span>Tools</span>' +
-              '<span class="mos-switcher-arrow">▼</span>' +
+            '<button class="mos-switcher-btn" id="mosSwitcherBtn" aria-expanded="false" aria-controls="mosSwitcherMenu">' +
+              '<span>All tools</span>' +
             '</button>' +
-            '<div class="mos-switcher-menu" id="mosSwitcherMenu" role="menu">' +
+            '<div class="mos-switcher-menu" id="mosSwitcherMenu">' +
               switcherHTML +
               '<div class="mos-menu-footer">' +
-                '<a href="' + paths.tools + 'index.html" class="mos-menu-hub-link">Explore All Tools Directory &rarr;</a>' +
-                '<a href="' + paths.home + 'portal.html" class="mos-menu-hub-link" style="color:var(--mos-nav-muted);">Client Portal</a>' +
+                '<a href="' + paths.tools + 'index.html" class="mos-menu-hub-link">See all free tools</a>' +
+                '<a href="' + paths.home + 'portal.html" class="mos-menu-hub-link">Log in</a>' +
               '</div>' +
             '</div>' +
           '</div>' +
@@ -167,14 +153,14 @@
         '<div class="mos-nav-right">' +
           '<div class="mos-nav-links">' +
             '<a href="' + paths.home + 'index.html">Home</a>' +
-            '<a href="' + paths.home + 'app.html">Mobile App</a>' +
-            '<a href="' + paths.tools + 'index.html"' + (isToolsIndex ? ' class="active"' : '') + '>Free Lab</a>' +
+            '<a href="' + paths.home + 'app.html">App</a>' +
+            '<a href="' + paths.tools + 'index.html"' + (isToolsIndex ? ' class="active"' : '') + '>Free tools</a>' +
             '<a href="' + paths.home + 'guides/">Guides</a>' +
             '<a href="' + paths.home + 'books/">Books</a>' +
             '<a href="' + paths.home + 'index.html#coaching">Coaching</a>' +
-            '<a href="' + paths.home + 'portal.html" style="color:var(--mos-nav-gold);">Portal</a>' +
+            '<a href="' + paths.home + 'portal.html">Log in</a>' +
           '</div>' +
-          '<button class="mos-hamburger-btn" id="mosHamburgerBtn" aria-label="Open Navigation Menu">☰</button>' +
+          '<button class="mos-hamburger-btn" id="mosHamburgerBtn" aria-haspopup="dialog">Menu</button>' +
         '</div>' +
       '</div>';
 
@@ -185,30 +171,25 @@
     var isRpe = currentTool && currentTool.id === 'rpe_load_calculator';
 
     var bottomDockHTML =
-      '<nav class="mos-bottom-dock" id="mosBottomDock" aria-label="Mobile Navigation Dock">' +
+      '<nav class="mos-bottom-dock" id="mosBottomDock" aria-label="Tools">' +
         '<a href="' + paths.tools + 'muscle_os_app.html" class="mos-dock-item' + (isApp ? ' active' : '') + '">' +
-          '<span class="mos-dock-icon">📱</span>' +
-          '<span class="mos-dock-label">Hub</span>' +
+          '<span class="mos-dock-label">App</span>' +
         '</a>' +
         '<a href="' + paths.tools + 'training_tool.html" class="mos-dock-item' + (isTrain ? ' active' : '') + '">' +
-          '<span class="mos-dock-icon">🏋️</span>' +
           '<span class="mos-dock-label">Training</span>' +
         '</a>' +
         '<a href="' + paths.tools + 'tdee_adaptive_engine.html" class="mos-dock-item' + (isTdee ? ' active' : '') + '">' +
-          '<span class="mos-dock-icon">🥗</span>' +
-          '<span class="mos-dock-label">TDEE</span>' +
+          '<span class="mos-dock-label">Calories</span>' +
         '</a>' +
         '<a href="' + paths.tools + 'rpe_load_calculator.html" class="mos-dock-item' + (isRpe ? ' active' : '') + '">' +
-          '<span class="mos-dock-icon">🧮</span>' +
-          '<span class="mos-dock-label">RPE</span>' +
+          '<span class="mos-dock-label">Weights</span>' +
         '</a>' +
-        '<button class="mos-dock-item" id="mosDockMenuBtn" aria-label="More Navigation Options">' +
-          '<span class="mos-dock-icon">🧭</span>' +
+        '<button class="mos-dock-item" id="mosDockMenuBtn" aria-haspopup="dialog">' +
           '<span class="mos-dock-label">Menu</span>' +
         '</button>' +
       '</nav>';
 
-    // Tactical Slide-Over Drawer HTML
+    // Slide-out menu HTML
     var drawerLinksHTML = '';
     for (var dc = 0; dc < TOOL_CATALOG.length; dc++) {
       var dcat = TOOL_CATALOG[dc];
@@ -218,7 +199,6 @@
         var ditem = dcat.items[di];
         var dCurr = currentTool && currentTool.id === ditem.id;
         drawerLinksHTML += '<a href="' + paths.tools + ditem.file + '" class="mos-drawer-link' + (dCurr ? ' active' : '') + '">' +
-          '<span class="mos-drawer-link-icon">' + ditem.icon + '</span>' +
           '<span>' + ditem.name + '</span>' +
         '</a>';
       }
@@ -226,21 +206,21 @@
     }
 
     drawerLinksHTML += '<div class="mos-drawer-sec">' +
-      '<div class="mos-drawer-sec-lbl">Resources &amp; Coaching</div>' +
-      '<a href="' + paths.home + 'app.html" class="mos-drawer-link"><span class="mos-drawer-link-icon">📲</span><span>Muscle OS Mobile App</span></a>' +
-      '<a href="' + paths.tools + 'index.html" class="mos-drawer-link' + (isToolsIndex ? ' active' : '') + '"><span class="mos-drawer-link-icon">⚡</span><span>Free Science Lab</span></a>' +
-      '<a href="' + paths.home + 'guides/" class="mos-drawer-link"><span class="mos-drawer-link-icon">📖</span><span>Guides &amp; Protocols</span></a>' +
-      '<a href="' + paths.home + 'books/" class="mos-drawer-link"><span class="mos-drawer-link-icon">📚</span><span>6-Pillar Books</span></a>' +
-      '<a href="' + paths.home + 'index.html#coaching" class="mos-drawer-link"><span class="mos-drawer-link-icon">👑</span><span>1-on-1 Coaching</span></a>' +
-      '<a href="' + paths.home + 'portal.html" class="mos-drawer-link" style="color:var(--mos-nav-gold);"><span class="mos-drawer-link-icon">👤</span><span>Client Portal</span></a>' +
+      '<div class="mos-drawer-sec-lbl">More</div>' +
+      '<a href="' + paths.home + 'app.html" class="mos-drawer-link"><span>Muscle OS app</span></a>' +
+      '<a href="' + paths.tools + 'index.html" class="mos-drawer-link' + (isToolsIndex ? ' active' : '') + '"><span>All free tools</span></a>' +
+      '<a href="' + paths.home + 'guides/" class="mos-drawer-link"><span>Free guides</span></a>' +
+      '<a href="' + paths.home + 'books/" class="mos-drawer-link"><span>Books</span></a>' +
+      '<a href="' + paths.home + 'index.html#coaching" class="mos-drawer-link"><span>Coaching</span></a>' +
+      '<a href="' + paths.home + 'portal.html" class="mos-drawer-link"><span>Log in</span></a>' +
     '</div>';
 
     var drawerHTML =
       '<div class="mos-drawer-scrim" id="mosDrawerScrim"></div>' +
-      '<div class="mos-drawer" id="mosDrawer" role="dialog" aria-modal="true" aria-label="Navigation Drawer">' +
+      '<div class="mos-drawer" id="mosDrawer" role="dialog" aria-modal="true" aria-label="Menu">' +
         '<div class="mos-drawer-header">' +
-          '<span class="mos-drawer-title">MUSCLE OS // NAVIGATION</span>' +
-          '<button class="mos-drawer-close" id="mosDrawerCloseBtn" aria-label="Close Drawer">✕</button>' +
+          '<span class="mos-drawer-title">Menu</span>' +
+          '<button class="mos-drawer-close" id="mosDrawerCloseBtn">Close</button>' +
         '</div>' +
         '<div class="mos-drawer-body">' +
           drawerLinksHTML +
@@ -299,6 +279,8 @@
     var drawerScrim = document.getElementById('mosDrawerScrim');
     var drawerCloseBtn = document.getElementById('mosDrawerCloseBtn');
 
+    var opener = null;
+
     function closeSwitcher() {
       if (switcherBtn) {
         switcherBtn.classList.remove('active');
@@ -326,10 +308,14 @@
       closeSwitcher();
       if (drawer) drawer.classList.add('open');
       if (drawerScrim) drawerScrim.classList.add('open');
+      opener = document.activeElement;
+      if (drawerCloseBtn) drawerCloseBtn.focus();
       document.body.style.overflow = 'hidden';
     }
 
     function closeDrawer() {
+      if (opener && drawer && drawer.classList.contains('open')) opener.focus();
+      opener = null;
       if (drawer) drawer.classList.remove('open');
       if (drawerScrim) drawerScrim.classList.remove('open');
       document.body.style.overflow = '';

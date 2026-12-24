@@ -265,7 +265,7 @@
  suggestedReps: repRange[1],
  suggestedRPE: 7,
  e1RM: null,
- explanation: "No load history for this exercise. Start in the upper rep range at RPE 7–8 to establish a baseline e1RM.",
+ explanation: "You have not logged this exercise yet. Pick a weight you could lift for 2 or 3 more reps (effort 7 to 8), then log it.",
  lastSession: null,
  targetPct: null
  };
@@ -274,7 +274,7 @@
  // Step 2: get the %1RM for suggested reps at target RPE
  const targetPct = rpePct(midReps, targetRPE);
  if(!targetPct){
- return { suggestedWeight: null, suggestedReps: midReps, suggestedRPE: targetRPE, e1RM: bestE1RM, explanation: "RPE out of range.", lastSession: last, targetPct: null };
+ return { suggestedWeight: null, suggestedReps: midReps, suggestedRPE: targetRPE, e1RM: bestE1RM, explanation: "The effort number must be from 6 to 10.", lastSession: last, targetPct: null };
  }
 
  // Step 3: compute suggested raw weight
@@ -296,22 +296,22 @@
  if(lastRPE < targetRPE - 0.5 && adjWeight > lastWeight){
  // Last session was easier than target — increase load
  adjWeight = Math.max(adjWeight, Math.round((lastWeight + inc) / inc) * inc);
- explanation = 'Last session RPE '+lastRPE+' was below target '+targetRPE+'. Increased load.';
+ explanation = 'Last time was effort '+lastRPE+', easier than the target of '+targetRPE+'. Go a little heavier.';
  } else if(lastRPE > targetRPE + 0.5){
  // Last session was harder than target — hold or reduce
  adjWeight = Math.min(adjWeight, Math.round(lastWeight / inc) * inc);
  adjWeight = Math.max(adjWeight, Math.round((lastWeight - inc) / inc) * inc);
- explanation = 'Last session RPE '+lastRPE+' was above target '+targetRPE+'. Holding or slightly reducing load.';
+ explanation = 'Last time was effort '+lastRPE+', harder than the target of '+targetRPE+'. Stay at this weight or drop a little.';
  } else if(lastRPE >= targetRPE - 0.5 && lastRPE <= targetRPE + 0.5 && last.reps >= repRange[1] - 1){
  // Hit target RPE at top of rep range — double progression: bump weight, drop reps
  adjWeight = Math.round((lastWeight + inc) / inc) * inc;
  adjReps = repRange[0];
- explanation = 'Double progression: hit '+last.reps+' reps @ RPE '+lastRPE+'. Bump weight to '+adjWeight+' kg, drop to '+adjReps+' reps.';
+ explanation = 'You did '+last.reps+' reps at effort '+lastRPE+'. Go up to '+adjWeight+' kg and do '+adjReps+' reps.';
  } else {
- explanation = 'Continue progressing from last session.';
+ explanation = 'Keep building from last time.';
  }
  } else {
- explanation = 'First logged session for this exercise. Start at suggested load.';
+ explanation = 'This is your first logged session for this exercise. Start at this weight.';
  }
 
  return {
@@ -344,10 +344,10 @@
  blocked = true;
  substitute = meta.subs && meta.subs.length > 0 ? meta.subs[0] : null;
  severity = 'danger';
- warnings.push('🔴 Pain reported. Exercise blocked. '+(substitute?'Suggested substitute: '+substitute+'.':'Consult a professional.'));
+ warnings.push('You marked this as painful. Do not do it today. '+(substitute?'Try this instead: '+substitute+'.':'See a doctor or physio.'));
  } else if(pain === 'yellow'){
  severity = 'warn';
- warnings.push('🟡 Pain reported (yellow). Load capped, consider exercise substitution.');
+ warnings.push('You marked a little pain. Keep the weight down and think about a different exercise.');
  }
 
  // 2. Weekly volume check (MRV ceiling)
@@ -359,7 +359,7 @@
  const mrv = volTargets[primaryMuscle].mrv || 99;
  if(weeklyVol >= mrv){
  severity = 'danger';
- warnings.push(' MRV ceiling reached for '+volTargets[primaryMuscle].name+'. Additional sets may impair recovery.');
+ warnings.push('You have done the most sets you can recover from this week for '+volTargets[primaryMuscle].name+'. More sets may slow your recovery.');
  }
  }
  }
@@ -371,7 +371,7 @@
  if(jump > 0.10){
  const capped = Math.round(last.weight * 1.10 / meta.inc) * meta.inc;
  if(suggestion.suggestedWeight > capped){
- warnings.push(' Load jump of '+(jump*100).toFixed(1)+'% exceeds 10% rule. Capped to '+(capped)+' kg.');
+ warnings.push('That would be a jump of '+(jump*100).toFixed(1)+'%. The limit is 10%, so use '+(capped)+' kg.');
  suggestion.suggestedWeight = capped;
  }
  }
@@ -380,7 +380,7 @@
  // 4. RPE ceiling for hypertrophy work
  if(suggestion && suggestion.suggestedRPE > 9){
  suggestion.suggestedRPE = 9;
- warnings.push(' RPE capped at 9 (hypertrophy safety ceiling).');
+ warnings.push('Effort is held at 9 to stay safe.');
  }
 
  // 5. Tendon-lag rule: isolations at stretch position, >5% jump in <2 weeks
@@ -391,7 +391,7 @@
  if(last.date >= twoWeeksAgo){
  const capped = Math.round(last.weight * 1.05 / meta.inc) * meta.inc;
  if(suggestion.suggestedWeight > capped){
- warnings.push(' Tendon-lag rule: isolation exercise load jump capped to 5% over 2 weeks ('+capped+' kg).');
+ warnings.push('Tendons adapt slowly, so small exercises go up by 5% at most over 2 weeks ('+capped+' kg).');
  suggestion.suggestedWeight = capped;
  }
  }
@@ -407,9 +407,9 @@
  let reason = null;
 
  if(weeksSince >= interval){
- reason = 'Scheduled deload: '+weeksSince+' weeks since last deload (interval: '+interval+' weeks for '+trainingAge+' training age).';
+ reason = 'Time for an easier week: '+weeksSince+' since your last one, and the plan is every '+interval+'.';
  } else if(recentRpeOvershoots >= 2){
- reason = 'RPE overshoot: RPE exceeded target by 1+ for 2 consecutive sessions.';
+ reason = 'Take an easier week. Your sets were harder than planned by 1 or more for 2 sessions in a row.';
  }
 
  if(reason){
@@ -510,6 +510,17 @@
  // UI STATE
  // ═══════════════════════════════════════════════════════════
 
+ // Shown names only. The stored split, day and exercise names must not change: saved logs use them as keys.
+ const SPLIT_LABELS = {
+  fullbody_3: 'Full body, 3 days a week', upper_lower_4: 'Upper and lower, 4 days a week', ppl_6: 'Push, pull, legs, 6 days a week',
+  torso_limbs_4: 'Torso and limbs, 4 days a week', arnold_3r: 'Arnold split, 6 days a week',
+  ppl_rest_ul_6: 'Push, pull, legs, then upper and lower, 6 days a week', arnold_rest_4: 'Arnold split with rest, 4 days a week'
+ };
+ const GOAL_LABELS = { hypertrophy: 'bigger muscles', strength: 'strength', both: 'size and strength' };
+ function splitLabel(key){ return SPLIT_LABELS[key] || (SPLITS[key] ? SPLITS[key].name : ''); }
+ function dayLabel(name){ return name.replace(/\s*—\s*/g, ': '); }
+ function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+
  let currentStep = 1;
  let selectedDayIdx = 0;
  let activeSplit = null; // the SPLITS key
@@ -517,22 +528,24 @@
 
  function goToStep(n){
  currentStep = n;
- document.querySelectorAll('.step-content').forEach(s=>s.classList.remove('active'));
- const el = document.getElementById('step'+n);
- if(el) el.classList.add('active');
+ document.querySelectorAll('.step-content').forEach(s=>s.classList.toggle('active', s.id === 'step'+n));
  document.querySelectorAll('.step').forEach(s=>{
- const sn = parseInt(s.dataset.step);
- s.classList.remove('active','done');
- if(sn === n) s.classList.add('active');
- else if(sn < n) s.classList.add('done');
+ const on = parseInt(s.dataset.step) === n;
+ s.classList.toggle('active', on);
+ if(on) s.setAttribute('aria-current','step'); else s.removeAttribute('aria-current');
  });
+ const top = document.getElementById('stepper');
+ if(top.getBoundingClientRect().top < 0) top.scrollIntoView();
+ }
+
+ function openStep(n){
+ if(n === 2) renderVolumeDashboard();
+ if(n === 3) renderLoadCalculator();
+ goToStep(n);
  }
 
  document.querySelectorAll('.step').forEach(s=>{
- s.addEventListener('click', function(){
- const n = parseInt(this.dataset.step);
- if(n <= currentStep) goToStep(n);
- });
+ s.addEventListener('click', function(){ openStep(parseInt(this.dataset.step)); });
  });
 
  // ═══════════════════════════════════════════════════════════
@@ -578,7 +591,7 @@
  const s = SPLITS[key];
  const opt = document.createElement('option');
  opt.value = key;
- opt.textContent = s.name + ' (' + s.daysPerWeek + ' days/wk)';
+ opt.textContent = splitLabel(key);
  if(key === activeSplit) opt.selected = true;
  select.appendChild(opt);
  });
@@ -603,12 +616,9 @@
  const prog = lsGet('mos_program', null);
  const volTargets = lsGet('mos_vol_targets', null);
 
- let html = '<div class="rb-title">Training Data Found</div>';
+ let html = '';
  if(prog && activeSplit){
- html += '<strong>'+prog.splitName+'</strong> · '+prog.totalSets+' weekly sets · '+prog.totalExercises+' exercises';
- profile.style.display = 'block';
- } else if(activeSplit){
- html += '<strong>'+SPLITS[activeSplit].name+'</strong> (from built-in splits). <span style="color:#FF9800">No saved program. Generate one in the Training App for full volume targets.</span>';
+ html = 'Your saved program: <strong>'+esc(prog.splitName)+'</strong>, '+prog.totalSets+' sets a week, '+prog.totalExercises+' exercises.';
  profile.style.display = 'block';
  } else {
  profile.style.display = 'none';
@@ -616,7 +626,7 @@
  }
  if(volTargets){
  const focusCount = Object.values(volTargets).filter(t => t.priority === 'focus').length;
- html += ' · '+focusCount+' focus muscles';
+ html += ' You are focusing on '+focusCount+' muscles.';
  }
  profile.innerHTML = html;
  }
@@ -626,12 +636,12 @@
  const splitKey = document.getElementById('splitSelect').value;
  activeSplit = splitKey;
  const split = SPLITS[splitKey];
- if(!split){ container.innerHTML = '<p style="font-size:.65rem;color:var(--mos-text-muted, #8B95A7);padding:8px 0">No split selected.</p>'; return; }
+ if(!split){ container.innerHTML = '<p>Pick a split first.</p>'; return; }
 
  const logs = lsGet('mos_logs', {});
  const today = new Date().toISOString().split('T')[0];
 
- let html = '<p style="font-size:.6rem;color:var(--mos-text-muted, #8B95A7);margin-bottom:6px">Select today\'s session:</p><div class="day-tabs">';
+ let html = '<div class="day-tabs">';
  split.days.forEach((day, di) => {
  const isToday = di === selectedDayIdx;
  let hasLog = false;
@@ -646,7 +656,7 @@
  }
  });
  });
- html += '<button class="day-tab'+(day.restDay?' rest':'')+(isToday?' active':'')+'" data-day="'+di+'">Day '+(di+1)+': '+day.name+(hasLog?'<span class="logged-dot"></span>':'')+'</button>';
+ html += '<button type="button" class="day-tab'+(isToday?' active':'')+'" aria-pressed="'+isToday+'" data-day="'+di+'"><strong>Day '+(di+1)+'</strong> <span>'+dayLabel(day.name)+(hasLog?' (logged this week)':'')+'</span></button>';
  });
  html += '</div>';
  container.innerHTML = html;
@@ -654,14 +664,12 @@
  // Wire day tabs
  container.querySelectorAll('.day-tab').forEach(btn => {
  btn.addEventListener('click', function(){
- container.querySelectorAll('.day-tab').forEach(b=>b.classList.remove('active'));
- this.classList.add('active');
+ container.querySelectorAll('.day-tab').forEach(b=>{ b.classList.toggle('active', b === this); b.setAttribute('aria-pressed', String(b === this)); });
  selectedDayIdx = parseInt(this.dataset.day);
  });
  });
 
  document.getElementById('sessionNoData').style.display = 'none';
- document.getElementById('goToVolBtn').style.display = 'block';
  }
 
  document.getElementById('splitSelect').addEventListener('change', function(){
@@ -671,10 +679,8 @@
  renderDayTabs();
  });
 
- document.getElementById('goToVolBtn').addEventListener('click', function(){
- renderVolumeDashboard();
- goToStep(2);
- });
+ document.getElementById('goToVolBtn').addEventListener('click', function(){ openStep(2); });
+ document.getElementById('goToLogBtn').addEventListener('click', function(){ openStep(3); });
 
  // ═══════════════════════════════════════════════════════════
  // STEP 2: Volume Dashboard
@@ -695,7 +701,7 @@
  volInputs.priorities.forEach(p => priorities[p.id] = p.priority);
  }
 
- document.getElementById('volWeekLabel').textContent = '— last 7 days';
+ document.getElementById('volWeekLabel').textContent = 'in the last 7 days';
 
  let html = '';
  MUSCLE_GROUPS.forEach(m => {
@@ -711,30 +717,25 @@
  const isOver = logged > mrv;
 
  html += '<div class="vol-row">'+
- '<span class="vol-label">'+m.name+'</span>'+
- '<div class="vol-bar-wrap" role="img" aria-label="'+m.name+': '+logged+' sets logged, target '+mev+' to '+mav+', ceiling '+mrv+'">'+
+ '<div class="vol-top"><strong>'+m.name+'</strong><span class="num"><strong>'+logged+'</strong> done, aim for '+mev+' to '+mav+(isOver?' <span class="over-note">Too many</span>':'')+'</span></div>'+
+ '<div class="vol-bar-wrap" role="img" aria-label="'+m.name+': '+logged+' sets done, aim for '+mev+' to '+mav+', most you can recover from '+mrv+'">'+
  '<div class="vol-bar-mav" style="left:'+(mev/maxVal*100)+'%;width:'+((mav-mev)/maxVal*100)+'%"></div>'+
- '<div class="vol-bar-mrv" style="left:'+(mrv/maxVal*100)+'%"></div>'+
  '<div class="vol-bar-logged'+(isOver?' over':'')+'" style="width:'+(logged/maxVal*100)+'%"></div>'+
- '</div>'+
- '<div class="vol-num"><span class="logged-num">'+logged+'</span>'+(isOver?' over':'')+'<br><span class="vol-range">'+mev+'–'+mav+'</span></div>'+
- '</div>';
+ '</div></div>';
  });
 
  document.getElementById('volDashboard').innerHTML = html;
  }
 
  document.getElementById('backToSessBtn').addEventListener('click', function(){ goToStep(1); });
- document.getElementById('goToTrainBtn').addEventListener('click', function(){
- renderLoadCalculator();
- goToStep(3);
- });
+ document.getElementById('goToTrainBtn').addEventListener('click', function(){ openStep(3); });
 
  // ═══════════════════════════════════════════════════════════
  // STEP 3: Load Calculator + Logger
  // ═══════════════════════════════════════════════════════════
 
- function renderLoadCalculator(){
+ // statusOnly: refresh the advice in each card but leave the boxes being typed in alone
+ function renderLoadCalculator(statusOnly){
  const splitKey = document.getElementById('splitSelect').value;
  const split = SPLITS[splitKey];
  const goal = document.getElementById('goalSelect').value;
@@ -752,38 +753,36 @@
  const recentOvershoots = tracker.consecutiveOvershoot || 0;
  const deloadResult = shouldDeload(tracker, trainingAge, recentOvershoots);
 
- document.getElementById('trainDayHeader').textContent = 'Day '+(selectedDayIdx+1)+': '+day.name;
+ document.getElementById('trainDayHeader').textContent = 'Day '+(selectedDayIdx+1)+', '+dayLabel(day.name);
 
  // Session info
  const sessionInfo = document.getElementById('trainSessionInfo');
- let infoHtml = '<div class="rb-title">Training Session</div><strong>'+split.name+'</strong> · '+goal+' · '+trainingAge+' · '+day.name;
+ let infoHtml = splitLabel(splitKey)+'. Goal: '+GOAL_LABELS[goal]+'.';
  if(deloadResult.needed){
- infoHtml += '<br><span style="color:#FF9800;font-weight:600"> '+deloadResult.reason+'</span>';
+ infoHtml += '<br><strong>'+deloadResult.reason+'</strong>';
  }
  sessionInfo.innerHTML = infoHtml;
  sessionInfo.style.display = 'block';
 
  if(day.restDay){
  document.getElementById('exerciseCards').innerHTML =
- '<div class="rest-card"><div class="rc-title">Rest Day</div>'+
- '<div class="rc-tip">Recovery &amp; regeneration - no training today</div>'+
- '<div class="rc-tip">• Sleep 7-9 hours - muscle grows while you rest</div>'+
- '<div class="rc-tip">• Walk 6-10k steps for blood flow and recovery</div>'+
- '<div class="rc-tip">• Hydrate well and hit your daily protein target</div>'+
- '<div class="rc-tip">• Optional: light mobility or stretching (15-20 min)</div></div>';
+ '<div class="rest-card"><h3>Rest day</h3><p>No lifting today.</p><ul class="ticks">'+
+ '<li>Sleep 7 to 9 hours. Muscle grows while you rest.</li>'+
+ '<li>Walk 6,000 to 10,000 steps.</li>'+
+ '<li>Drink enough water and eat your daily protein.</li>'+
+ '<li>If you like, stretch for 15 to 20 minutes.</li></ul></div>';
  return;
  }
 
  // Deload tracker
  const dt = document.getElementById('deloadTracker');
  if(tracker.sessionCount > 0 || tracker.lastDeloadDate){
- dt.style.display = 'flex';
+ dt.style.display = '';
  const weeksSince = tracker.sessionCount;
  const interval = getDeloadInterval(trainingAge);
  const remaining = Math.max(0, interval - weeksSince);
- dt.innerHTML = '<div><span class="dt-label">Weeks since last deload</span><br><span class="dt-val">'+weeksSince+'</span> <span style="font-size:.55rem;color:var(--mos-text-muted, #8B95A7)">/ '+interval+'</span></div>'+
- '<div><span class="dt-label">Next scheduled</span><br><span class="dt-val">'+(deloadResult.needed?'NOW':remaining+' wk')+'</span></div>'+
- (deloadResult.needed?'<div><span class="dt-warn"> Deload recommended</span></div>':'');
+ dt.innerHTML = '<span><strong>'+weeksSince+'</strong> of '+interval+' until an easier week</span>'+
+ '<span>'+(deloadResult.needed?'<strong>Take it now</strong>':'<strong>'+remaining+'</strong> to go')+'</span>';
  } else {
  dt.style.display = 'none';
  }
@@ -804,55 +803,37 @@
  const safeId = ('card_'+selectedDayIdx+'_'+ex.name).replace(/[^a-zA-Z0-9]/g,'_');
 
  html += '<div class="'+cardClass+'" id="'+safeId+'">'+
- '<div class="ex-title">'+
- '<span class="ex-name">'+(ei+1)+'. '+ex.name+'</span>'+
- '<span class="safety-badge '+safety.severity+'">'+
- (safety.severity==='safe'?' Safe':safety.severity==='warn'?' Warning':'✕ Blocked')+
- '</span>'+
- '<span class="rm-ex-btn" data-exname="'+ex.name+'">✕ Remove</span>'+
- '</div>';
+ '<h3 class="ex-name">'+(ei+1)+'. '+ex.name+'</h3><div class="ex-status">';
 
- // Last session + e1RM
- const last = suggestion.lastSession;
- html += '<div class="ex-last">'+
- (last ? 'Last: <strong>'+last.weight+' kg '+last.reps+' @ RPE '+last.rpe+'</strong>' : 'No previous data')+
- '</div>';
- html += '<div class="ex-e1rm">e1RM: <strong>'+(suggestion.e1RM ? suggestion.e1RM+' kg' : '—')+'</strong> · '+
- meta.type+' · '+meta.fatigue+' fatigue · inc: '+(meta.inc>0?meta.inc+' kg':'BW')+'</div>';
+ // Weight for today
+ if(!safety.blocked && suggestion.suggestedWeight !== null){
+ html += '<p class="suggest"><span class="suggest-val">'+(suggestion.suggestedWeight > 0 ? suggestion.suggestedWeight+' kg' : 'Your bodyweight')+'</span> '+
+ '<span>for '+suggestion.suggestedReps+' reps at effort '+suggestion.suggestedRPE+'</span></p>'+
+ '<p>'+suggestion.explanation+(suggestion.targetPct ? ' This is about '+(suggestion.targetPct).toFixed(0)+'% of your estimated max.' : '')+'</p>';
+ } else if(!safety.blocked) {
+ html += '<p class="suggest"><span class="suggest-val">Start light</span></p><p>'+suggestion.explanation+'</p>';
+ }
 
  // Safety warnings
  if(safety.warnings.length > 0){
- const isBlocked = safety.blocked;
- html += '<div class="'+(isBlocked?'safety-block':'safety-warning')+'">';
- safety.warnings.forEach(w => { html += '<strong>'+(isBlocked?'⛔ ':'')+'</strong>'+w+'<br>'; });
- if(isBlocked && safety.substitute){
- html += '<div class="sub-option">Suggested substitute: <strong>'+safety.substitute+'</strong>. Log below as a replacement.</div>';
+ html += '<div class="'+(safety.blocked?'safety-block':'safety-warning')+'">'+safety.warnings.map(w => '<p>'+w.trim()+'</p>').join('');
+ if(safety.blocked && safety.substitute){
+ html += '<p>If you do <strong>'+safety.substitute+'</strong>, log it below.</p>';
  }
  html += '</div>';
  }
 
- // Suggest box
- if(!safety.blocked && suggestion.suggestedWeight !== null){
- html += '<div class="suggest-box">'+
- '<div><span class="suggest-val">'+(suggestion.suggestedWeight > 0 ? suggestion.suggestedWeight+' kg' : '—')+'</span></div>'+
- '<div class="suggest-detail">'+
- '<strong>'+(suggestion.suggestedWeight > 0 ? suggestion.suggestedWeight+' kg' : '—')+' '+suggestion.suggestedReps+' reps @ RPE '+suggestion.suggestedRPE+'</strong><br>'+
- suggestion.explanation+
- (suggestion.targetPct ? ' · Target %1RM: '+(suggestion.targetPct).toFixed(0)+'%' : '')+
- '</div>'+
- '</div>';
- } else if(!safety.blocked) {
- html += '<div class="suggest-box"><div class="suggest-detail"><strong>Start light</strong><br>'+suggestion.explanation+'</div></div>';
- }
+ // Last session and estimated max
+ const last = suggestion.lastSession;
+ html += '<p class="muted">'+(last ? 'Last time: '+last.weight+' kg for '+last.reps+' at effort '+last.rpe+'. ' : '')+
+ (suggestion.e1RM ? 'Estimated max: '+suggestion.e1RM+' kg. ' : '')+
+ (meta.inc>0 ? 'Go up in steps of '+meta.inc+' kg.' : 'Bodyweight exercise.')+'</p></div>';
 
  // Pain check-in
  const currentPain = painFlags[ex.name] || 'green';
- html += '<div class="pain-group">'+
- '<span style="font-size:.55rem;color:var(--mos-text-muted, #8B95A7);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-right:4px;line-height:28px">Pain:</span>'+
- '<button class="pain-btn'+(currentPain==='green'?' active-green':'')+'" data-ex="'+ex.name+'" data-pain="green">🟢</button>'+
- '<button class="pain-btn'+(currentPain==='yellow'?' active-yellow':'')+'" data-ex="'+ex.name+'" data-pain="yellow">🟡</button>'+
- '<button class="pain-btn'+(currentPain==='red'?' active-red':'')+'" data-ex="'+ex.name+'" data-pain="red">🔴</button>'+
- '</div>';
+ const pains = [['green','No pain'],['yellow','A little'],['red','It hurts']];
+ html += '<div class="pain-group" role="group" aria-label="Pain in '+ex.name+'">'+pains.map(p =>
+ '<button type="button" class="pain-btn'+(currentPain===p[0]?' active-'+p[0]:'')+'" aria-pressed="'+(currentPain===p[0])+'" data-ex="'+ex.name+'" data-pain="'+p[0]+'">'+p[1]+'</button>').join('')+'</div>';
 
  // Set logger
  const eid = day.name + '__' + ex.name;
@@ -860,24 +841,36 @@
  const sets = (dayLog && dayLog.sets && dayLog.sets.length > 0) ? dayLog.sets : [{weight:'',reps:'',rpe:''},{weight:'',reps:'',rpe:''},{weight:'',reps:'',rpe:''}];
 
  html += '<div class="set-log-area">'+
- '<div class="set-log-header"><span></span><span>kg</span><span>Reps</span><span>RPE</span><span></span></div>'+
+ '<div class="set-row set-head" aria-hidden="true"><span>Set</span><span>kg</span><span>Reps</span><span>Effort</span><span></span></div>'+
  '<div id="sets_'+safeId+'">';
  sets.forEach((set, si) => {
  html += '<div class="set-row" data-ex="'+ex.name+'" data-set="'+si+'">'+
  '<span class="set-lbl">'+(si+1)+'</span>'+
- '<input type="number" step="0.5" placeholder="kg" value="'+(set.weight||'')+'" data-ex="'+ex.name+'" data-set="'+si+'" data-field="weight">'+
- '<input type="number" step="1" placeholder="reps" value="'+(set.reps||'')+'" data-ex="'+ex.name+'" data-set="'+si+'" data-field="reps">'+
- '<input type="number" step="0.5" placeholder="RPE" value="'+(set.rpe||'')+'" data-ex="'+ex.name+'" data-set="'+si+'" data-field="rpe">'+
- '<button class="del-set-btn" data-ex="'+ex.name+'" data-set="'+si+'">✕</button>'+
+ '<input type="number" inputmode="decimal" min="0" step="any" aria-label="'+ex.name+', set '+(si+1)+', weight in kg" value="'+(set.weight||'')+'" data-ex="'+ex.name+'" data-set="'+si+'" data-field="weight">'+
+ '<input type="number" inputmode="numeric" min="0" step="1" aria-label="'+ex.name+', set '+(si+1)+', reps" value="'+(set.reps||'')+'" data-ex="'+ex.name+'" data-set="'+si+'" data-field="reps">'+
+ '<input type="number" inputmode="decimal" min="6" max="10" step="0.5" aria-label="'+ex.name+', set '+(si+1)+', effort from 6 to 10" value="'+(set.rpe||'')+'" data-ex="'+ex.name+'" data-set="'+si+'" data-field="rpe">'+
+ '<button type="button" class="del-set-btn" aria-label="Delete set '+(si+1)+' of '+ex.name+'" data-ex="'+ex.name+'" data-set="'+si+'">&times;</button>'+
  '</div>';
  });
  html += '</div>'+
- '<button class="add-set-btn" data-ex="'+ex.name+'">+ Add Set</button>'+
+ '<div class="set-actions"><button type="button" class="btn btn-line btn-sm add-set-btn" data-ex="'+ex.name+'">Add a set</button>'+
+ '<button type="button" class="rm-ex-btn" data-exname="'+ex.name+'">Clear today\'s sets</button></div>'+
  '</div>';
 
  html += '</div>'; // end ex-card
  });
 
+ if(statusOnly){
+ const fresh = document.createElement('div');
+ fresh.innerHTML = html;
+ fresh.querySelectorAll('.ex-card').forEach(card => {
+ const old = document.getElementById(card.id);
+ if(!old) return;
+ old.className = card.className;
+ old.querySelector('.ex-status').innerHTML = card.querySelector('.ex-status').innerHTML;
+ });
+ return;
+ }
  container.innerHTML = html;
 
  // Wire: input saving
@@ -914,7 +907,7 @@
  container.querySelectorAll('.rm-ex-btn').forEach(btn => {
  btn.addEventListener('click', function(){
  const exName = this.dataset.exname;
- if(confirm('Remove all data for "'+exName+'" from this session?')){
+ if(confirm('Clear the sets you logged today for '+exName+'?')){
  removeExerciseLog(exName);
  }
  });
@@ -940,14 +933,14 @@
     const curveReps = 5;
     const curve = [];
     for(let rpe = 6; rpe <= 10; rpe += 0.5){
-      curve.push({ label: 'RPE ' + rpe, value: Math.round(rpePct(curveReps, rpe) * 10) / 10 });
+      curve.push({ label: String(rpe), value: Math.round(rpePct(curveReps, rpe) * 10) / 10 });
     }
     MOS_Charts.createLineChart(document.getElementById('rpeCurveChart'), {
       height: 210,
       unit: '%',
-      title: 'Load for a set of ' + curveReps + ' reps by RPE',
-      yLabel: '% of estimated 1RM',
-      xLabel: 'Effort (RPE 10 = no reps left)',
+      title: 'Weight for a set of ' + curveReps + ' reps, by effort',
+      yLabel: '% of your max',
+      xLabel: 'Effort (10 = no reps left)',
       data: curve
     });
   }
@@ -990,6 +983,14 @@
  return split.days[selectedDayIdx].name;
  }
 
+ // Fill empty rows above the one being used, so no saved row is missing
+ function padSets(sets, n){
+ for(let i = 0; i < Math.max(n, sets.length); i++) if(!sets[i]) sets[i] = {weight:'',reps:'',rpe:''};
+ }
+ function shownSets(exName){
+ return Array.from(document.querySelectorAll('#exerciseCards .set-row')).filter(r => r.dataset.ex === exName).length;
+ }
+
  function saveSetLog(exName, setIdx, field, value){
  const logs = lsGet('mos_logs', {});
  const today = new Date().toISOString().split('T')[0];
@@ -998,7 +999,7 @@
 
  if(!logs[today]) logs[today] = {};
  if(!logs[today][eid]) logs[today][eid] = { sets: [] };
- if(!logs[today][eid].sets[setIdx]) logs[today][eid].sets[setIdx] = {weight:'',reps:'',rpe:''};
+ padSets(logs[today][eid].sets, setIdx + 1);
  logs[today][eid].sets[setIdx][field] = value;
  lsSet('mos_logs', logs);
 
@@ -1029,15 +1030,7 @@
  }
 
  function updateE1RM(exName){
- const h = getLoadHistory();
- const best = getBestE1RM(exName, h);
- const last = getLastSession(exName, h);
- const container = document.getElementById('exerciseCards');
- if(!container) return;
- // Update just this card's e1RM display without full re-render
- const card = container.querySelector('.ex-card .ex-title .ex-name');
- // Too hard to target specific card, just re-render the whole thing
- renderLoadCalculator();
+ renderLoadCalculator(true);
  }
 
  function deleteSetLog(exName, setIdx){
@@ -1047,7 +1040,9 @@
  const eid = dayName + '__' + exName;
 
  if(logs[today] && logs[today][eid]){
+ padSets(logs[today][eid].sets, shownSets(exName));
  logs[today][eid].sets.splice(setIdx, 1);
+ if(!logs[today][eid].sets.some(s => s.weight || s.reps || s.rpe)) logs[today][eid].sets = [];
  if(logs[today][eid].sets.length === 0) delete logs[today][eid];
  if(Object.keys(logs[today][eid] || {}).length === 0) delete logs[today][eid];
  lsSet('mos_logs', logs);
@@ -1063,7 +1058,7 @@
 
  if(!logs[today]) logs[today] = {};
  if(!logs[today][eid]) logs[today][eid] = { sets: [] };
- logs[today][eid].sets.push({weight:'',reps:'',rpe:''});
+ padSets(logs[today][eid].sets, shownSets(exName) + 1);
  lsSet('mos_logs', logs);
  renderLoadCalculator();
  }
@@ -1166,7 +1161,7 @@
  try {
  const parsed = JSON.parse(e.target.result);
  const imported = parsed.data || parsed;
- if(!imported || typeof imported !== 'object') throw new Error('Invalid format');
+ if(!imported || typeof imported !== 'object') throw new Error('the format is not right');
  let hasAny = false;
  if(imported[LH_KEY]){ lsSet(LH_KEY, imported[LH_KEY]); hasAny = true; }
  if(imported[DT_KEY]){ lsSet(DT_KEY, imported[DT_KEY]); hasAny = true; }
@@ -1174,11 +1169,11 @@
  TT_KEYS.forEach(k => {
  if(imported[k] !== undefined){ localStorage.setItem(k, JSON.stringify(imported[k])); hasAny = true; }
  });
- if(!hasAny) throw new Error('No recognized data keys in file');
- alert('Data imported successfully.');
+ if(!hasAny) throw new Error('it has no saved training data');
+ alert('Your data is loaded.');
  location.reload();
  } catch(err){
- alert('Import failed: '+err.message);
+ alert('That file could not be loaded: '+err.message);
  }
  };
  reader.readAsText(this.files[0]);
@@ -1187,11 +1182,11 @@
 
  // ─── Reset Load History ───
  document.getElementById('resetLoadHistoryBtn').addEventListener('click', function(){
- if(!confirm('Reset all load history, deload tracker, and pain flags?')) return;
+ if(!confirm('Delete your lift history, easier-week count and pain notes from this device? You cannot undo this. Save a copy first if you want to keep it.')) return;
  localStorage.removeItem(LH_KEY);
  localStorage.removeItem(DT_KEY);
  localStorage.removeItem(PF_KEY);
- alert('Reset complete.');
+ alert('Your history is deleted.');
  location.reload();
  });
 
@@ -1201,6 +1196,21 @@
 
  renderSessionSelector();
 
- console.log('RPE Load Calculator loaded. Keys: load_history, deload_tracker, pain_flags');
+ // ─── Quick answer: one recent set in, a weight out (same formulas as the log) ───
+ const quick = document.getElementById('quickForm');
+ function quickAnswer(){
+ const val = id => parseFloat(document.getElementById(id).value);
+ const out = document.getElementById('quickOut'), err = document.getElementById('quickErr');
+ const max = val('qWeight') > 0 && val('qReps') > 0 ? estimate1RM(val('qWeight'), val('qReps'), val('qEffort')) : null;
+ const pct = val('qWant') > 0 ? rpePct(val('qWant'), val('qTarget')) : null;
+ const ok = !!(max && pct);
+ err.hidden = ok; out.hidden = !ok;
+ if(!ok) return;
+ document.getElementById('quickKg').textContent = Math.round(max * pct / 100 / 2.5) * 2.5 + ' kg';
+ document.getElementById('quickNote').textContent = 'for '+val('qWant')+' reps. Your estimated max is '+max+' kg.';
+ }
+ quick.addEventListener('submit', e => { e.preventDefault(); quickAnswer(); });
+ quick.addEventListener('input', quickAnswer);
+ quickAnswer();
 
 })();

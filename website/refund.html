@@ -1,75 +1,135 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
+<meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client https://accounts.google.com https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style https://www.gstatic.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: https://*.googleusercontent.com https://accounts.google.com https://www.gstatic.com https://ssl.gstatic.com; frame-src 'self' https://accounts.google.com/gsi/ https://accounts.google.com; connect-src 'self' https://muscleos-access-control.muscleos.workers.dev https://accounts.google.com/gsi/ https://accounts.google.com; frame-ancestors 'self'; base-uri 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Refund & Cancellation Policy — Coach Anas Mo'men</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refund and cancellation policy | Coach Anas Mo'men</title>
+<meta name="description" content="When you can get a refund for Muscle OS books and subscriptions, and how to ask for one.">
 <meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/tokens.css">
+<meta name="theme-color" content="#10222A">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/mos-consent.css">
 <style>
- *{margin:0;padding:0;box-sizing:border-box}
- body{background:#08090C;color:#FAFAF8;font-family:'Inter',sans-serif;line-height:1.75}
- header{padding:28px 0;border-bottom:1px solid rgba(250,250,248,.08)}
- .wrap{max-width:720px;margin:0 auto;padding:0 24px}
- .brand{font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:1px;font-size:1.05rem}
- .brand span{color:#E2E8F0}
- main{padding:48px 0 64px}
- h1{font-family:'Oswald',sans-serif;font-size:2rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
- .updated{font-size:.75rem;color:#8A8D96;font-family:'JetBrains Mono',monospace;margin-bottom:32px}
- h2{font-family:'Oswald',sans-serif;font-size:1.05rem;text-transform:uppercase;letter-spacing:1.2px;color:#E2E8F0;margin:28px 0 8px}
- p{margin-bottom:12px;color:rgba(250,250,248,.75);font-size:.93rem}
- ul{margin:0 0 12px 20px;color:rgba(250,250,248,.75);font-size:.93rem}
- li{margin-bottom:6px}
- a{color:#E2E8F0}
- footer{padding:24px 0;border-top:1px solid rgba(250,250,248,.08);text-align:center;font-size:.8rem;color:#8A8D96}
- footer a{color:#8A8D96;margin:0 10px}
+  .doc { display: grid; gap: 32px clamp(40px, 6vw, 88px); }
+  .doc > * { min-width: 0; }
+  .doc .prose { overflow-wrap: break-word; }
+  .doc .prose > :first-child { margin-top: 0; }
+  .prose code { padding: 1px 5px; border-radius: 4px; background: var(--white); font: inherit; font-size: .95em; overflow-wrap: anywhere; }
+  .hero-plain h1 { max-width: 18ch; font-size: clamp(2.1rem, 4.6vw, 3.6rem); }
+
+  .policies { margin-top: 64px; padding-top: 28px; border-top: 2px solid currentColor; max-width: 70ch; }
+  .site .policies h2 { font-size: 1.3rem; }
+  .policies ul { display: flex; flex-wrap: wrap; gap: 0 26px; margin-top: 10px; }
+  .policies a { display: inline-block; padding: 10px 0; }
+  .policies a[aria-current] { font-weight: 700; text-decoration: none; }
 </style>
 </head>
-<body>
-<header>
- <div class="wrap"><div class="brand">ANAS MO'MEN <span>COACHING</span></div></div>
+<body class="site">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- SITE HEADER: same on every page, only the ../ depth and aria-current change -->
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html">Anas Mo'men</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html#coaching">Coaching</a>
+      <a href="app.html">App</a>
+      <a href="books/index.html">Books</a>
+      <a href="tools/index.html">Free tools</a>
+    </nav>
+    <a class="login" href="portal.html">Log in</a>
+    <a class="btn btn-line btn-sm" href="https://wa.me/201040796017?text=Hi%20Coach%20Anas%2C%20I%20want%20to%20apply%20for%201-on-1%20coaching." target="_blank" rel="noopener noreferrer">Apply for coaching</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteMenu">Menu</button>
+  </div>
+  <div class="site-menu" id="siteMenu">
+    <a href="index.html#coaching">Coaching</a>
+    <a href="app.html">App</a>
+    <a href="books/index.html">Books</a>
+    <a href="tools/index.html">Free tools</a>
+    <a href="guides/index.html">Free guides</a>
+    <a href="portal.html">Log in</a>
+    <a class="btn btn-primary btn-lg" href="https://wa.me/201040796017?text=Hi%20Coach%20Anas%2C%20I%20want%20to%20apply%20for%201-on-1%20coaching." target="_blank" rel="noopener noreferrer">Apply for coaching</a>
+  </div>
 </header>
-<main>
- <div class="wrap">
- <h1>Refund &amp; Cancellation Policy</h1>
- <div class="updated">Last updated: August 2026</div>
 
- <h2>1. Digital Books</h2>
- <p>Our digital books (including the Training Book, Nutrition Book, and related bundles) are non-refundable once the access code has been redeemed.</p>
+<main id="main">
+<section class="hero-plain">
+  <div class="wrap">
+    <h1>Refund and cancellation policy</h1>
+    <p class="lead">Last updated: August 2026</p>
+  </div>
+</section>
+<section class="band band-tight">
+  <div class="wrap doc">
+    <div>
+      <article class="prose">
+      <h2 id="s1">1. Digital books</h2>
+      <p>Our digital books (including the Training Book, Nutrition Book, and related bundles) are non-refundable once the access code has been redeemed.</p>
 
- <h2>2. Tool Subscriptions</h2>
- <p>For tool subscriptions (Training Tool, TDEE Engine, OMNI HUB), a refund is available within 7 days of code redemption, provided the tool has not been used (i.e., no saved sessions). After 7 days or after first use, these subscriptions are non-refundable.</p>
+      <h2 id="s2">2. Tool subscriptions</h2>
+      <p>For tool subscriptions (Training Tool, TDEE Engine, OMNI HUB), a refund is available within 7 days of code redemption, provided the tool has not been used (i.e., no saved sessions). After 7 days or after first use, these subscriptions are non-refundable.</p>
 
- <h2>3. Free Trial</h2>
- <p>The 7-day trial is completely free. No payment is collected, and therefore no refund is applicable.</p>
+      <h2 id="s3">3. Free trial</h2>
+      <p>The 7-day trial is completely free. No payment is collected, and therefore no refund is applicable.</p>
 
- <h2>4. Bundles</h2>
- <p>Bundled purchases are treated as a single purchase. Partial refunds are not available for individual items within a bundle.</p>
+      <h2 id="s4">4. Bundles</h2>
+      <p>Bundled purchases are treated as a single purchase. Partial refunds are not available for individual items within a bundle.</p>
 
- <h2>5. How to Request</h2>
- <p>To request a refund, please contact us via <a href="https://wa.me/201040796017" target="_blank" rel="noopener">WhatsApp</a>. Provide your Google account email and the access code in your message. Eligible refunds will be processed within 5 business days to your original payment method.</p>
+      <h2 id="s5">5. How to request</h2>
+      <p>To request a refund, please contact us via <a href="https://wa.me/201040796017" target="_blank" rel="noopener">WhatsApp</a>. Provide your Google account email and the access code in your message. Eligible refunds will be processed within 5 business days to your original payment method.</p>
 
- <h2>6. Exceptions</h2>
- <p>If an access code was purchased but never redeemed (unused), a full refund is available regardless of the time elapsed since purchase.</p>
-
- </div>
+      <h2 id="s6">6. Exceptions</h2>
+      <p>If an access code was purchased but never redeemed (unused), a full refund is available regardless of the time elapsed since purchase.</p>
+      </article>
+      <nav class="policies" aria-labelledby="otherPolicies">
+        <h2 id="otherPolicies">Other policies</h2>
+        <ul>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="refund.html" aria-current="page">Refunds</a></li>
+          <li><a href="dmca.html">Copyright and DMCA</a></li>
+          <li><a href="ai-policy.html">AI policy</a></li>
+          <li><a href="ai-architecture.html">How the AI works</a></li>
+          <li><a href="security.html">Security</a></li>
+          <li><a href="unsubscribe.html">Unsubscribe</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</section>
 </main>
-<footer>
- <div class="wrap">
- <a href="index.html">Home</a>
- <a href="privacy.html">Privacy Policy</a>
- <a href="terms.html">Terms of Service</a>
- <a href="refund.html">Refund Policy</a>
- <a href="https://wa.me/201040796017" target="_blank" rel="noopener">WhatsApp</a>
- <a href="https://instagram.com/anas_moamen1" target="_blank" rel="noopener">Instagram</a>
- </div>
+
+<!-- SITE FOOTER: same on every page -->
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div class="stack">
+        <a class="brand" href="index.html">Anas Mo'men</a>
+        <p>Strength and muscle coaching, the Muscle OS app and books.</p>
+        <p><a href="https://wa.me/201040796017" target="_blank" rel="noopener noreferrer">WhatsApp</a> &nbsp; <a href="https://instagram.com/anas_moamen1" target="_blank" rel="noopener noreferrer">Instagram</a></p>
+      </div>
+      <div><h3>Train</h3><ul>
+        <li><a href="index.html#coaching">Coaching</a></li><li><a href="app.html">Muscle OS app</a></li><li><a href="books/index.html">Books</a></li><li><a href="order.html">Order</a></li></ul></div>
+      <div><h3>Free</h3><ul>
+        <li><a href="tools/index.html">Calculators</a></li><li><a href="guides/index.html">Guides</a></li><li><a href="books/muscle_os_sample.html">Book sample</a></li><li><a href="knowledge-hub/index.html">Knowledge hub</a></li></ul></div>
+      <div><h3>Your account</h3><ul>
+        <li><a href="portal.html">Log in</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><a href="refund.html">Refunds</a></li></ul></div>
+    </div>
+    <div class="legal">
+      <p>For education, not medical advice. Talk to a doctor before you change your training or diet if you have a health condition.</p>
+      <button type="button" onclick="openMosCookiePreferences()">Cookie options</button>
+      <span>&copy; 2026 Anas Mo'men</span>
+    </div>
+  </div>
 </footer>
+
+<script src="assets/js/shell.js"></script>
+<script src="assets/js/mos-consent.js"></script>
+<script src="assets/tracking.js"></script>
 </body>
 </html>

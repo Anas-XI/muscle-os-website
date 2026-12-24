@@ -2599,7 +2599,7 @@
  {id:'chest',label:labels.chest,val:last.chest,u:'cm',diff:last.chest&&first.chest?' '+((last.chest-first.chest)>0?'+':'')+(last.chest-first.chest).toFixed(1):''}
  ];
  fields.forEach(function(f){
- html+='<div style="text-align:center;background:rgba(250,250,248,.01);border-radius:6px;padding:4px"><div style="font-size:.65rem;font-weight:600;font-family:JetBrains Mono,monospace">'+(f.val||'—')+'<span style="font-size:.4rem;color:rgba(250,250,248,.1)"> '+f.u+'</span></div><div style="font-size:.4rem;text-transform:uppercase;letter-spacing:.5px;color:rgba(250,250,248,.1)">'+f.label+'</div>';
+ html+='<div style="text-align:center;background:rgba(250,250,248,.01);border-radius:6px;padding:4px"><div style="font-size:.65rem;font-weight:600;font-family:Archivo,monospace">'+(f.val||'—')+'<span style="font-size:.4rem;color:rgba(250,250,248,.1)"> '+f.u+'</span></div><div style="font-size:.4rem;text-transform:uppercase;letter-spacing:.5px;color:rgba(250,250,248,.1)">'+f.label+'</div>';
  if(f.diff)html+='<div style="font-size:.4rem;color:'+(f.diff.startsWith('+')?'#4CAF50':f.diff.startsWith('-')?'#f44336':'rgba(250,250,248,.15)')+'">'+f.diff+'</div>';
  html+='</div>';
  });
@@ -2814,7 +2814,7 @@
  var mp=ls(K.MP,null),ma=ls(K.MA,null);
  if(!mp||!ma){document.getElementById('mesoCalContent').innerHTML='<p style="font-size:.55rem;color:rgba(250,250,248,.15);padding:10px;text-align:center">'+_('no_data')+'</p>';return;}
  var cw=ma.currentWeek||1,html='<div class="meso-cal-header">'+
- '<span style="color:#E2E8F0;font-family:Oswald,sans-serif;font-weight:600;font-size:.75rem;text-transform:uppercase;letter-spacing:.5px">'+_('generate_meso')+': '+mp.type+'</span>'+
+ '<span style="color:#E2E8F0;font-family:Archivo,sans-serif;font-weight:600;font-size:.75rem;text-transform:uppercase;letter-spacing:.5px">'+_('generate_meso')+': '+mp.type+'</span>'+
  '<span style="font-size:.55rem;color:rgba(250,250,248,.2)">'+_('day')+' '+cw+' of '+mp.weeks+' · '+mp.days[cw-1].phase+'</span></div>';
  html+='<div class="meso-week-grid">';
  mp.days.forEach(function(w,i){
@@ -4723,7 +4723,7 @@
  var splitName=split?split.name:(prog.splitName||'My Program');
  var W=1080,H=1350,c=document.getElementById('shareCanvas'),ctx=c.getContext('2d');
  c.width=W;c.height=H;
- ctx.fillStyle='#08090C';ctx.fillRect(0,0,W,H);
+ ctx.fillStyle='#0E1C22';ctx.fillRect(0,0,W,H);
  ctx.fillStyle='#E2E8F0';ctx.fillRect(0,0,W,16);
  ctx.fillStyle='#161822';ctx.fillRect(0,16,W,120);
  ctx.fillStyle='#E2E8F0';ctx.font='800 46px Arial,Helvetica,sans-serif';ctx.fillText('MUSCLE OS',60,95);
@@ -4942,8 +4942,8 @@ window.showBiofeedbackModal = function(di) {
   var dayName = prog.days[di].n;
   
   var modalHtml = '<div id="bioModal" style="position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(8, 9, 12,.9);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;">' +
-    '<div style="background:#08090C;border:1px solid rgba(250,250,248,.1);border-radius:12px;padding:24px;width:100%;max-width:400px;">' +
-      '<h2 style="font-family:\'Oswald\',sans-serif;font-size:1.2rem;color:#E2E8F0;margin-bottom:16px;text-transform:uppercase;">Log Biofeedback</h2>' +
+    '<div style="background:#0E1C22;border:1px solid rgba(250,250,248,.1);border-radius:12px;padding:24px;width:100%;max-width:400px;">' +
+      '<h2 style="font-family:\'Archivo\',sans-serif;font-size:1.2rem;color:#E2E8F0;margin-bottom:16px;text-transform:uppercase;">Log Biofeedback</h2>' +
       '<p style="font-size:.75rem;color:rgba(250,250,248,.6);margin-bottom:20px;">Rate your session to auto-regulate tomorrow\'s volume.</p>' +
       
       '<div style="margin-bottom:16px;">' +
@@ -4966,7 +4966,7 @@ window.showBiofeedbackModal = function(di) {
       
       '<div style="display:flex;gap:12px;">' +
         '<button onclick="document.getElementById(\'bioModal\').remove()" style="flex:1;padding:12px;background:transparent;border:1px solid rgba(250,250,248,.2);border-radius:6px;color:#FAFAF8;font-weight:600;font-size:.8rem;">Cancel</button>' +
-        '<button onclick="saveBiofeedback(' + di + ', \'' + dayName.replace(/'/g, "\\'") + '\')" style="flex:1;padding:12px;background:#E2E8F0;border:none;border-radius:6px;color:#08090C;font-weight:600;font-size:.8rem;">Save & Finish</button>' +
+        '<button onclick="saveBiofeedback(' + di + ', \'' + dayName.replace(/'/g, "\\'") + '\')" style="flex:1;padding:12px;background:#E2E8F0;border:none;border-radius:6px;color:#0E1C22;font-weight:600;font-size:.8rem;">Save & Finish</button>' +
       '</div>' +
     '</div>' +
   '</div>';
@@ -5001,10 +5001,10 @@ window.generateRadarCard = function() {
   canvas.width = 1080; canvas.height = 1080;
   var ctx = canvas.getContext('2d');
   
-  ctx.fillStyle = '#08090C'; ctx.fillRect(0, 0, 1080, 1080);
-  ctx.fillStyle = '#E2E8F0'; ctx.font = 'bold 80px "Oswald", sans-serif';
+  ctx.fillStyle = '#0E1C22'; ctx.fillRect(0, 0, 1080, 1080);
+  ctx.fillStyle = '#E2E8F0'; ctx.font = 'bold 80px "Archivo", sans-serif';
   ctx.textAlign = 'center'; ctx.fillText('STRENGTH RADAR', 540, 120);
-  ctx.fillStyle = '#FAFAF8'; ctx.font = '40px "Inter", sans-serif';
+  ctx.fillStyle = '#FAFAF8'; ctx.font = '40px "Archivo", sans-serif';
   ctx.fillText('MuscleOS Benchmark', 540, 180);
   
   var cx = 540, cy = 600, r = 300;
@@ -5034,7 +5034,7 @@ window.generateRadarCard = function() {
   }
   
   ctx.fillStyle = 'rgba(250,250,248,0.5)';
-  ctx.font = '30px "Inter", sans-serif';
+  ctx.font = '30px "Archivo", sans-serif';
   for(var i = 0; i < sides; i++) {
     var angle = i * angleStep - Math.PI/2;
     ctx.beginPath();
@@ -5080,22 +5080,22 @@ window.generateShareCard = function(dayName, timeSec, sets, p, f, s) {
   var ctx = canvas.getContext('2d');
   
   // Background
-  ctx.fillStyle = '#08090C';
+  ctx.fillStyle = '#0E1C22';
   ctx.fillRect(0, 0, 1080, 1920);
   
   // Header
   ctx.fillStyle = '#E2E8F0';
-  ctx.font = 'bold 80px "Oswald", sans-serif';
+  ctx.font = 'bold 80px "Archivo", sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText('MUSCLE OS', 540, 200);
   
   ctx.fillStyle = '#FAFAF8';
-  ctx.font = '60px "Inter", sans-serif';
+  ctx.font = '60px "Archivo", sans-serif';
   ctx.fillText('WORKOUT COMPLETE', 540, 300);
   
   // Day Name
   ctx.fillStyle = '#E2E8F0';
-  ctx.font = 'bold 120px "Oswald", sans-serif';
+  ctx.font = 'bold 120px "Archivo", sans-serif';
   ctx.fillText(dayName.toUpperCase(), 540, 500);
   
   // Stats Boxes
@@ -5109,11 +5109,11 @@ window.generateShareCard = function(dayName, timeSec, sets, p, f, s) {
     ctx.stroke();
     
     ctx.fillStyle = '#FAFAF8';
-    ctx.font = 'bold 100px "Inter", sans-serif';
+    ctx.font = 'bold 100px "Archivo", sans-serif';
     ctx.fillText(val, x + 200, y + 140);
     
     ctx.fillStyle = 'rgba(250,250,248,0.5)';
-    ctx.font = '40px "Inter", sans-serif';
+    ctx.font = '40px "Archivo", sans-serif';
     ctx.fillText(label.toUpperCase(), x + 200, y + 210);
   }
   
@@ -5123,17 +5123,17 @@ window.generateShareCard = function(dayName, timeSec, sets, p, f, s) {
   
   // Biofeedback
   ctx.fillStyle = '#FAFAF8';
-  ctx.font = '50px "Inter", sans-serif';
+  ctx.font = '50px "Archivo", sans-serif';
   ctx.fillText('BIOFEEDBACK LOGGED', 540, 1150);
   
   function drawBf(x, y, lbl, val) {
     ctx.fillStyle = 'rgba(226,232,240,0.1)';
     ctx.beginPath(); ctx.roundRect(x, y, 280, 150, 20); ctx.fill();
     ctx.fillStyle = '#E2E8F0';
-    ctx.font = 'bold 60px "Inter", sans-serif';
+    ctx.font = 'bold 60px "Archivo", sans-serif';
     ctx.fillText(val + '/4', x + 140, y + 80);
     ctx.fillStyle = 'rgba(250,250,248,0.5)';
-    ctx.font = '30px "Inter", sans-serif';
+    ctx.font = '30px "Archivo", sans-serif';
     ctx.fillText(lbl, x + 140, y + 130);
   }
   
@@ -5143,7 +5143,7 @@ window.generateShareCard = function(dayName, timeSec, sets, p, f, s) {
   
   // Footer
   ctx.fillStyle = 'rgba(250,250,248,0.3)';
-  ctx.font = '35px "Inter", sans-serif';
+  ctx.font = '35px "Archivo", sans-serif';
   ctx.fillText('muscleos.coach/tools/training', 540, 1800);
   
   return canvas.toDataURL('image/jpeg', 0.9);
@@ -5151,12 +5151,12 @@ window.generateShareCard = function(dayName, timeSec, sets, p, f, s) {
 
 window.showShareModal = function(dataUrl) {
   var modalHtml = '<div id="shareModal" style="position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(8, 9, 12,.95);z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;">' +
-    '<h2 style="font-family:\'Oswald\',sans-serif;font-size:1.5rem;color:#E2E8F0;margin-bottom:10px;text-transform:uppercase;">Workout Saved!</h2>' +
+    '<h2 style="font-family:\'Archivo\',sans-serif;font-size:1.5rem;color:#E2E8F0;margin-bottom:10px;text-transform:uppercase;">Workout Saved!</h2>' +
     '<p style="font-size:.8rem;color:rgba(250,250,248,.6);margin-bottom:20px;">Show off your hard work.</p>' +
     '<img src="' + dataUrl + '" alt="Workout summary card preview" style="width:100%;max-width:300px;border-radius:12px;margin-bottom:24px;border:1px solid rgba(226,232,240,.2);">' +
     '<div style="display:flex;gap:12px;width:100%;max-width:300px;">' +
       '<button onclick="document.getElementById(\'shareModal\').remove();go(4);renderDashboard();" style="flex:1;padding:14px;background:transparent;border:1px solid rgba(250,250,248,.2);border-radius:8px;color:#FAFAF8;font-weight:600;font-size:.9rem;">Skip</button>' +
-      '<button id="nativeShareBtn" style="flex:1;padding:14px;background:linear-gradient(135deg, #FFFFFF, #CBD5E1);border:none;border-radius:8px;color:#08090C;font-weight:600;font-size:.9rem;">Share Image</button>' +
+      '<button id="nativeShareBtn" style="flex:1;padding:14px;background:linear-gradient(135deg, #FFFFFF, #CBD5E1);border:none;border-radius:8px;color:#0E1C22;font-weight:600;font-size:.9rem;">Share Image</button>' +
     '</div>' +
   '</div>';
   document.body.insertAdjacentHTML('beforeend', modalHtml);
@@ -6114,12 +6114,12 @@ function exportIcs(){
  var gh='<div class="sec"><div class="st" style="color:#E2E8F0">How to Use Your Training App</div><div class="gs"><span class="gn">1</span><div><strong>Set Up Your Profile</strong> \u2014 Select training age, goal, days per week, and recovery factor. Mark muscles as Focus (full volume) or Maintain (~half volume).</div></div><div class="gs"><span class="gn">2</span><div><strong>Choose Your Split</strong> \u2014 Browse available splits matching your schedule, or take the built-in quiz for a personalised recommendation.</div></div><div class="gs"><span class="gn">3</span><div><strong>Generate &amp; Save Program</strong> \u2014 Review your program with sets, rep ranges, and rest periods. Optionally configure a mesocycle plan with progression phases and deload scheduling.</div></div><div class="gs"><span class="gn">4</span><div><strong>Train Each Day</strong> \u2014 Log weights, reps, and RPE for every set. The dashboard shows pre-session readiness, deload reminders, and fatigue tracking.</div></div><div class="gs"><span class="gn">5</span><div><strong>Track Progress</strong> \u2014 Review volume compliance, personal records, e1RM charts, ACWR (acute:chronic workload ratio), and deload history on the History page.</div></div><div class="gs"><span class="gn">6</span><div><strong>Export &amp; Share</strong> \u2014 Save your program as PDF, or export/import your data as JSON for backup across devices.</div></div></div>';
  var w=window.open('','_blank','width=900,height=700');
  w.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Training Program \u2014 '+prog.splitName+'</title><style>'+
- '@page{margin:15mm 12mm}@media print{body{background:#08090C!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}'+
+ '@page{margin:15mm 12mm}@media print{body{background:#0E1C22!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}'+
  '*{margin:0;padding:0;box-sizing:border-box}'+
- 'body{background:#08090C;color:#FAFAF8;font-family:"Inter","Segoe UI",Arial,sans-serif;max-width:800px;margin:0 auto;padding:30px 24px}'+
- 'h1{font-family:"Oswald","Impact",sans-serif;font-size:1.8rem;text-transform:uppercase;letter-spacing:2px;color:#FAFAF8;margin-bottom:4px}'+
+ 'body{background:#0E1C22;color:#FAFAF8;font-family:"Archivo","Segoe UI",Arial,sans-serif;max-width:800px;margin:0 auto;padding:30px 24px}'+
+ 'h1{font-family:"Archivo","Impact",sans-serif;font-size:1.8rem;text-transform:uppercase;letter-spacing:2px;color:#FAFAF8;margin-bottom:4px}'+
  '.sb{font-size:.7rem;color:rgba(250,250,248,.3);margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid rgba(250,250,248,.05)}'+
- '.st{font-family:"Oswald",sans-serif;font-size:.95rem;text-transform:uppercase;letter-spacing:1.5px;margin:16px 0 8px;padding-bottom:3px;border-bottom:1px solid rgba(226,232,240,.15)}'+
+ '.st{font-family:"Archivo",sans-serif;font-size:.95rem;text-transform:uppercase;letter-spacing:1.5px;margin:16px 0 8px;padding-bottom:3px;border-bottom:1px solid rgba(226,232,240,.15)}'+
  '.rp{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 12px}'+
  '.rp>div{flex:1;min-width:70px;background:rgba(8, 9, 12,.4);border-radius:6px;padding:7px 8px;text-align:center;border:1px solid rgba(250,250,248,.03)}'+
  '.rp .v{font-size:1rem;font-weight:700;color:#E2E8F0}.rp .l{font-size:.48rem;text-transform:uppercase;letter-spacing:.5px;color:rgba(250,250,248,.2);margin-top:1px}'+
@@ -6127,13 +6127,13 @@ function exportIcs(){
  'th{text-align:left;font-size:.52rem;text-transform:uppercase;letter-spacing:1px;color:rgba(250,250,248,.25);padding:5px 6px 3px;border-bottom:1px solid rgba(250,250,248,.06);font-weight:500}'+
  'td{padding:4px 6px;font-size:.65rem;border-bottom:1px solid rgba(250,250,248,.02);color:rgba(250,250,248,.7)}'+
  '.c{text-align:center}.db{margin:8px 0 12px;background:rgba(8, 9, 12,.4);border-radius:8px;padding:8px 10px;border:1px solid rgba(250,250,248,.03)}'+
- '.dt{font-family:"Oswald",sans-serif;font-size:.8rem;text-transform:uppercase;letter-spacing:1px;color:#E2E8F0;margin-bottom:4px}'+
+ '.dt{font-family:"Archivo",sans-serif;font-size:.8rem;text-transform:uppercase;letter-spacing:1px;color:#E2E8F0;margin-bottom:4px}'+
  '.sec{margin:16px 0;page-break-inside:avoid}.ec{display:flex;flex-direction:column;gap:8px}'+
  '.ecard{background:rgba(8, 9, 12,.35);border-radius:8px;padding:8px 10px;border:1px solid rgba(250,250,248,.03)}'+
  '.ect{font-size:.65rem;font-weight:600;color:#FAFAF8;margin-bottom:5px;text-transform:uppercase;letter-spacing:.4px}'+
  '.etip{font-size:.6rem;color:rgba(250,250,248,.45);margin-top:6px;line-height:1.4}'+
  '.gs{display:flex;gap:8px;align-items:flex-start;padding:6px 8px;background:rgba(8, 9, 12,.25);border-radius:6px;margin-bottom:4px;border:1px solid rgba(250,250,248,.02)}'+
- '.gn{width:22px;height:22px;border-radius:50%;background:#E2E8F0;color:#08090C;font-size:.65rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}'+
+ '.gn{width:22px;height:22px;border-radius:50%;background:#E2E8F0;color:#0E1C22;font-size:.65rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}'+
  '.gs div{font-size:.62rem;color:rgba(250,250,248,.6);line-height:1.4}.gs div strong{color:#FAFAF8}'+
  '.ft{text-align:center;margin-top:24px;padding-top:10px;border-top:1px solid rgba(250,250,248,.04);font-size:.55rem;color:rgba(250,250,248,.2)}'+
  '.ft a{color:rgba(226,232,240,.35);text-decoration:none}'+
@@ -6552,9 +6552,9 @@ document.getElementById('trendRange').addEventListener('change',renderTrendHisto
 
     modal.innerHTML = `
       <div class="card" style="max-width:480px;width:92%;border:1.5px solid #262936;box-shadow:0 20px 50px rgba(0,0,0,0.85), 0 0 24px rgba(226,232,240,.18);background:rgba(22,24,34,0.96);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:16px;padding:20px;">
-        <div style="font-family:'Oswald',sans-serif;font-size:1.15rem;color:#E2E8F0;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;">
+        <div style="font-family:'Archivo',sans-serif;font-size:1.15rem;color:#E2E8F0;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;">
           <span>${step.title}</span>
-          <span style="font-family:'Inter',sans-serif;font-size:0.65rem;color:rgba(250,250,248,0.4);font-weight:600;">Screen ${step.screen === 35 ? '3.5' : step.screen}</span>
+          <span style="font-family:'Archivo',sans-serif;font-size:0.65rem;color:rgba(250,250,248,0.4);font-weight:600;">Screen ${step.screen === 35 ? '3.5' : step.screen}</span>
         </div>
         <div style="font-size:.78rem;line-height:1.6;color:rgba(250,250,248,.88);margin-bottom:16px;">${step.desc}</div>
         <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -7563,11 +7563,11 @@ window.finishWorkoutSession = function(di) {
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0;">
       <div style="background:rgba(0,0,0,0.35);padding:12px;border-radius:10px;border:1px solid var(--line);">
         <div style="font-size:0.65rem;color:var(--text-muted);text-transform:uppercase;">Volume Tonnage</div>
-        <div style="font-family:'JetBrains Mono',monospace;font-size:1.2rem;font-weight:800;color:var(--accent);">${Math.round(totalTonnage).toLocaleString()} kg</div>
+        <div style="font-family:'Archivo',monospace;font-size:1.2rem;font-weight:800;color:var(--accent);">${Math.round(totalTonnage).toLocaleString()} kg</div>
       </div>
       <div style="background:rgba(0,0,0,0.35);padding:12px;border-radius:10px;border:1px solid var(--line);">
         <div style="font-size:0.65rem;color:var(--text-muted);text-transform:uppercase;">Sets Completed</div>
-        <div style="font-family:'JetBrains Mono',monospace;font-size:1.2rem;font-weight:800;color:var(--green);">${totalSetsDone} Sets</div>
+        <div style="font-family:'Archivo',monospace;font-size:1.2rem;font-weight:800;color:var(--green);">${totalSetsDone} Sets</div>
       </div>
     </div>
 

@@ -1,5 +1,5 @@
-// Muscle OS Science Lab — Lightweight Service Worker (v6.1.0)
-const CACHE_NAME = 'mos-science-lab-v6.1.0';
+// Muscle OS free tools: service worker (v7.0.0)
+const CACHE_NAME = 'mos-science-lab-v7.0.0';
 const ASSETS = [
   './index.html',
   './tdee_macro_calculator.html',
@@ -12,12 +12,15 @@ const ASSETS = [
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',
-  './css/tokens.css',
+  '../assets/fonts/archivo.woff2',
+  '../assets/css/fonts.css',
+  '../assets/css/site.css',
+  '../assets/css/mos-consent.css',
+  '../assets/js/shell.js',
+  '../assets/js/mos-consent.js',
   './css/rpe-calc.css',
-  '../assets/css/mos-tables.css',
   '../assets/js/mos_charts.js',
-  './js/controllers/rpe-calc-ui.js',
-  './js/controllers/rpe-calc-auth.js'
+  './js/controllers/rpe-calc-ui.js'
 ];
 
 self.addEventListener('install', (event) => {

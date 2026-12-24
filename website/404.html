@@ -1,52 +1,107 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
+<meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client https://accounts.google.com https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style https://www.gstatic.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: https://*.googleusercontent.com https://accounts.google.com https://www.gstatic.com https://ssl.gstatic.com; frame-src 'self' https://accounts.google.com/gsi/ https://accounts.google.com; connect-src 'self' https://muscleos-access-control.muscleos.workers.dev https://accounts.google.com/gsi/ https://accounts.google.com; frame-ancestors 'self'; base-uri 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Page Not Found — Coach Anas Mo'men</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- This page shows at any wrong address, however deep. The base makes its links and files load from the site root. -->
+<base href="/muscle-os-website/">
+<script>
+  if (location.hostname !== 'anas-xi.github.io' && location.pathname.indexOf('/muscle-os-website/') !== 0) document.querySelector('base').href = '/';
+</script>
+<title>Page not found | Coach Anas Mo'men</title>
+<meta name="description" content="This page does not exist. Go to the home page, the app, the books or the free calculators.">
 <meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/tokens.css">
+<meta name="theme-color" content="#10222A">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/mos-consent.css">
 <style>
- *{margin:0;padding:0;box-sizing:border-box}
- body{background:radial-gradient(circle at top center, #141720 0%, var(--mos-bg) 65%);background-color:var(--mos-bg);color:var(--mos-text);font-family:var(--mos-font-body);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
- .wrap{text-align:center;max-width:540px}
- .code{font-family:var(--mos-font-mono);font-size:clamp(4rem,14vw,7rem);font-weight:700;color:var(--accent);line-height:1}
- .sub{font-family:var(--mos-font-display);font-size:1.25rem;text-transform:uppercase;letter-spacing:2px;margin-top:14px}
- .desc{color:var(--mos-text-muted);margin:16px 0 28px;line-height:1.7;font-size:.95rem}
- .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
- .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:12px 24px;border-radius:10px;font-family:var(--mos-font-display);font-size:.85rem;font-weight:600;text-transform:uppercase;letter-spacing:1.2px;text-decoration:none;transition:all .2s}
- .btn-primary{background:linear-gradient(135deg,#FFFFFF,#CBD5E1);color:var(--mos-bg)}
- .btn-ghost{background:var(--mos-surface);color:var(--mos-text);border:1.5px solid var(--mos-border)}
- .btn-ghost:hover{border-color:var(--accent)}
- .btn:hover{opacity:.9;transform:translateY(-1px)}
- .quick-links{margin-top:24px;padding-top:18px;border-top:1px solid var(--mos-border-subtle);display:flex;gap:18px;justify-content:center;flex-wrap:wrap;font-size:.82rem}
- .quick-links a{color:var(--mos-text-secondary);text-decoration:none}
- .quick-links a:hover{color:var(--accent)}
+  .gap { margin-bottom: 28px; }
 </style>
 </head>
-<body>
- <div class="wrap">
- <div class="code">404</div>
- <div class="sub">Page Not Found</div>
- <p class="desc">The page you're looking for doesn't exist — maybe it moved, or the link was mistyped. Either way, the training system is ready below.</p>
- <div class="btns">
- <a href="index.html" class="btn btn-primary">Back to Home</a>
- <a href="tools/" class="btn btn-ghost">Explore Tools Hub</a>
- <a href="https://wa.me/201040796017" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Message on WhatsApp</a>
- </div>
- <div class="quick-links">
-  <a href="app.html">Muscle OS Mobile App</a>
-  <a href="books/">6-Pillar Books</a>
-  <a href="order.html">Storefront Checkout</a>
-  <a href="portal.html">Client Portal</a>
- </div>
- </div>
+<body class="site">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- SITE HEADER: same on every page, only the ../ depth and aria-current change -->
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html">Anas Mo'men</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html#coaching">Coaching</a>
+      <a href="app.html">App</a>
+      <a href="books/index.html">Books</a>
+      <a href="tools/index.html">Free tools</a>
+    </nav>
+    <a class="login" href="portal.html">Log in</a>
+    <a class="btn btn-line btn-sm" href="https://wa.me/201040796017?text=Hi%20Coach%20Anas%2C%20I%20want%20to%20apply%20for%201-on-1%20coaching." target="_blank" rel="noopener noreferrer">Apply for coaching</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteMenu">Menu</button>
+  </div>
+  <div class="site-menu" id="siteMenu">
+    <a href="index.html#coaching">Coaching</a>
+    <a href="app.html">App</a>
+    <a href="books/index.html">Books</a>
+    <a href="tools/index.html">Free tools</a>
+    <a href="guides/index.html">Free guides</a>
+    <a href="portal.html">Log in</a>
+    <a class="btn btn-primary btn-lg" href="https://wa.me/201040796017?text=Hi%20Coach%20Anas%2C%20I%20want%20to%20apply%20for%201-on-1%20coaching." target="_blank" rel="noopener noreferrer">Apply for coaching</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero-plain">
+  <div class="wrap">
+    <h1>This page doesn't exist</h1>
+    <p class="lead">The link may be old or mistyped. Everything on the site is a tap away.</p>
+    <div class="actions"><a class="btn btn-primary btn-lg" data-main-cta href="index.html">Go to the home page</a></div>
+  </div>
+</section>
+<section class="band band-tight">
+  <div class="wrap">
+    <h2 class="gap">Or go straight to</h2>
+    <div class="rows">
+      <a class="row" href="app.html"><h3>The Muscle OS app</h3><p>Workouts, recovery and food in one place. 7 days free.</p><span class="link">See the app</span></a>
+      <a class="row" href="books/index.html"><h3>The books</h3><p>Six books on training and nutrition. The first chapter of each is free.</p><span class="link">See the books</span></a>
+      <a class="row" href="tools/index.html"><h3>Free calculators</h3><p>Calories, weekly sets, bar weight and your training split.</p><span class="link">See the calculators</span></a>
+      <a class="row" href="portal.html"><h3>Already bought something?</h3><p>Enter your code and open it.</p><span class="link">Log in</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- SITE FOOTER: same on every page -->
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div class="stack">
+        <a class="brand" href="index.html">Anas Mo'men</a>
+        <p>Strength and muscle coaching, the Muscle OS app and books.</p>
+        <p><a href="https://wa.me/201040796017" target="_blank" rel="noopener noreferrer">WhatsApp</a> &nbsp; <a href="https://instagram.com/anas_moamen1" target="_blank" rel="noopener noreferrer">Instagram</a></p>
+      </div>
+      <div><h3>Train</h3><ul>
+        <li><a href="index.html#coaching">Coaching</a></li><li><a href="app.html">Muscle OS app</a></li><li><a href="books/index.html">Books</a></li><li><a href="order.html">Order</a></li></ul></div>
+      <div><h3>Free</h3><ul>
+        <li><a href="tools/index.html">Calculators</a></li><li><a href="guides/index.html">Guides</a></li><li><a href="books/muscle_os_sample.html">Book sample</a></li><li><a href="knowledge-hub/index.html">Knowledge hub</a></li></ul></div>
+      <div><h3>Your account</h3><ul>
+        <li><a href="portal.html">Log in</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><a href="refund.html">Refunds</a></li></ul></div>
+    </div>
+    <div class="legal">
+      <p>For education, not medical advice. Talk to a doctor before you change your training or diet if you have a health condition.</p>
+      <button type="button" onclick="openMosCookiePreferences()">Cookie options</button>
+      <span>&copy; 2026 Anas Mo'men</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // With a base set, "#main" would open the home page. Point the skip link at this page instead.
+  document.querySelector('.skip').href = location.href.split('#')[0] + '#main';
+</script>
+<script src="assets/js/shell.js"></script>
+<script src="assets/js/mos-consent.js"></script>
+<script src="assets/tracking.js"></script>
 </body>
 </html>
