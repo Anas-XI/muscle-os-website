@@ -168,6 +168,7 @@ var BOOKS = {
   'master-book': 'master_book'
 };
 var CACHE_FRESH_MS = 7 * 24 * 60 * 60 * 1000; // older copies are fetched again, so buyers get new editions
+var NEW_EDITION_AT = 1798156200348; // when the books were last replaced: copies saved before this are fetched again
 var MAX_PAGE_WIDTH = 900;
 
 function $(id) { return document.getElementById(id); }
@@ -241,7 +242,7 @@ function start() {
 function openBook(token) {
   show('loading');
   return readCopy().then(function (copy) {
-    if (copy && copy.data && Date.now() - copy.ts < CACHE_FRESH_MS) return display(copy.data);
+    if (copy && copy.data && copy.ts > NEW_EDITION_AT && Date.now() - copy.ts < CACHE_FRESH_MS) return display(copy.data);
     return fetch(API_BASE + '/api/pdf/' + book, { headers: { Authorization: 'Bearer ' + token } }).then(function (res) {
       if (res.status === 401 || res.status === 403) {
         return deleteCopy().then(function () { askForCode('This code does not open this book. Check the code, or enter another one.'); });
