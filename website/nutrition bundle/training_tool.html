@@ -8,7 +8,7 @@
 <!-- muscle-os training app · build v3.5 (decision engine integration — 33 evidence rules live) -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0E1C22">
+<meta name="theme-color" content="#08090C">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>Training App — Unified — by Coach Anas Mo'men</title>
@@ -21,7 +21,7 @@
 <script src="../assets/js/mos_charts.js"></script>
 <script>if(window.DecisionEngine){window.DecisionEngine.init(window.MOS_ASSET_ROOT);}</script>
 <style>:root{
- --bg:#0E1C22;
+ --bg:#08090C;
  --card:#161822;
  --card2:#262936;
  --text:#FAFAF8;
@@ -154,7 +154,7 @@ html[dir="rtl"] .header-top{flex-direction:row-reverse}
 .modal-header{font-family:'Archivo',sans-serif;font-size:.85rem;font-weight:500;text-transform:uppercase;letter-spacing:.5px;color:var(--accent);display:flex;justify-content:space-between;align-items:center}
 .modal-close{font-size:.7rem;cursor:pointer;color:var(--text-muted);padding:4px}
 .modal-close:hover{color:var(--text)}
-.ce-link{font-size:.55rem;color:var(--line-strong);cursor:pointer;border-bottom:1px dashed var(--line-strong);padding-bottom:1px}
+.ce-link{font-size:.55rem;color:#A3B0C2;cursor:pointer;border-bottom:1px dashed var(--line-strong);padding-bottom:1px}
 .ce-link:hover{color:var(--accent);border-color:var(--accent)}
 .step-content{display:none}
 .step-content.active{display:block;animation:fadeSlideIn .35s ease-out}
@@ -163,13 +163,13 @@ html[dir="rtl"] .header-top{flex-direction:row-reverse}
 .card:hover{border-color:rgba(226,232,240,.32);box-shadow:0 20px 52px rgba(0,0,0,.7),inset 0 1px 0 rgba(226,232,240,.15)}
 .header h1{font-family:'Archivo',sans-serif;font-size:2.3rem;font-weight:700;background:linear-gradient(135deg,#FFFFFF 30%,#94A3B8 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-transform:uppercase;letter-spacing:1px;line-height:1.1;filter:drop-shadow(0 0 20px rgba(226,232,240,.2))}
 .stepper{display:flex;gap:4px;background:rgba(13,14,18,.6);border-radius:12px;padding:4px;margin-bottom:20px;border:1px solid rgba(250,250,248,.05)}
-.step{flex:1;text-align:center;padding:9px 4px;font-size:.58rem;font-weight:600;text-transform:uppercase;letter-spacing:.3px;color:rgba(250,250,248,.4);cursor:pointer;transition:all .2s;border-radius:8px}
+.step{flex:1;text-align:center;padding:9px 4px;font-size:.58rem;font-weight:600;text-transform:uppercase;letter-spacing:.3px;color:rgba(250,250,248,0.65);cursor:pointer;transition:all .2s;border-radius:8px}
 .step:hover{color:rgba(250,250,248,.7)}
-.step.active{background:linear-gradient(135deg,#FFFFFF 0%,#E2E8F0 60%,#CBD5E1 100%);color:#0E1C22;font-weight:700;box-shadow:0 4px 16px rgba(226,232,240,.35)}
+.step.active{background:linear-gradient(135deg,#FFFFFF 0%,#E2E8F0 60%,#CBD5E1 100%);color:#08090C;font-weight:700;box-shadow:0 4px 16px rgba(226,232,240,.35)}
 .step.done{color:rgba(250,250,248,.6)}
 .step .num{display:inline-block;width:16px;height:16px;line-height:16px;border-radius:50%;font-size:.48rem;font-weight:700;text-align:center;margin-right:4px}
-.step.active .num{background:#0E1C22;color:#E2E8F0}
-.btn-primary{width:100%;margin-top:14px;padding:13px 0;background:linear-gradient(135deg,#FFFFFF 0%,#E2E8F0 60%,#CBD5E1 100%);color:#0E1C22;border:none;border-radius:12px;font-family:'Archivo',sans-serif;font-size:1rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;cursor:pointer;box-shadow:0 6px 20px rgba(226,232,240,.3);transition:all .2s cubic-bezier(0.16,1,0.3,1)}
+.step.active .num{background:#08090C;color:#E2E8F0}
+.btn-primary{width:100%;margin-top:14px;padding:13px 0;background:linear-gradient(135deg,#FFFFFF 0%,#E2E8F0 60%,#CBD5E1 100%);color:#08090C;border:none;border-radius:12px;font-family:'Archivo',sans-serif;font-size:1rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;cursor:pointer;box-shadow:0 6px 20px rgba(226,232,240,.3);transition:all .2s cubic-bezier(0.16,1,0.3,1)}
 .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 26px rgba(226,232,240,.45)}
 .btn-primary:active{transform:scale(.98)}
 .btn-secondary{width:auto;padding:8px 16px;background:rgba(13,14,18,.4);border:1.5px solid rgba(250,250,248,.12);border-radius:10px;color:rgba(250,250,248,.6);font-family:'Archivo',sans-serif;font-size:.7rem;font-weight:500;cursor:pointer;transition:all .2s}
@@ -303,15 +303,15 @@ html[dir="rtl"] .header-top{flex-direction:row-reverse}
 .nudge-bar.note{background:rgba(33,150,243,.08);border-color:rgba(33,150,243,.3)}
 .nudge-text{font-size:.6rem;color:#FFB74D;line-height:1.5;flex:1;min-width:200px}
 .nudge-bar.note .nudge-text{color:#64B5F6}
-.nudge-dismiss{background:transparent;border:none;color:rgba(250,250,248,.3);font-size:.7rem;cursor:pointer;padding:0 4px}
+.nudge-dismiss{background:transparent;border:none;color:rgba(250,250,248,0.65);font-size:.7rem;cursor:pointer;padding:0 4px}
 .nudge-dismiss:hover{color:rgba(250,250,248,.8)}
 .session-chip{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;background:rgba(250,250,248,.02);border:1px solid rgba(250,250,248,.06);border-radius:8px;margin-bottom:10px}
 .session-chip.running{border-color:rgba(226,232,240,.35);background:rgba(226,232,240,.06)}
 .session-chip .st-display{font-family:'Archivo',monospace;font-size:.8rem;font-weight:700;color:var(--accent);letter-spacing:1px}
-.session-chip .st-toggle{background:var(--accent);color:#0E1C22;border:none;border-radius:6px;padding:4px 12px;font-size:.6rem;font-weight:700;cursor:pointer}
+.session-chip .st-toggle{background:var(--accent);color:#08090C;border:none;border-radius:6px;padding:4px 12px;font-size:.6rem;font-weight:700;cursor:pointer}
 .session-chip.running .st-toggle{background:#f44336;color:#fff}
 .notif-row{display:flex;margin-bottom:10px}
-.notif-toggle{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;background:rgba(250,250,248,.02);border:1px solid rgba(250,250,248,.06);border-radius:8px;color:rgba(250,250,248,.35);font-size:.55rem;cursor:pointer;transition:all .15s}
+.notif-toggle{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;background:rgba(250,250,248,.02);border:1px solid rgba(250,250,248,.06);border-radius:8px;color:rgba(250,250,248,0.65);font-size:.55rem;cursor:pointer;transition:all .15s}
 .notif-toggle.on{border-color:rgba(226,232,240,.35);background:rgba(226,232,240,.06);color:var(--accent)}
 html[dir="rtl"] .session-chip .st-display{direction:ltr;unicode-bidi:embed}
 .deload-bar .db-lbl{font-size:.55rem;color:var(--text-muted);font-weight:500;text-transform:uppercase;letter-spacing:.4px}
@@ -325,7 +325,7 @@ html[dir="rtl"] .session-chip .st-display{direction:ltr;unicode-bidi:embed}
 .hc-bar:hover{opacity:1}
 .hc-bar .hc-tooltip{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:var(--bg);color:var(--text);font-size:.45rem;padding:2px 5px;border-radius:3px;white-space:nowrap;display:none;z-index:10}
 .hc-bar:hover .hc-tooltip{display:block}
-.hc-label{font-size:.45rem;color:var(--line-strong);text-align:center;margin-top:2px}
+.hc-label{font-size:.45rem;color:#A3B0C2;text-align:center;margin-top:2px}
 .pr-table{width:100%;border-collapse:collapse;font-size:.62rem}
 .pr-table th{text-align:left;font-size:.48rem;text-transform:uppercase;letter-spacing:.8px;color:var(--text-muted);border-bottom:1px solid var(--line);padding:4px}
 .pr-table td{padding:4px;border-bottom:1px solid var(--fill);color:var(--text-soft)}
@@ -354,7 +354,7 @@ html[dir="rtl"] .session-chip .st-display{direction:ltr;unicode-bidi:embed}
 .mos-fnav a:hover{color:var(--accent)}
 .mos-fsocial a{color:var(--accent);text-decoration:none;margin:0 8px;font-size:11px}
 .mos-fcopy{font-size:10px;color:var(--text-dim);margin-top:6px}
-.footer{text-align:center;margin-top:24px;font-size:.58rem;color:var(--line-strong);font-weight:300}
+.footer{text-align:center;margin-top:24px;font-size:.58rem;color:#A3B0C2;font-weight:300}
 .footer a{color:var(--accent);text-decoration:none;font-weight:500}
 .footer a:hover{text-decoration:underline}
 /* ═ Decision Engine UI ═ */
@@ -416,7 +416,7 @@ html[dir="rtl"] .session-chip .st-display{direction:ltr;unicode-bidi:embed}
 .rpe-guide{background:rgba(33,150,243,.03);border:1px solid rgba(33,150,243,.08);border-radius:8px;margin-bottom:8px;overflow:hidden}
 .rpe-guide .rg-header{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;cursor:pointer;font-size:.6rem;font-weight:600;color:var(--text-dim);text-transform:uppercase;letter-spacing:.4px;user-select:none;transition:background .15s}
 .rpe-guide .rg-header:hover{background:rgba(33,150,243,.04)}
-.rpe-guide .rg-arrow{font-size:.45rem;color:var(--line-strong)}
+.rpe-guide .rg-arrow{font-size:.45rem;color:#A3B0C2}
 .rpe-guide .rg-body{padding:0 12px 8px;display:block}
 .rpe-guide .rg-intro{font-size:.6rem;color:var(--text-dim);line-height:1.3;margin-bottom:8px}
 .rpe-guide .rg-table{width:100%;border-collapse:collapse;font-size:.55rem;margin-bottom:6px}
@@ -486,15 +486,15 @@ html[dir="rtl"] .rpe-guide .rg-tip{border-left:none;border-right:2px solid var(-
 .meso-day-card .md-title{font-size:.55rem;font-weight:600;color:var(--text-soft);margin-bottom:3px}
 .meso-day-card .md-ex{display:flex;gap:6px;font-size:.5rem;padding:2px 0;border-bottom:1px solid var(--fill)}
 .meso-day-card .md-ex-n{flex:2;color:var(--text-dim)}
-.meso-day-card .md-ex-s{flex:1;text-align:center;color:var(--line-strong)}
+.meso-day-card .md-ex-s{flex:1;text-align:center;color:#A3B0C2}
 .meso-day-card .md-ex-rpe{flex:1;text-align:center;color:var(--accent);font-weight:600}
 /* Mesocycle History */
 .meso-hist-item{background:var(--input-bg);border-radius:8px;padding:8px 10px;margin-bottom:6px;border-left:3px solid var(--accent-soft2)}
 .meso-hist-item .mh-header{display:flex;justify-content:space-between;margin-bottom:2px}
 .meso-hist-item .mh-type{font-family:Archivo,sans-serif;font-size:.6rem;font-weight:600;text-transform:uppercase;letter-spacing:.4px;color:var(--accent)}
-.meso-hist-item .mh-dates{font-size:.45rem;color:var(--line-strong)}
+.meso-hist-item .mh-dates{font-size:.45rem;color:#A3B0C2}
 .meso-hist-item .mh-detail{font-size:.52rem;color:var(--text-dim);margin-bottom:2px}
-.meso-hist-item .mh-exs{font-size:.48rem;color:var(--line-strong)}
+.meso-hist-item .mh-exs{font-size:.48rem;color:#A3B0C2}
 /* ACWR bar */
 .acwr-bar{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;margin-bottom:6px;font-size:.55rem}
 .acwr-bar .acwr-val{font-family:'Archivo',monospace;font-size:1rem;font-weight:700}
@@ -508,7 +508,7 @@ html[dir="rtl"] .rpe-guide .rg-tip{border-left:none;border-right:2px solid var(-
 .warmup-box .wu-icon{font-size:.7rem}
 .warmup-box .wu-label{font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--accent);font-size:.5rem}
 .warmup-box .wu-count{font-size:.45rem;color:var(--text-muted);margin-left:auto}
-.warmup-box .wu-arrow{font-size:.4rem;color:var(--line-strong);transition:transform .2s}
+.warmup-box .wu-arrow{font-size:.4rem;color:#A3B0C2;transition:transform .2s}
 .warmup-box.wu-open .wu-arrow{transform:rotate(180deg)}
 .warmup-box .wu-body{padding:5px 8px}
 .warmup-box .wu-row{display:grid;grid-template-columns:60px 1fr 1fr 1fr;gap:4px;padding:2px 0;border-bottom:1px solid var(--fill);font-size:.48rem}
@@ -534,11 +534,11 @@ html[dir="rtl"] .rpe-guide .rg-tip{border-left:none;border-right:2px solid var(-
 .rehab-card .rc-severity.warn{background:rgba(255,152,0,.1);color:#FF9800}
 .rehab-card .rc-severity.danger{background:rgba(244,67,54,.1);color:#f44336}
 .rehab-phase{margin:4px 0;padding:5px 8px;background:var(--input-bg);border-radius:5px;border-left:2px solid var(--line)}
-.rehab-phase .rp-label{font-size:.48rem;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--line-strong)}
+.rehab-phase .rp-label{font-size:.48rem;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:#A3B0C2}
 .rehab-phase .rp-text{font-size:.58rem;color:var(--text-soft);margin-top:1px;line-height:1.3}
 .rehab-ex-list{display:flex;flex-wrap:wrap;gap:3px;margin:4px 0}
 .rehab-ex-list .rel-safe{padding:2px 5px;font-size:.48rem;background:rgba(76,175,80,.08);color:#4CAF50;border-radius:3px}
-.rehab-ex-list .rel-avoid{padding:2px 5px;font-size:.48rem;background:rgba(244,67,54,.06);color:rgba(244,67,54,.5);border-radius:3px;text-decoration:line-through}
+.rehab-ex-list .rel-avoid{padding:2px 5px;font-size:.48rem;background:rgba(244,67,54,.06);color:#F87171;border-radius:3px;text-decoration:line-through}
 .consult-cta{display:block;text-align:center;padding:8px 0;background:var(--accent);color:var(--bg);border:none;border-radius:8px;font-family:'Archivo',sans-serif;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;cursor:pointer;text-decoration:none;transition:opacity .2s;margin-top:6px}
 .consult-cta:hover{opacity:.9}
 .rehab-ex-blocked .ex-sel-chip{opacity:.2;pointer-events:none}
@@ -550,7 +550,7 @@ html[dir="rtl"] .rpe-guide .rg-tip{border-left:none;border-right:2px solid var(-
 /* Exercise selection */
 .ex-sel-panel{display:none;margin-top:8px}
 .ex-sel-panel.show{display:block}
-.vol-live{margin:2px 0 10px 4px;padding:6px 8px;background:rgba(8, 9, 12,.35);border:1px solid rgba(250,250,248,.05);border-radius:8px;font-size:.5rem;color:rgba(250,250,248,.5)}
+.vol-live{margin:2px 0 10px 4px;padding:6px 8px;background:rgba(8, 9, 12,.35);border:1px solid rgba(250,250,248,.05);border-radius:8px;font-size:.5rem;color:rgba(250,250,248,0.65)}
 .vol-live-head{display:flex;justify-content:space-between;margin-bottom:4px}
 .vl-bar{position:relative;height:8px;background:var(--input-bg);border-radius:6px;overflow:hidden;margin-bottom:4px}
 .vl-fill{position:absolute;top:0;left:0;bottom:0;border-radius:6px}
@@ -560,8 +560,8 @@ html[dir="rtl"] .rpe-guide .rg-tip{border-left:none;border-right:2px solid var(-
 .vl-set{background:rgba(250,250,248,.06);border-radius:4px;padding:1px 6px;color:rgba(250,250,248,.75)}
 .vl-set b{color:#E2E8F0}
 .vl-frag{display:block;color:#FF9800;margin-top:3px;line-height:1.2}
-.vl-note{display:block;color:rgba(250,250,248,.28);margin-top:2px}
-.vol-live-empty{font-size:.5rem;color:rgba(250,250,248,.25);margin:2px 0 10px 4px}
+.vl-note{display:block;color:rgba(250,250,248,0.65);margin-top:2px}
+.vol-live-empty{font-size:.5rem;color:rgba(250,250,248,0.65);margin:2px 0 10px 4px}
 .prio-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .prio-card{padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);cursor:pointer;transition:all .2s;background:rgba(250,250,248,.02)}
 .prio-card:hover{border-color:var(--input-line)}
@@ -570,17 +570,17 @@ html[dir="rtl"] .rpe-guide .rg-tip{border-left:none;border-right:2px solid var(-
 .prio-name{font-family:'Archivo',sans-serif;font-size:.68rem;font-weight:600;color:var(--text);text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
 .prio-tag{font-size:.45rem;color:#E2E8F0;font-weight:700;letter-spacing:.5px}
 .prio-freq{display:flex;gap:4px;margin-top:6px}
-.freq-btn{flex:1;padding:3px 0;border-radius:5px;border:1px solid rgba(250,250,248,.08);background:transparent;color:rgba(250,250,248,.4);font-size:.55rem;cursor:pointer;font-weight:600}
+.freq-btn{flex:1;padding:3px 0;border-radius:5px;border:1px solid rgba(250,250,248,.08);background:transparent;color:rgba(250,250,248,0.65);font-size:.55rem;cursor:pointer;font-weight:600}
 .freq-btn.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
-.prio-seed{margin-top:4px;font-size:.45rem;color:rgba(250,250,248,.35);line-height:1.2}
-.rec-why{font-size:.55rem;color:rgba(250,250,248,.45);line-height:1.3;margin:6px 0;padding:6px 8px;background:rgba(226,232,240,.05);border-left:2px solid rgba(226,232,240,.5);border-radius:6px}
+.prio-seed{margin-top:4px;font-size:.45rem;color:rgba(250,250,248,0.65);line-height:1.2}
+.rec-why{font-size:.55rem;color:rgba(250,250,248,0.65);line-height:1.3;margin:6px 0;padding:6px 8px;background:rgba(226,232,240,.05);border-left:2px solid rgba(226,232,240,.5);border-radius:6px}
 .split-card.rec-card{border-color:rgba(226,232,240,.45)}
-.rec-badge{display:inline-block;font-size:.42rem;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#0E1C22;background:#E2E8F0;border-radius:4px;padding:1px 5px;margin:0 4px;vertical-align:middle}
+.rec-badge{display:inline-block;font-size:.42rem;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#08090C;background:#E2E8F0;border-radius:4px;padding:1px 5px;margin:0 4px;vertical-align:middle}
 .conflict-box{border-radius:8px;padding:8px 10px;font-size:.55rem;line-height:1.4;margin:8px 0}
 .conflict-box.warn{background:rgba(255,152,0,.08);border:1px solid rgba(255,152,0,.35);color:#FF9800}
 .conflict-box.ok{background:rgba(76,175,80,.07);border:1px solid rgba(76,175,80,.3);color:#81C784}
 .cb-title{font-weight:700;display:block;margin-bottom:2px}
-.cb-fix{color:rgba(250,250,248,.4);display:block;margin-top:2px}
+.cb-fix{color:rgba(250,250,248,0.65);display:block;margin-top:2px}
 /* Custom split builder */
 .cs-name-row{margin:4px 0 8px}
 .cs-name-row input{width:100%;padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--input-bg);color:var(--text);font-size:.65rem;font-family:'Archivo',sans-serif}
@@ -607,11 +607,11 @@ html[dir="rtl"] .rpe-guide .rg-tip{border-left:none;border-right:2px solid var(-
 .build-card:hover{border-color:var(--accent-line)}
 .sr-card{background:rgba(33,150,243,.05);border:1px solid rgba(33,150,243,.15);border-radius:10px;padding:8px 10px;margin:4px 0 8px}
 .sr-title{font-size:.6rem;font-weight:700;color:#64B5F6;margin-bottom:2px}
-.sr-sub{font-size:.5rem;color:rgba(250,250,248,.4);line-height:1.2;margin-bottom:6px}
+.sr-sub{font-size:.5rem;color:rgba(250,250,248,0.65);line-height:1.2;margin-bottom:6px}
 .sr-chips{display:flex;gap:3px;flex-wrap:wrap}
-.sr-chip{flex:1;min-width:22px;padding:4px 0;border-radius:5px;border:1px solid rgba(250,250,248,.08);background:transparent;color:rgba(250,250,248,.5);font-size:.5rem;cursor:pointer}
+.sr-chip{flex:1;min-width:22px;padding:4px 0;border-radius:5px;border:1px solid rgba(250,250,248,.08);background:transparent;color:rgba(250,250,248,0.65);font-size:.5rem;cursor:pointer}
 .sr-chip:hover{border-color:#64B5F6;color:#64B5F6}
-.sr-scale{display:flex;justify-content:space-between;font-size:.42rem;color:rgba(250,250,248,.25);margin-top:3px}
+.sr-scale{display:flex;justify-content:space-between;font-size:.42rem;color:rgba(250,250,248,0.65);margin-top:3px}
 .sr-done{background:rgba(76,175,80,.06);border:1px solid rgba(76,175,80,.2);color:#81C784;border-radius:8px;padding:6px 10px;font-size:.55rem;margin:4px 0 8px;line-height:1.3}
 .vr-row{display:flex;align-items:center;gap:8px;margin:8px 0 2px}
 .vr-label{flex:0 0 74px;font-size:.6rem;font-weight:600;color:var(--text)}
@@ -620,11 +620,11 @@ html[dir="rtl"] .rpe-guide .rg-tip{border-left:none;border-right:2px solid var(-
 .vr-fill.under{background:rgba(33,150,243,.5)}.vr-fill.on{background:rgba(76,175,80,.6)}.vr-fill.over{background:rgba(255,152,0,.65)}
 .vr-mark{position:absolute;top:0;bottom:0;width:2px;background:#FAFAF8;opacity:.85}
 .vr-num{flex:0 0 84px;text-align:right;font-size:.6rem;color:var(--text)}
-.vr-zone{font-size:.45rem;color:rgba(250,250,248,.35)}
-.vr-exs{font-size:.5rem;color:rgba(250,250,248,.5);margin:0 0 4px 82px;line-height:1.3}
+.vr-zone{font-size:.45rem;color:rgba(250,250,248,0.65)}
+.vr-exs{font-size:.5rem;color:rgba(250,250,248,0.65);margin:0 0 4px 82px;line-height:1.3}
 .vr-frag{font-size:.5rem;color:#FF9800;margin:0 0 4px 82px;line-height:1.3}
 .vr-ind{font-size:.5rem;color:#2196F3;margin:0 0 4px 82px;line-height:1.3}
-.vr-empty{font-size:.55rem;color:rgba(250,250,248,.3);text-align:center;padding:12px}
+.vr-empty{font-size:.55rem;color:rgba(250,250,248,0.65);text-align:center;padding:12px}
 .vr-opt-row{display:flex;justify-content:flex-end;margin-bottom:4px}
 .ex-sel-info{font-size:.55rem;color:var(--text-muted);margin-bottom:8px;line-height:1.2}
 .ex-sel-day{margin-bottom:12px}
@@ -643,12 +643,12 @@ html[dir="rtl"] .rpe-guide .rg-tip{border-left:none;border-right:2px solid var(-
  .cq-item:last-child{border-bottom:none}
  .cq-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
  .cq-title{font-size:.55rem;font-weight:600;color:#FAFAF8}
- .cq-body{font-size:.5rem;color:rgba(250,250,248,.45);line-height:1.3;margin-top:2px}
+ .cq-body{font-size:.5rem;color:rgba(250,250,248,0.65);line-height:1.3;margin-top:2px}
  .cq-status{font-size:.45rem;padding:1px 6px;border-radius:8px;white-space:nowrap}
  .cq-pending{color:#E2E8F0;border:1px solid rgba(226,232,240,.4)}
  .cq-ok{color:#4CAF50;border:1px solid rgba(76,175,80,.4)}
  .cq-no{color:#ff5252;border:1px solid rgba(255,82,82,.4)}
- .cq-dismiss{font-size:.45rem;color:rgba(250,250,248,.5);background:transparent;border:1px solid rgba(250,250,248,.15);border-radius:8px;padding:1px 8px;margin-top:4px;cursor:pointer}
+ .cq-dismiss{font-size:.45rem;color:rgba(250,250,248,0.65);background:transparent;border:1px solid rgba(250,250,248,.15);border-radius:8px;padding:1px 8px;margin-top:4px;cursor:pointer}
  .cq-dismiss:hover{color:#FAFAF8}
 .ex-sel-row{display:flex;align-items:center;gap:4px;padding:4px 6px;background:var(--input-bg);border-radius:5px;margin-bottom:3px;flex-wrap:wrap}
 .ex-sel-row .esr-lbl{font-size:.55rem;color:var(--text-dim);font-weight:500;min-width:80px;flex-shrink:0;text-transform:uppercase;letter-spacing:.3px}
@@ -670,7 +670,7 @@ html[dir="rtl"] .rpe-guide .rg-tip{border-left:none;border-right:2px solid var(-
  .ex-sel-hidden .ex-sel-chip{margin-top:2px}
  .ex-sel-muscle{font-family:'Archivo',sans-serif;font-size:.68rem;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:.4px;margin:10px 0 4px;padding-bottom:3px;border-bottom:1.5px solid var(--fill)}
  .ex-sel-muscle:first-child{margin-top:4px}
- .ex-sel-muscle .esm-count{font-size:.48rem;color:rgba(250,250,248,.25);font-weight:400;letter-spacing:.3px;text-transform:none;margin-left:6px}
+ .ex-sel-muscle .esm-count{font-size:.48rem;color:rgba(250,250,248,0.65);font-weight:400;letter-spacing:.3px;text-transform:none;margin-left:6px}
  .ex-sel-muscle{display:flex;align-items:center;justify-content:space-between;gap:8px}
  .esm-hl{width:34px;height:auto;flex-shrink:0;opacity:.95}
  .esm-hl .hl-base{fill:rgba(250,250,248,.06);stroke:rgba(250,250,248,.16);stroke-width:1.5;stroke-linejoin:round}
@@ -715,7 +715,7 @@ html[dir="rtl"] .rpe-guide .rg-tip{border-left:none;border-right:2px solid var(-
  .ex-empty-msg{font-size:.5rem;color:rgba(250,250,248,.6);line-height:1.3}
  .ex-empty-btn{align-self:flex-start;font-size:.48rem;padding:2px 8px;border-radius:8px;border:1px solid var(--accent);color:var(--accent);background:transparent;cursor:pointer;font-family:'Archivo',sans-serif}
  .ex-empty-btn:hover{background:var(--accent-soft)}
- .ex-last{font-size:.42rem;color:rgba(250,250,248,.35);min-width:100%;order:10}
+ .ex-last{font-size:.42rem;color:rgba(250,250,248,0.65);min-width:100%;order:10}
  .why-chip{font-size:.4rem;color:var(--accent);border:1px solid rgba(226,232,240,.35);border-radius:8px;padding:0 4px;margin-left:4px;text-transform:none;letter-spacing:.2px;vertical-align:middle}
  html[dir="rtl"] .why-chip{margin-left:0;margin-right:4px}
  .ex-skel-row{display:flex;gap:6px;align-items:center;padding:4px 6px;margin-bottom:3px;border-radius:5px}
@@ -775,7 +775,7 @@ html[dir="rtl"] .rpe-guide .rg-tip{border-left:none;border-right:2px solid var(-
 .sub-features li::before{content:"\2713";color:var(--accent);position:absolute;left:0;font-weight:700}
 .sub-btn{display:inline-block;background:var(--accent);color:var(--bg);font-weight:700;font-size:14px;padding:14px 32px;border-radius:8px;text-decoration:none;text-transform:uppercase;letter-spacing:.5px;margin-bottom:16px;width:100%;text-align:center}
 .sub-btn:hover{background:#fff}
-.sub-divider{display:flex;align-items:center;gap:12px;margin:16px 0;color:#64748B;font-size:11px;text-transform:uppercase;letter-spacing:1px}
+.sub-divider{display:flex;align-items:center;gap:12px;margin:16px 0;color:#A3B0C2;font-size:11px;text-transform:uppercase;letter-spacing:1px}
 .sub-divider::before,.sub-divider::after{content:"";flex:1;height:1px;background:#262936}
 .sub-code-row{display:flex;gap:8px}
 .sub-code-input{flex:1;padding:10px 14px;background:var(--bg);border:1px solid #262936;border-radius:6px;color:#fff;font-family:'Archivo',monospace;font-size:13px;outline:none}
@@ -818,14 +818,14 @@ html[dir="rtl"] .week-row .wr-lbl{margin-right:0;margin-left:auto}
 .missed-banner .mb-text strong{color:#FF9800}
 .missed-banner .mb-actions{display:flex;gap:6px}
 .mb-btn{font-size:.55rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;padding:6px 12px;border-radius:6px;border:1px solid var(--text-muted);background:transparent;color:var(--text-soft);cursor:pointer;transition:opacity .15s}
-.mb-btn.primary{background:#FF9800;border-color:#FF9800;color:#0E1C22}
+.mb-btn.primary{background:#FF9800;border-color:#FF9800;color:#08090C}
 .makeup-chip{display:inline-block;font-size:.55rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#FF9800;background:rgba(255,152,0,.1);border:1px solid rgba(255,152,0,.3);border-radius:6px;padding:3px 8px;margin-left:6px;vertical-align:middle}
 html[dir="rtl"] .makeup-chip{margin-left:0;margin-right:6px}
 .ss-toggle{font-size:.5rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;padding:5px 10px;border-radius:6px;border:1px solid var(--text-muted);background:transparent;color:var(--text-soft);cursor:pointer;white-space:nowrap;transition:all .15s}
-.ss-toggle.on{background:var(--accent);border-color:var(--accent);color:#0E1C22}
+.ss-toggle.on{background:var(--accent);border-color:var(--accent);color:#08090C}
 .superset-card .ss-title-row{display:flex;gap:8px;margin-bottom:6px}
 .superset-card .ss-title{flex:1;min-width:0;background:rgba(250,250,248,.02);border-radius:8px;padding:6px 8px}
-.superset-card .ss-title .ss-badge{display:inline-block;font-size:.5rem;font-weight:800;background:var(--accent);color:#0E1C22;border-radius:4px;padding:1px 5px;margin-right:5px;vertical-align:middle}
+.superset-card .ss-title .ss-badge{display:inline-block;font-size:.5rem;font-weight:800;background:var(--accent);color:#08090C;border-radius:4px;padding:1px 5px;margin-right:5px;vertical-align:middle}
 .superset-card .ss-title.a .ss-badge{background:#4CAF50}
 .superset-card .ss-title.b .ss-badge{background:#2196F3}
 .superset-card .ss-meta-row{display:flex;gap:8px;margin-bottom:6px}
@@ -900,7 +900,7 @@ select option{background:var(--card)}
 /* Sticky mobile CTA bar */
 #mobileCtaBar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:950;background:rgba(8, 9, 12,.97);backdrop-filter:blur(10px);border-top:1px solid rgba(226,232,240,.25);padding:10px 14px calc(10px + env(safe-area-inset-bottom));gap:10px;box-shadow:0 -8px 24px rgba(0,0,0,.35)}
 #mobileCtaBar a{flex:1;text-align:center;padding:13px 8px;border-radius:10px;font-family:'Archivo',sans-serif;font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:1.2px;text-decoration:none;transition:opacity .2s}
-#mobileCtaBar .cta-primary{background:#E2E8F0;color:#0E1C22}
+#mobileCtaBar .cta-primary{background:#E2E8F0;color:#08090C}
 #mobileCtaBar .cta-secondary{background:transparent;color:#FAFAF8;border:1.5px solid rgba(250,250,248,.25)}
 #mobileCtaBar a:active{opacity:.85}
 /* ---- Welcome Back Card ---- */
@@ -914,7 +914,7 @@ select option{background:var(--card)}
 .tw-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:22px}
 .tw-item{background:rgba(13,14,18,.65);padding:14px 16px;border-radius:12px;border:1px solid rgba(226,232,240,.15);transition:all .2s ease;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
 .tw-item:hover{border-color:rgba(226,232,240,.35);box-shadow:0 4px 16px rgba(0,0,0,.4)}
-.tw-lbl{font-size:.62rem;font-weight:600;text-transform:uppercase;color:rgba(250,250,248,.45);letter-spacing:1px;margin-bottom:4px}
+.tw-lbl{font-size:.62rem;font-weight:600;text-transform:uppercase;color:rgba(250,250,248,0.65);letter-spacing:1px;margin-bottom:4px}
 .tw-val{font-size:1.05rem;font-weight:700;color:#FAFAF8;font-family:'Archivo',sans-serif;letter-spacing:.3px}
 .tw-subval{font-size:.6rem;color:#E2E8F0;margin-top:2px;font-weight:500}
 .tw-actions{display:flex;gap:10px;flex-wrap:wrap}
@@ -1007,7 +1007,7 @@ select option{background:var(--card)}
 .set-row.completed .btn-complete-set {
   background: #10b981 !important;
   border-color: #10b981 !important;
-  color: #0E1C22 !important;
+  color: #08090C !important;
   box-shadow: 0 0 10px rgba(16, 185, 129, 0.4);
 }
 .set-row, .set-log-header {
@@ -1054,7 +1054,7 @@ select option{background:var(--card)}
   font-weight: 700;
   cursor: pointer;
 }
-.btn-timer-adj:hover { background: var(--accent); color: #0E1C22; }
+.btn-timer-adj:hover { background: var(--accent); color: #08090C; }
 .btn-timer-close {
   background: none;
   border: none;
@@ -1112,7 +1112,7 @@ select option{background:var(--card)}
 }
 .btn-pwa-install:hover {
   background: var(--accent);
-  color: #0E1C22;
+  color: #08090C;
   box-shadow: 0 0 15px rgba(226,232,240, 0.4);
   transform: translateY(-1px);
 }
@@ -1207,7 +1207,7 @@ select option{background:var(--card)}
   position: relative;
   display: flex;
   align-items: center;
-  background: #0E1C22;
+  background: #08090C;
   border: 1px solid #262936;
   border-radius: 10px;
   padding: 0 12px;
@@ -1276,7 +1276,7 @@ select option{background:var(--card)}
 }
 .hevy-filter-chip.active {
   background: #E2E8F0;
-  color: #0E1C22;
+  color: #08090C;
   border-color: #FFFFFF;
   font-weight: 700;
 }
@@ -1342,7 +1342,7 @@ select option{background:var(--card)}
   position: relative;
   width: 48px;
   height: 48px;
-  background: #0E1C22;
+  background: #08090C;
   border: 1px solid #262936;
   border-radius: 10px;
   display: flex;
@@ -1469,7 +1469,7 @@ select option{background:var(--card)}
 .hevy-detail-anatomy {
   width: 80px;
   height: 100px;
-  background: #0E1C22;
+  background: #08090C;
   border: 1px solid #262936;
   border-radius: 10px;
   display: flex;
@@ -1544,7 +1544,7 @@ select option{background:var(--card)}
   padding: 12px;
   border-radius: 10px;
   background: #E2E8F0;
-  color: #0E1C22;
+  color: #08090C;
   font-weight: 800;
   font-size: 0.85rem;
   border: none;
@@ -1591,7 +1591,7 @@ window.alert = function(msg) { window.mosToast(msg, 'info'); };
 <nav class="mos-nav"><div class="mos-nav-inner"><a href="../index.html" class="mos-brand">ANAS MO'MEN <span>COACHING</span></a><div class="mos-nav-links"><a href="../index.html">Home</a><a href="../tools/">Tools</a><a href="../guides/">Guides</a><a href="../books/">Books</a><a href="../index.html#coaching">Coaching</a></div></div></nav>
 <div class="sub-overlay" id="subOverlay">
  <div class="sub-modal" style="position:relative;">
- <button data-modal-close="1" onclick="if(window.__MOS_GATE__ && (window.__MOS_GATE__().active || (window.__trialState && window.__trialState().active))){ document.getElementById('subOverlay').style.display='none'; } else { if(window.mosToast) window.mosToast('Active subscription or trial required.', 'warning'); }" style="position:absolute; top:12px; right:14px; background:none; border:none; color:rgba(250,250,248,0.5); font-size:1.2rem; cursor:pointer; line-height:1;" title="Close"><svg class="mos-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+ <button data-modal-close="1" onclick="if(window.__MOS_GATE__ && (window.__MOS_GATE__().active || (window.__trialState && window.__trialState().active))){ document.getElementById('subOverlay').style.display='none'; } else { if(window.mosToast) window.mosToast('Active subscription or trial required.', 'warning'); }" style="position:absolute; top:12px; right:14px; background:none; border:none; color:rgba(250,250,248,0.65); font-size:1.2rem; cursor:pointer; line-height:1;" title="Close"><svg class="mos-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
  <div class="lock-icon">&#127881;</div>
  <h2>1-Month Free Trial</h2>
  <div class="sub-price" style="color:#4CAF50;">Free All-Access Pass Active</div>
@@ -1605,7 +1605,7 @@ window.alert = function(msg) { window.mosToast(msg, 'info'); };
  <li>EN/AR bilingual interface</li>
  <li>Exportable PDF programs with full details</li>
  </ul>
- <button onclick="document.getElementById('subOverlay').style.display='none'" class="sub-btn" style="background:var(--accent); color:#0E1C22; font-weight:700; cursor:pointer;">Start 1-Month Free Trial &rarr;</button>
+ <button onclick="document.getElementById('subOverlay').style.display='none'" class="sub-btn" style="background:var(--accent); color:#08090C; font-weight:700; cursor:pointer;">Start 1-Month Free Trial &rarr;</button>
  <div class="sub-divider" data-i18n="sub_enter_code">Enter your access code below to unlock</div>
  <div id="authStep2">
  <div class="sub-code-row">
@@ -1625,7 +1625,7 @@ window.alert = function(msg) { window.mosToast(msg, 'info'); };
    <label for="staySignedInTool" style="cursor:pointer; margin:0; text-transform:none; font-weight:400; font-size:0.75rem; color:inherit;">Stay signed in</label>
  </div>
  <div class="sub-error" id="authStep1Error" style="display:none">Google sign-in failed. Please try again.</div>
- <div style="text-align:center;margin-top:6px"><a href="#" id="subSignOut" style="display:none;font-size:.5rem;color:rgba(250,250,248,.3)" data-i18n="sub_auth_switch">Not you? Switch account</a></div>
+ <div style="text-align:center;margin-top:6px"><a href="#" id="subSignOut" style="display:none;font-size:.5rem;color:rgba(250,250,248,0.65)" data-i18n="sub_auth_switch">Not you? Switch account</a></div>
  </div>
  </div>
 </div>
@@ -1724,7 +1724,7 @@ window.alert = function(msg) { window.mosToast(msg, 'info'); };
  <div class="card" id="onboardingFormCard">
  <div class="section-header"><span data-i18n="welcome">Welcome</span> <span class="section-sub" data-i18n="welcome_sub">— set up your profile</span></div>
 
- <p style="font-size:.6rem;color:rgba(250,250,248,.22);margin-bottom:10px;line-height:1.3" data-i18n="muscle_priorities_sub">Tell us about yourself and your goals. We'll calculate target volume for each muscle group and recommend a split.</p>
+ <p style="font-size:.6rem;color:rgba(250,250,248,0.65);margin-bottom:10px;line-height:1.3" data-i18n="muscle_priorities_sub">Tell us about yourself and your goals. We'll calculate target volume for each muscle group and recommend a split.</p>
 
  <div class="express-quickstart-banner">
  <div>
@@ -1768,7 +1768,7 @@ window.alert = function(msg) { window.mosToast(msg, 'info'); };
  <div class="form-row" id="bodyCompRow">
  <div class="form-group"><label data-i18n="weight_label">Bodyweight (kg)</label>
  <input type="number" id="userWeight" value="75" placeholder="75" min="30" max="300" step="0.5" style="width:100%;padding:6px 8px;background:rgba(8, 9, 12,.5);border:1px solid rgba(250,250,248,.08);border-radius:6px;color:#FAFAF8;font-size:.55rem"></div>
- <div class="form-group"><label data-i18n="height_label">Height (cm) <span style="color:rgba(250,250,248,.3);font-size:.5rem">(optional)</span></label>
+ <div class="form-group"><label data-i18n="height_label">Height (cm) <span style="color:rgba(250,250,248,0.65);font-size:.5rem">(optional)</span></label>
  <input type="number" id="userHeight" value="175" placeholder="175" min="100" max="250" step="1" style="width:100%;padding:6px 8px;background:rgba(8, 9, 12,.5);border:1px solid rgba(250,250,248,.08);border-radius:6px;color:#FAFAF8;font-size:.55rem"></div>
  </div>
  <div class="form-row">
@@ -1798,17 +1798,17 @@ window.alert = function(msg) { window.mosToast(msg, 'info'); };
  </div>
  <div id="cycleSection" style="display:none">
  <div class="section-header" data-i18n="cycle_title">Menstrual Cycle</div>
- <p style="font-size:.55rem;color:rgba(250,250,248,.2);margin-bottom:6px;line-height:1.3" data-i18n="cycle_sub">Tell us where you are in your cycle and we'll tune weekly volume, RPE and recovery notes. Optional — you can skip for a balanced program.</p>
+ <p style="font-size:.55rem;color:rgba(250,250,248,0.65);margin-bottom:6px;line-height:1.3" data-i18n="cycle_sub">Tell us where you are in your cycle and we'll tune weekly volume, RPE and recovery notes. Optional — you can skip for a balanced program.</p>
  <div class="form-row">
  <div class="form-group"><label data-i18n="cycle_last_label">First day of your last period</label><input type="date" id="cycleLastDate" style="width:100%;padding:6px 8px;background:rgba(8, 9, 12,.5);border:1px solid rgba(250,250,248,.08);border-radius:6px;color:#FAFAF8;font-size:.55rem;color-scheme:dark"></div>
  <div class="form-group"><label data-i18n="cycle_phase_label">Current Phase</label>
  <select id="cyclePhaseSel"><option value="auto" data-i18n="cycle_auto">Auto (from dates)</option><option value="menstrual" data-i18n="cyc_menstrual">Menstruation (days 1–5)</option><option value="follicular" data-i18n="cyc_follicular">Follicular (days 6–13)</option><option value="ovulation" data-i18n="cyc_ovulation">Ovulation (~day 14)</option><option value="luteal" data-i18n="cyc_luteal">Luteal (days 15–28)</option><option value="skip" data-i18n="cycle_skip">Skip — balanced program</option></select></div>
  </div>
- <div id="cyclePhaseInfo" style="font-size:.55rem;color:rgba(250,250,248,.4);margin-top:4px;line-height:1.4"></div>
+ <div id="cyclePhaseInfo" style="font-size:.55rem;color:rgba(250,250,248,0.65);margin-top:4px;line-height:1.4"></div>
  </div>
  <div id="musclePrioSection">
- <div class="section-header"><span data-i18n="muscle_priorities">Muscle Priorities</span> <span style="font-size:.55rem;color:rgba(250,250,248,.3);font-weight:400">(Optional)</span></div>
- <p style="font-size:.55rem;color:rgba(250,250,248,.2);margin-bottom:6px;line-height:1.2">Select which muscles to <strong style="color:#E2E8F0">focus</strong> (full volume) vs <strong style="color:rgba(250,250,248,.35)">maintain</strong> (~half volume). <br/><em>If you skip this, all muscles will receive balanced (standard) volume.</em></p>
+ <div class="section-header"><span data-i18n="muscle_priorities">Muscle Priorities</span> <span style="font-size:.55rem;color:rgba(250,250,248,0.65);font-weight:400">(Optional)</span></div>
+ <p style="font-size:.55rem;color:rgba(250,250,248,0.65);margin-bottom:6px;line-height:1.2">Select which muscles to <strong style="color:#E2E8F0">focus</strong> (full volume) vs <strong style="color:rgba(250,250,248,0.65)">maintain</strong> (~half volume). <br/><em>If you skip this, all muscles will receive balanced (standard) volume.</em></p>
  <div class="priority-grid" id="priorityGrid"></div>
  </div>
 
@@ -1824,8 +1824,8 @@ window.alert = function(msg) { window.mosToast(msg, 'info'); };
 
  <!-- Powerlifting extras (shown when goal=strength) -->
  <div class="strength-extras" id="strengthExtras">
- <div class="section-header"><span data-i18n="pl_profile">Powerlifting Profile</span> <span style="font-size:.55rem;color:rgba(250,250,248,.3);font-weight:400">(Optional)</span></div>
- <p style="font-size:.55rem;color:rgba(250,250,248,.2);margin-bottom:6px;line-height:1.2" data-i18n="pl_sub">We'll design a periodized program based on your current maxes, weak points, and fatigue profile. Leave blank if unsure.</p>
+ <div class="section-header"><span data-i18n="pl_profile">Powerlifting Profile</span> <span style="font-size:.55rem;color:rgba(250,250,248,0.65);font-weight:400">(Optional)</span></div>
+ <p style="font-size:.55rem;color:rgba(250,250,248,0.65);margin-bottom:6px;line-height:1.2" data-i18n="pl_sub">We'll design a periodized program based on your current maxes, weak points, and fatigue profile. Leave blank if unsure.</p>
  <div class="rm-row">
  <div class="rm-input"><label data-i18n="squat_rm">Squat 1RM (kg)</label><input type="number" id="plSquat" step="0.5" placeholder="e.g. 140"></div>
  <div class="rm-input"><label data-i18n="bench_rm">Bench 1RM (kg)</label><input type="number" id="plBench" step="0.5" placeholder="e.g. 100"></div>
@@ -1835,7 +1835,7 @@ window.alert = function(msg) { window.mosToast(msg, 'info'); };
  <div class="form-group"><label data-i18n="bw">Bodyweight (kg)</label><input type="number" id="plBW" step="0.5" placeholder="e.g. 80"></div>
  <div class="form-group"><label data-i18n="yrs_pl">Years Powerlifting</label><select id="plYears"><option value="novice" data-i18n="novice">&lt;1 yr</option><option value="intermediate" selected data-i18n="intermediate">1–3 yr</option><option value="advanced" data-i18n="advanced">3+ yr</option></select></div>
  </div>
- <div class="form-group"><label data-i18n="weak_pts">Weak Points</label><p style="font-size:.5rem;color:rgba(250,250,248,.15);margin-bottom:4px" data-i18n="weak_sub">Select your sticking points (affects accessory selection).</p>
+ <div class="form-group"><label data-i18n="weak_pts">Weak Points</label><p style="font-size:.5rem;color:rgba(250,250,248,0.65);margin-bottom:4px" data-i18n="weak_sub">Select your sticking points (affects accessory selection).</p>
  <div class="weak-grid" id="weakGrid"></div>
  </div>
  <div class="form-row">
@@ -1851,13 +1851,13 @@ window.alert = function(msg) { window.mosToast(msg, 'info'); };
  </div>
  <div class="ex-sel-panel" id="prioPanel">
  <div class="section-header" data-i18n="prio_title">Priority Muscles &amp; Frequency</div>
- <p style="font-size:.55rem;color:rgba(250,250,248,.3);margin-bottom:6px;line-height:1.3" data-i18n="prio_sub">Pick 1–2 muscles to prioritize. They get higher weekly frequency (3–4x) and a small volume bump (+1 set/week).</p>
+ <p style="font-size:.55rem;color:rgba(250,250,248,0.65);margin-bottom:6px;line-height:1.3" data-i18n="prio_sub">Pick 1–2 muscles to prioritize. They get higher weekly frequency (3–4x) and a small volume bump (+1 set/week).</p>
  <div class="prio-grid" id="prioGrid"></div>
  <div id="prioCap" style="display:none;color:#E2E8F0;font-size:.55rem;margin:4px 0"></div>
  <div id="prioNeed" style="display:none;color:#E2E8F0;font-size:.6rem;margin:6px 0;font-weight:500"></div>
- <p style="font-size:.5rem;color:rgba(250,250,248,.25);margin:4px 0 8px" data-i18n="prio_bump">Priority muscles get +1 set/week on top of your volume target.</p>
+ <p style="font-size:.5rem;color:rgba(250,250,248,0.65);margin:4px 0 8px" data-i18n="prio_bump">Priority muscles get +1 set/week on top of your volume target.</p>
  <div class="btn-group">
- <button class="btn-primary" id="prioBackBtn" style="background:transparent;border:1.5px solid rgba(250,250,248,.08);color:rgba(250,250,248,.35);font-size:.7rem" data-i18n="back">← Back</button>
+ <button class="btn-primary" id="prioBackBtn" style="background:transparent;border:1.5px solid rgba(250,250,248,.08);color:rgba(250,250,248,0.65);font-size:.7rem" data-i18n="back">← Back</button>
  <button class="btn-primary" id="prioContBtn" data-i18n="prio_cont">Save &amp; Continue</button>
  </div>
  </div>
@@ -1868,7 +1868,7 @@ window.alert = function(msg) { window.mosToast(msg, 'info'); };
  <div class="step-content" id="step2">
  <div class="card">
  <div class="section-header" data-i18n="vol_targets">Volume Targets</div>
- <p style="font-size:.55rem;color:rgba(250,250,248,.4);margin-bottom:10px;line-height:1.4;background:rgba(226,232,240,.08);border-left:2px solid #E2E8F0;padding:6px 8px;">
+ <p style="font-size:.55rem;color:rgba(250,250,248,0.65);margin-bottom:10px;line-height:1.4;background:rgba(226,232,240,.08);border-left:2px solid #E2E8F0;padding:6px 8px;">
  <strong>Coach's Tip:</strong> This is your weekly set volume per muscle (MEV to MRV). 
  If you click a bar to modify it, remember that increasing volume on one muscle adds systemic fatigue. 
  Consider lowering volume on another muscle to balance your recovery!
@@ -1881,13 +1881,13 @@ window.alert = function(msg) { window.mosToast(msg, 'info'); };
   </div>
 
  <div class="section-header" data-i18n="split_pref">Select Your Split</div>
- <p style="font-size:.55rem;color:rgba(250,250,248,.2);margin-bottom:8px;line-height:1.2">Based on <strong id="dowDisplay">4 days/week</strong>.</p>
+ <p style="font-size:.55rem;color:rgba(250,250,248,0.65);margin-bottom:8px;line-height:1.2">Based on <strong id="dowDisplay">4 days/week</strong>.</p>
  <div id="splitWhy"></div>
  <div class="split-grid" id="splitGrid"></div>
  <div id="splitConflict" style="display:none"></div>
 
  <div class="section-header" data-i18n="sess_len">Session Length</div>
- <p style="font-size:.55rem;color:rgba(250,250,248,.2);margin-bottom:8px;line-height:1.2">45 min: capped 4 exercises + supersets suggested · 90 min: one optional exercise per day (not counted in compliance).</p>
+ <p style="font-size:.55rem;color:rgba(250,250,248,0.65);margin-bottom:8px;line-height:1.2">45 min: capped 4 exercises + supersets suggested · 90 min: one optional exercise per day (not counted in compliance).</p>
  <div class="sess-len-grid" id="sessLenGrid">
  <button class="sess-len-chip" data-len="45"><strong>45</strong> <span data-i18n="sess_45">min</span></button>
  <button class="sess-len-chip selected" data-len="60"><strong>60</strong> <span data-i18n="sess_60">min</span></button>
@@ -1940,7 +1940,7 @@ window.alert = function(msg) { window.mosToast(msg, 'info'); };
  </div>
  <div id="exSelContent"></div>
  <div class="btn-group">
- <button class="btn-primary" id="backToSplitBtn2" style="background:transparent;border:1.5px solid rgba(250,250,248,.08);color:rgba(250,250,248,.35);font-size:.65rem" data-i18n="back">← Back to Splits</button>
+ <button class="btn-primary" id="backToSplitBtn2" style="background:transparent;border:1.5px solid rgba(250,250,248,.08);color:rgba(250,250,248,0.65);font-size:.65rem" data-i18n="back">← Back to Splits</button>
  <button class="btn-primary" id="confirmExBtn" data-i18n="confirm_gen">Confirm &amp; Generate Program</button>
  </div>
  </div>
@@ -1948,13 +1948,13 @@ window.alert = function(msg) { window.mosToast(msg, 'info'); };
  <div class="section-header" data-i18n="vr_title">Weekly Volume Plan</div>
  <div id="volReviewContent"></div>
  <div class="btn-group">
- <button class="btn-primary" id="backToExBtn2" style="background:transparent;border:1.5px solid rgba(250,250,248,.08);color:rgba(250,250,248,.35);font-size:.7rem" data-i18n="vr_back">← Back to Exercises</button>
+ <button class="btn-primary" id="backToExBtn2" style="background:transparent;border:1.5px solid rgba(250,250,248,.08);color:rgba(250,250,248,0.65);font-size:.7rem" data-i18n="vr_back">← Back to Exercises</button>
  <button class="btn-primary" id="lockInBtn" data-i18n="vr_lock">Lock In &amp; Generate Program</button>
  </div>
  </div>
  <div class="ex-sel-panel" id="customSplitPanel">
   <div class="section-header" data-i18n="cs_title">Custom Split Builder</div>
-  <p style="font-size:.55rem;color:rgba(250,250,248,.2);margin-bottom:8px;line-height:1.2" data-i18n="cs_sub">Design your own weekly schedule — pick the muscles trained each day.</p>
+  <p style="font-size:.55rem;color:rgba(250,250,248,0.65);margin-bottom:8px;line-height:1.2" data-i18n="cs_sub">Design your own weekly schedule — pick the muscles trained each day.</p>
 
   <!-- Algorithmic Custom Split Generator -->
   <div class="mos-algo-split-box originkit-spotlight">
@@ -2022,12 +2022,12 @@ window.alert = function(msg) { window.mosToast(msg, 'info'); };
  </div>
  <div id="csWarn" style="display:none"></div>
  <div class="btn-group">
- <button class="btn-primary" id="csCancelBtn" style="background:transparent;border:1.5px solid rgba(250,250,248,.08);color:rgba(250,250,248,.35);font-size:.65rem" data-i18n="back">Back</button>
+ <button class="btn-primary" id="csCancelBtn" style="background:transparent;border:1.5px solid rgba(250,250,248,.08);color:rgba(250,250,248,0.65);font-size:.65rem" data-i18n="back">Back</button>
  <button class="btn-primary" id="csUseBtn" data-i18n="cs_use">Use This Split</button>
  </div>
  </div>
  <div class="btn-group" id="splitBtnGroup">
- <button class="btn-primary" id="backToSetupBtn" style="background:transparent;border:1.5px solid rgba(250,250,248,.08);color:rgba(250,250,248,.35);font-size:.75rem" data-i18n="back_to_setup">Back</button>
+ <button class="btn-primary" id="backToSetupBtn" style="background:transparent;border:1.5px solid rgba(250,250,248,.08);color:rgba(250,250,248,0.65);font-size:.75rem" data-i18n="back_to_setup">Back</button>
  <button class="btn-primary" id="genProgBtn" data-i18n="gen_cta">Generate My Program</button>
  </div>
  <div style="text-align:center;margin-top:8px"><span class="ce-link" onclick="showCeModal()" data-i18n="ce_add_custom">+ Custom Exercise</span></div>
@@ -2047,7 +2047,7 @@ window.alert = function(msg) { window.mosToast(msg, 'info'); };
  </div>
  <div id="progOutput"></div>
  <div class="btn-group">
- <button class="btn-primary" id="backToSplitBtn" style="background:transparent;border:1.5px solid rgba(250,250,248,.08);color:rgba(250,250,248,.35);font-size:.75rem" data-i18n="back_to_split">Back</button>
+ <button class="btn-primary" id="backToSplitBtn" style="background:transparent;border:1.5px solid rgba(250,250,248,.08);color:rgba(250,250,248,0.65);font-size:.75rem" data-i18n="back_to_split">Back</button>
  <button class="btn-primary" id="shareProgBtn" style="background:rgba(33,150,243,.06);border:1px solid rgba(33,150,243,.15);color:#2196F3;font-size:.75rem;flex:.7" data-i18n="share_program"> Share Program</button>
  <button class="btn-primary" id="saveProgBtn" data-i18n="save_start">Save &amp; Start Training</button>
  </div>
@@ -2058,7 +2058,7 @@ window.alert = function(msg) { window.mosToast(msg, 'info'); };
  <div class="step-content" id="step35">
  <div class="card">
  <div class="section-header" data-i18n="generate_meso">Mesocycle Auto-Planner</div>
- <p style="font-size:.6rem;color:rgba(250,250,248,.22);margin-bottom:8px;line-height:1.3">Configure your training block. The engine will ramp volume and RPE weekly, auto-progress loads based on your logged performance, and schedule a deload at the end.</p>
+ <p style="font-size:.6rem;color:rgba(250,250,248,0.65);margin-bottom:8px;line-height:1.3">Configure your training block. The engine will ramp volume and RPE weekly, auto-progress loads based on your logged performance, and schedule a deload at the end.</p>
  <div id="mesoCfgProgram" class="recap-box" style="margin-bottom:8px"></div>
  <div class="form-row">
   <div class="form-group"><label data-i18n="goal_label">Mesocycle Type</label>
@@ -2097,25 +2097,25 @@ window.alert = function(msg) { window.mosToast(msg, 'info'); };
           <div style="font-size:0.55rem; color:var(--mos-text-muted);">Linear Overload Ramp</div>
         </div>
       </div>
-      <p style="font-size:0.55rem; color:rgba(250,250,248,0.4); line-height:1.3; margin-top:4px;">
+      <p style="font-size:0.55rem; color:rgba(250,250,248,0.65); line-height:1.3; margin-top:4px;">
         Your selected lift will follow a dedicated linear intensity progression (75% → 95% 1RM) with stepped-down reps and climbing RPE, while your other lifts remain on steady technique maintenance volume.
       </p>
     </div>
   </div>
 
   <div id="mesoPreview" style="background:rgba(8, 9, 12,.25);border-radius:8px;padding:10px;margin:8px 0">
- <p style="font-size:.55rem;color:rgba(250,250,248,.12);padding:8px;text-align:center" data-i18n="no_data">Configure above and click Generate.</p>
+ <p style="font-size:.55rem;color:rgba(250,250,248,0.65);padding:8px;text-align:center" data-i18n="no_data">Configure above and click Generate.</p>
  </div>
  <div class="btn-group">
- <button class="btn-primary" id="mesoBackBtn" style="background:transparent;border:1.5px solid rgba(250,250,248,.08);color:rgba(250,250,248,.35);font-size:.7rem" data-i18n="back">← Back</button>
+ <button class="btn-primary" id="mesoBackBtn" style="background:transparent;border:1.5px solid rgba(250,250,248,.08);color:rgba(250,250,248,0.65);font-size:.7rem" data-i18n="back">← Back</button>
  <button class="btn-primary" id="genMesoBtn" data-i18n="generate_meso">Generate Mesocycle</button>
  <button class="btn-primary" id="startTrainingBtn" style="font-size:.7rem" data-i18n="start_training">Start Training</button>
  </div>
  <div class="btn-group" style="margin-top:6px;justify-content:center">
  <button class="btn-primary" id="saveProfileBtn" style="background:rgba(76,175,80,.06);border:1px solid rgba(76,175,80,.12);color:#4CAF50;font-size:.65rem;padding:6px 16px" data-i18n="save_profile">Save Profile</button>
- <span id="profileStatus" style="font-size:.5rem;color:rgba(250,250,248,.15);align-self:center"></span>
+ <span id="profileStatus" style="font-size:.5rem;color:rgba(250,250,248,0.65);align-self:center"></span>
  </div>
- <p id="mesoAdvice" style="font-size:.5rem;color:rgba(250,250,248,.12);text-align:center;margin-top:6px">Tip: 8-week hypertrophy blocks work best for intermediates. Adjust if competing.</p>
+ <p id="mesoAdvice" style="font-size:.5rem;color:rgba(250,250,248,0.65);text-align:center;margin-top:6px">Tip: 8-week hypertrophy blocks work best for intermediates. Adjust if competing.</p>
  </div>
  </div>
 
@@ -2202,25 +2202,25 @@ window.alert = function(msg) { window.mosToast(msg, 'info'); };
  <div class="summary-card"><div class="summary-val" id="sumExDone">0</div><div class="summary-lbl" data-i18n="exercises">Exercises</div></div>
  </div>
 
- <div id="dashEmpty" style="display:none;text-align:center;padding:20px;font-size:.7rem;color:rgba(250,250,248,.2)" data-i18n="dash_empty">This day is empty — pick another day or build your program, then log your first set.</div>
+ <div id="dashEmpty" style="display:none;text-align:center;padding:20px;font-size:.7rem;color:rgba(250,250,248,0.65)" data-i18n="dash_empty">This day is empty — pick another day or build your program, then log your first set.</div>
 
  <div id="acwrDash" class="acwr-bar" style="display:none;border:1px solid rgba(250,250,248,.05)"></div>
 
  <div id="combinedLoadDash" style="display:none;margin-bottom:12px;border:1px solid rgba(250,250,248,.05);border-radius:8px;padding:8px 10px;background:rgba(250,250,248,.01)">
  <div class="section-header" style="margin-bottom:4px"><span data-i18n="cl_title">Combined Load</span> <span class="section-sub">— lifting + non-lifting</span></div>
- <div id="combinedLoadContent" style="font-size:.55rem;color:rgba(250,250,248,.2);line-height:1.5"></div>
+ <div id="combinedLoadContent" style="font-size:.55rem;color:rgba(250,250,248,0.65);line-height:1.5"></div>
  </div>
 
  <div id="autoAdjustCard" class="auto-adjust-card" style="display:none;margin-bottom:12px;border:1px solid rgba(226,232,240,.08);border-radius:8px;padding:8px 10px;background:rgba(226,232,240,.01)">
  <div class="section-header" style="margin-bottom:4px" data-i18n="track_progress">Auto Adjustments <span class="section-sub">— next session</span></div>
- <div id="autoAdjustContent" style="font-size:.5rem;color:rgba(250,250,248,.2)"></div>
+ <div id="autoAdjustContent" style="font-size:.5rem;color:rgba(250,250,248,0.65)"></div>
  </div>
 
  <div class="cardio-section">
  <div class="cardio-toggle" id="cardioToggle">
  <span class="ci-icon"><svg class="mos-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M8 13l-5-5a3 3 0 0 1 5-3 3 3 0 0 1 5 3z" fill="currentColor"/></svg></span>
  <span data-i18n="log_cardio">Log Cardio Session</span>
- <span id="cardioTodayBadge" style="margin-left:auto;font-size:.5rem;color:rgba(250,250,248,.15)"></span>
+ <span id="cardioTodayBadge" style="margin-left:auto;font-size:.5rem;color:rgba(250,250,248,0.65)"></span>
  </div>
  <div class="cardio-form" id="cardioForm">
  <div class="cf-row">
@@ -2240,7 +2240,7 @@ window.alert = function(msg) { window.mosToast(msg, 'info'); };
  <div class="cardio-toggle" id="nlToggle">
  <span class="ci-icon"></span>
  <span data-i18n="nl_toggle">Log Non-Lifting Session</span>
- <span id="nlTodayBadge" style="margin-left:auto;font-size:.5rem;color:rgba(250,250,248,.15)"></span>
+ <span id="nlTodayBadge" style="margin-left:auto;font-size:.5rem;color:rgba(250,250,248,0.65)"></span>
  </div>
  <div class="cardio-form" id="nlForm">
  <div class="cf-row">
@@ -2262,10 +2262,10 @@ window.alert = function(msg) { window.mosToast(msg, 'info'); };
  </div>
 
  <div class="meas-section" style="margin-bottom:12px">
- <div class="meas-toggle" id="measToggle" style="display:flex;align-items:center;gap:8px;padding:6px 10px;background:rgba(250,250,248,.01);border-radius:6px;cursor:pointer;font-size:.55rem;color:rgba(250,250,248,.25);transition:background .15s">
+ <div class="meas-toggle" id="measToggle" style="display:flex;align-items:center;gap:8px;padding:6px 10px;background:rgba(250,250,248,.01);border-radius:6px;cursor:pointer;font-size:.55rem;color:rgba(250,250,248,0.65);transition:background .15s">
  <span style="font-size:.7rem"></span>
  <span data-i18n="track_progress">Body Measurements</span>
- <span id="measBadge" style="margin-left:auto;font-size:.45rem;color:rgba(250,250,248,.1)"></span>
+ <span id="measBadge" style="margin-left:auto;font-size:.45rem;color:rgba(250,250,248,0.65)"></span>
  </div>
  <div class="meas-form" id="measForm" style="display:none;padding:8px 10px;background:rgba(250,250,248,.01);border-radius:0 0 6px 6px">
  <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 8px">
@@ -2280,7 +2280,7 @@ window.alert = function(msg) { window.mosToast(msg, 'info'); };
  <div><label>Left Calf (cm)</label><input type="number" id="measLCalf" step="0.5" placeholder="cm"></div>
  <div><label>Right Calf (cm)</label><input type="number" id="measRCalf" step="0.5" placeholder="cm"></div>
  </div>
- <div style="margin-top:6px"><label>Progress Photo (optional, max ~100KB)</label><input type="file" id="measPhotoInput" accept="image/*" style="font-size:.5rem;color:rgba(250,250,248,.25)"></div>
+ <div style="margin-top:6px"><label>Progress Photo (optional, max ~100KB)</label><input type="file" id="measPhotoInput" accept="image/*" style="font-size:.5rem;color:rgba(250,250,248,0.65)"></div>
  <div class="btn-group" style="margin-top:6px">
  <button class="btn-primary" id="saveMeasBtn" style="font-size:.55rem;padding:6px 0;background:rgba(76,175,80,.06);border:1px solid rgba(76,175,80,.12);color:#4CAF50" data-i18n="save_meas">Save Measurements</button>
  <button class="btn-secondary" id="cancelMeasBtn" style="font-size:.5rem;padding:4px 8px" data-i18n="cancel">Cancel</button>
@@ -2296,7 +2296,7 @@ window.alert = function(msg) { window.mosToast(msg, 'info'); };
  <div id="perDetail" class="per-detail" style="display:none"></div>
 
  <div class="btn-group">
- <button class="btn-primary" id="changeSplitBtn" style="background:transparent;border:1.5px solid rgba(250,250,248,.08);color:rgba(250,250,248,.35);font-size:.65rem;padding:8px 0;flex:.5" data-i18n="change_split">Change Split</button>
+ <button class="btn-primary" id="changeSplitBtn" style="background:transparent;border:1.5px solid rgba(250,250,248,.08);color:rgba(250,250,248,0.65);font-size:.65rem;padding:8px 0;flex:.5" data-i18n="change_split">Change Split</button>
  <button class="btn-primary" id="savePdfBtn" style="background:rgba(226,232,240,.06);border:1px solid rgba(226,232,240,.15);color:#E2E8F0;font-size:.65rem;padding:8px 0;flex:.5" data-i18n="save_pdf">Save PDF</button>
  <button class="btn-primary" id="exportIcsBtn" style="background:rgba(33,150,243,.06);border:1px solid rgba(33,150,243,.12);color:#2196F3;font-size:.65rem;padding:8px 0;flex:.5" data-i18n="export_cal">Export Calendar</button>
  <button class="btn-primary" id="goToHistBtn" style="font-size:.65rem;padding:8px 0;flex:.5" data-i18n="history">History &amp; Stats</button>
@@ -2318,27 +2318,27 @@ window.alert = function(msg) { window.mosToast(msg, 'info'); };
  </div>
  <div class="card">
  <div class="section-header"><span data-i18n="track_progress">Volume Dashboard</span> <span class="section-sub" id="histWeekLabel"></span></div>
- <p style="font-size:.55rem;color:rgba(250,250,248,.18);margin-bottom:6px;line-height:1.2">Logged sets this week (yellow bar) vs MEV–MAV–MRV (green to red).</p>
+ <p style="font-size:.55rem;color:rgba(250,250,248,0.65);margin-bottom:6px;line-height:1.2">Logged sets this week (yellow bar) vs MEV–MAV–MRV (green to red).</p>
  <div id="histVolBars"></div>
  </div>
  <div class="card">
  <div class="section-header" id="histSessionsHeader"></div>
- <div id="histSessions" style="font-size:.55rem;color:rgba(250,250,248,.35);padding:6px 0;line-height:1.4">—</div>
+ <div id="histSessions" style="font-size:.55rem;color:rgba(250,250,248,0.65);padding:6px 0;line-height:1.4">—</div>
  <div id="histSessionsBars" style="display:flex;align-items:flex-end;gap:3px;height:48px;margin-top:4px"></div>
  </div>
  <div class="card">
  <div class="section-header" data-i18n="track_progress">e1RM Progression <span class="section-sub">— last 8 sessions</span></div>
  <div class="form-group" style="margin-bottom:8px"><label data-i18n="exercises">Select Exercise</label>
  <select id="histExSelect"></select></div>
- <div id="histChart"><p style="font-size:.6rem;color:rgba(250,250,248,.15);padding:20px;text-align:center" data-i18n="no_data">Select an exercise to see e1RM trend.</p></div>
+ <div id="histChart"><p style="font-size:.6rem;color:rgba(250,250,248,0.65);padding:20px;text-align:center" data-i18n="no_data">Select an exercise to see e1RM trend.</p></div>
  </div>
  <div class="card">
  <div class="section-header" data-i18n="pr_table">Personal Records</div>
- <div id="prTable"><p style="font-size:.6rem;color:rgba(250,250,248,.15);padding:10px;text-align:center" data-i18n="no_data">Log some sessions to see PRs.</p></div>
+ <div id="prTable"><p style="font-size:.6rem;color:rgba(250,250,248,0.65);padding:10px;text-align:center" data-i18n="no_data">Log some sessions to see PRs.</p></div>
  </div>
  <div class="card">
  <div class="section-header" data-i18n="deload_hist">Deload History</div>
- <div id="deloadHistory"><p style="font-size:.6rem;color:rgba(250,250,248,.15);padding:10px;text-align:center" data-i18n="no_data">No deload data yet.</p></div>
+ <div id="deloadHistory"><p style="font-size:.6rem;color:rgba(250,250,248,0.65);padding:10px;text-align:center" data-i18n="no_data">No deload data yet.</p></div>
  <button class="btn-primary" id="deloadQuizBtn" style="background:rgba(226,232,240,.06);border:1px solid rgba(226,232,240,.15);color:#E2E8F0;font-size:.65rem;padding:8px 0;margin-top:8px">Take Deload Assessment</button>
  </div>
  <div class="card" id="compWidgetCard" style="display:none">
@@ -2346,51 +2346,51 @@ window.alert = function(msg) { window.mosToast(msg, 'info'); };
  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:6px">
  <div style="text-align:center;background:rgba(250,250,248,.01);border-radius:6px;padding:6px 4px">
  <div id="compScore" style="font-size:.9rem;font-weight:700;font-family:'Archivo',monospace">—</div>
- <div style="font-size:.4rem;text-transform:uppercase;letter-spacing:.5px;color:rgba(250,250,248,.15)" data-i18n="track_progress">Score</div>
+ <div style="font-size:.4rem;text-transform:uppercase;letter-spacing:.5px;color:rgba(250,250,248,0.65)" data-i18n="track_progress">Score</div>
  </div>
  <div style="text-align:center;background:rgba(250,250,248,.01);border-radius:6px;padding:6px 4px">
  <div id="compGrade" style="font-size:.9rem;font-weight:700;font-family:'Archivo',monospace">—</div>
- <div style="font-size:.4rem;text-transform:uppercase;letter-spacing:.5px;color:rgba(250,250,248,.15)">Grade</div>
+ <div style="font-size:.4rem;text-transform:uppercase;letter-spacing:.5px;color:rgba(250,250,248,0.65)">Grade</div>
  </div>
  <div style="text-align:center;background:rgba(250,250,248,.01);border-radius:6px;padding:6px 4px">
  <div id="compLabel" style="font-size:.9rem;font-weight:700">—</div>
- <div style="font-size:.4rem;text-transform:uppercase;letter-spacing:.5px;color:rgba(250,250,248,.15)">Status</div>
+ <div style="font-size:.4rem;text-transform:uppercase;letter-spacing:.5px;color:rgba(250,250,248,0.65)">Status</div>
  </div>
  </div>
  <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:6px">
  <div style="background:rgba(250,250,248,.01);border-radius:4px;padding:4px 6px">
- <span style="font-size:.4rem;text-transform:uppercase;color:rgba(250,250,248,.12)">Current Streak</span>
+ <span style="font-size:.4rem;text-transform:uppercase;color:rgba(250,250,248,0.65)">Current Streak</span>
  <div id="compStreak" style="font-size:.55rem;font-weight:600">—</div>
  </div>
  <div style="background:rgba(250,250,248,.01);border-radius:4px;padding:4px 6px">
- <span style="font-size:.4rem;text-transform:uppercase;color:rgba(250,250,248,.12)">Best Streak</span>
+ <span style="font-size:.4rem;text-transform:uppercase;color:rgba(250,250,248,0.65)">Best Streak</span>
  <div id="compBestStreak" style="font-size:.55rem;font-weight:600">—</div>
  </div>
  </div>
  <div style="background:rgba(250,250,248,.01);border-radius:4px;padding:4px 6px;margin-bottom:4px">
- <span style="font-size:.4rem;text-transform:uppercase;color:rgba(250,250,248,.12)">Adherence (planned/logged)</span>
+ <span style="font-size:.4rem;text-transform:uppercase;color:rgba(250,250,248,0.65)">Adherence (planned/logged)</span>
  <div id="compAdherence" style="font-size:.55rem;font-weight:600">—</div>
  </div>
  <div id="compChart"></div>
  </div>
  <div class="card" id="cardioHistCard" style="display:none">
  <div class="section-header" data-i18n="log_cardio">Cardio Log <span class="section-sub">— weekly summary</span></div>
- <div id="cardioHistContent"><p style="font-size:.6rem;color:rgba(250,250,248,.15);padding:10px;text-align:center" data-i18n="no_data">No cardio logged yet.</p></div>
+ <div id="cardioHistContent"><p style="font-size:.6rem;color:rgba(250,250,248,0.65);padding:10px;text-align:center" data-i18n="no_data">No cardio logged yet.</p></div>
  </div>
  <div class="card" id="trendHistCard" style="display:none">
  <div class="section-header" data-i18n="trend_title">Load &amp; Volume Trend <span class="section-sub">— weekly buckets</span></div>
  <div class="form-group" style="margin-bottom:8px"><label data-i18n="trend_range">Range</label>
  <select id="trendRange"><option value="90">90 days</option><option value="180" selected>180 days</option></select></div>
- <div id="trendContent"><p style="font-size:.6rem;color:rgba(250,250,248,.15);padding:10px;text-align:center" data-i18n="no_data">Log some sessions to see trends.</p></div>
+ <div id="trendContent"><p style="font-size:.6rem;color:rgba(250,250,248,0.65);padding:10px;text-align:center" data-i18n="no_data">Log some sessions to see trends.</p></div>
  </div>
  <div class="card" id="mesoHistCard" style="display:none">
  <div class="section-header" data-i18n="generate_meso">Mesocycle History <span class="section-sub">— completed blocks</span></div>
- <div id="mesoHistContent"><p style="font-size:.6rem;color:rgba(250,250,248,.15);padding:10px;text-align:center" data-i18n="no_data">No completed mesocycles yet.</p></div>
- <div id="acwrHist" style="margin-top:8px;font-size:.55rem;color:rgba(250,250,248,.2)"></div>
+ <div id="mesoHistContent"><p style="font-size:.6rem;color:rgba(250,250,248,0.65);padding:10px;text-align:center" data-i18n="no_data">No completed mesocycles yet.</p></div>
+ <div id="acwrHist" style="margin-top:8px;font-size:.55rem;color:rgba(250,250,248,0.65)"></div>
  </div>
  <div class="card" id="fatigueHistCard" style="display:none">
  <div class="section-header" data-i18n="pre_session">Fatigue Trend <span class="section-sub">— last 7 check-ins</span></div>
- <div id="fatigueTrend"><p style="font-size:.6rem;color:rgba(250,250,248,.15);padding:10px;text-align:center" data-i18n="no_data">No fatigue data yet. Check in before training.</p></div>
+ <div id="fatigueTrend"><p style="font-size:.6rem;color:rgba(250,250,248,0.65);padding:10px;text-align:center" data-i18n="no_data">No fatigue data yet. Check in before training.</p></div>
  </div>
  <div class="card" id="measHistCard" style="display:none">
  <div class="section-header" data-i18n="track_progress">Body Measurements <span class="section-sub">— progress tracker</span></div>
@@ -2398,11 +2398,11 @@ window.alert = function(msg) { window.mosToast(msg, 'info'); };
  </div>
  <div class="card" id="rehabHistCard" style="display:none">
  <div class="section-header">Injury &amp; Rehab Log</div>
- <div id="rehabHistContent"><p style="font-size:.6rem;color:rgba(250,250,248,.15);padding:10px;text-align:center" data-i18n="no_data">No injuries tracked. Great work staying healthy!</p></div>
+ <div id="rehabHistContent"><p style="font-size:.6rem;color:rgba(250,250,248,0.65);padding:10px;text-align:center" data-i18n="no_data">No injuries tracked. Great work staying healthy!</p></div>
  <div id="rehabConsultHist" style="display:none;margin-top:6px"></div>
  </div>
  <div class="btn-group">
- <button class="btn-primary" id="backToDashBtn" style="background:transparent;border:1.5px solid rgba(250,250,248,.08);color:rgba(250,250,248,.35);font-size:.75rem" data-i18n="back_to_setup">Back to Training</button>
+ <button class="btn-primary" id="backToDashBtn" style="background:transparent;border:1.5px solid rgba(250,250,248,.08);color:rgba(250,250,248,0.65);font-size:.75rem" data-i18n="back_to_setup">Back to Training</button>
  </div>
  </div>
 
@@ -4815,7 +4815,7 @@ window.alert = function(msg) { window.mosToast(msg, 'info'); };
  var wh='<div style="display:flex;gap:3px;align-items:flex-end;height:30px;padding:2px 0;margin-top:4px">';
  comp.adherence.weeks.slice(-6).forEach(function(w){
  var h=Math.min(w.pct*0.3,30);
- wh+='<div style="flex:1;display:flex;flex-direction:column;align-items:center"><div title="'+w.week+': '+w.pct+'%" style="width:100%;height:'+Math.max(h,3)+'px;background:'+comp.color+';border-radius:2px;opacity:.6"></div><span style="font-size:.35rem;color:rgba(250,250,248,.1);margin-top:1px">'+w.week.slice(-2)+'</span></div>';
+ wh+='<div style="flex:1;display:flex;flex-direction:column;align-items:center"><div title="'+w.week+': '+w.pct+'%" style="width:100%;height:'+Math.max(h,3)+'px;background:'+comp.color+';border-radius:2px;opacity:.6"></div><span style="font-size:.35rem;color:rgba(250,250,248,0.65);margin-top:1px">'+w.week.slice(-2)+'</span></div>';
  });
  wh+='</div>';
  document.getElementById('compChart').innerHTML=wh;
@@ -4933,7 +4933,7 @@ window.alert = function(msg) { window.mosToast(msg, 'info'); };
  html+='<div style="display:flex;flex-direction:column;gap:2px;margin-top:2px">';
  adj.slice(0,5).forEach(function(a){
  var c=a.severity==='warn'?'#f44336':'#F4C93B';
- html+='<div style="display:flex;gap:4px;align-items:flex-start;padding:2px 0;border-bottom:1px solid rgba(250,250,248,.02)"><span style="color:'+c+';font-weight:600;white-space:nowrap;font-size:.45rem">'+a.ex+'</span><span style="color:rgba(250,250,248,.2);font-size:.45rem;line-height:1.2">'+a.msg+'</span></div>';
+ html+='<div style="display:flex;gap:4px;align-items:flex-start;padding:2px 0;border-bottom:1px solid rgba(250,250,248,.02)"><span style="color:'+c+';font-weight:600;white-space:nowrap;font-size:.45rem">'+a.ex+'</span><span style="color:rgba(250,250,248,0.65);font-size:.45rem;line-height:1.2">'+a.msg+'</span></div>';
  });
  html+='</div>';
  content.innerHTML=html;
@@ -5009,7 +5009,7 @@ window.alert = function(msg) { window.mosToast(msg, 'info'); };
  {id:'chest',label:labels.chest,val:last.chest,u:'cm',diff:last.chest&&first.chest?' '+((last.chest-first.chest)>0?'+':'')+(last.chest-first.chest).toFixed(1):''}
  ];
  fields.forEach(function(f){
- html+='<div style="text-align:center;background:rgba(250,250,248,.01);border-radius:6px;padding:4px"><div style="font-size:.65rem;font-weight:600;font-family:Archivo,monospace">'+(f.val||'—')+'<span style="font-size:.4rem;color:rgba(250,250,248,.1)"> '+f.u+'</span></div><div style="font-size:.4rem;text-transform:uppercase;letter-spacing:.5px;color:rgba(250,250,248,.1)">'+f.label+'</div>';
+ html+='<div style="text-align:center;background:rgba(250,250,248,.01);border-radius:6px;padding:4px"><div style="font-size:.65rem;font-weight:600;font-family:Archivo,monospace">'+(f.val||'—')+'<span style="font-size:.4rem;color:rgba(250,250,248,0.65)"> '+f.u+'</span></div><div style="font-size:.4rem;text-transform:uppercase;letter-spacing:.5px;color:rgba(250,250,248,0.65)">'+f.label+'</div>';
  if(f.diff)html+='<div style="font-size:.4rem;color:'+(f.diff.startsWith('+')?'#4CAF50':f.diff.startsWith('-')?'#f44336':'rgba(250,250,248,.15)')+'">'+f.diff+'</div>';
  html+='</div>';
  });
@@ -5020,7 +5020,7 @@ window.alert = function(msg) { window.mosToast(msg, 'info'); };
  var maxW=weightData.reduce(function(m,x){return Math.max(m,x.weight)},0);
  var minW=weightData.reduce(function(m,x){return Math.min(m,x.weight)},0);
  var range=Math.max(maxW-minW,1);
- html+='<div style="font-size:.4rem;text-transform:uppercase;letter-spacing:.5px;color:rgba(250,250,248,.1);margin-bottom:2px">'+_('meas_weight_trend')+'</div>';
+ html+='<div style="font-size:.4rem;text-transform:uppercase;letter-spacing:.5px;color:rgba(250,250,248,0.65);margin-bottom:2px">'+_('meas_weight_trend')+'</div>';
  html+='<div style="display:flex;align-items:flex-end;gap:3px;height:35px;padding:2px 0">';
  weightData.forEach(function(m){
  var h=(m.weight-minW)/range*30;
@@ -5031,11 +5031,11 @@ window.alert = function(msg) { window.mosToast(msg, 'info'); };
  // Photo gallery
  var photos=ms.filter(function(m){return m.photo});
  if(photos.length){
- html+='<div style="font-size:.4rem;text-transform:uppercase;letter-spacing:.5px;color:rgba(250,250,248,.1);margin:4px 0 2px">'+_('meas_progress_photos')+'</div>';
- html+='<div style="font-size:.32rem;color:rgba(250,250,248,.35);margin:2px 0 4px;line-height:1.3;"><svg class="mos-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="7" width="8" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M6 7V5a2 2 0 0 1 4 0v2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg> <em>Biometric Privacy: Please crop or blur your face. Muscle OS does not process facial recognition or biometric templates.</em></div>';
+ html+='<div style="font-size:.4rem;text-transform:uppercase;letter-spacing:.5px;color:rgba(250,250,248,0.65);margin:4px 0 2px">'+_('meas_progress_photos')+'</div>';
+ html+='<div style="font-size:.32rem;color:rgba(250,250,248,0.65);margin:2px 0 4px;line-height:1.3;"><svg class="mos-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="7" width="8" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M6 7V5a2 2 0 0 1 4 0v2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg> <em>Biometric Privacy: Please crop or blur your face. Muscle OS does not process facial recognition or biometric templates.</em></div>';
  html+='<div style="display:flex;gap:4px;overflow-x:auto;padding:2px 0">';
  photos.slice(-5).reverse().forEach(function(m){
- html+='<div style="flex-shrink:0;width:55px;height:65px;border-radius:4px;overflow:hidden;background:rgba(250,250,248,.02);cursor:pointer" onclick="window.open(\''+m.photo+'\')"><img src="'+m.photo+'" alt="Physique check-in progress thumbnail" style="width:100%;height:100%;object-fit:cover"><div style="font-size:.3rem;text-align:center;color:rgba(250,250,248,.1);margin-top:1px">'+m.date.slice(5)+'</div></div>';
+ html+='<div style="flex-shrink:0;width:55px;height:65px;border-radius:4px;overflow:hidden;background:rgba(250,250,248,.02);cursor:pointer" onclick="window.open(\''+m.photo+'\')"><img src="'+m.photo+'" alt="Physique check-in progress thumbnail" style="width:100%;height:100%;object-fit:cover"><div style="font-size:.3rem;text-align:center;color:rgba(250,250,248,0.65);margin-top:1px">'+m.date.slice(5)+'</div></div>';
  });
  html+='</div>';
  }
@@ -5076,9 +5076,9 @@ window.alert = function(msg) { window.mosToast(msg, 'info'); };
  (a.severity==='red'?a.protocol.acute:'🟡 '+_('rehab_inflammation')+'. '+a.protocol.acute)+'</div></div>';
  // Show recovery phase only for yellow
  if(a.severity!=='red')html+='<div class="rehab-phase"><div class="rp-label"> '+_('rehab_recovery')+'</div><div class="rp-text">'+a.protocol.recovery+'</div></div>'+
- '<div class="rehab-ex-list"><span style="font-size:.48rem;color:rgba(250,250,248,.15);margin-right:4px">'+_('rehab_safe')+'</span>'+
+ '<div class="rehab-ex-list"><span style="font-size:.48rem;color:rgba(250,250,248,0.65);margin-right:4px">'+_('rehab_safe')+'</span>'+
  a.protocol.safe.slice(0,5).map(function(e){return'<span class="rel-safe"> '+e+'</span>'}).join('')+'</div>'+
- '<div class="rehab-ex-list"><span style="font-size:.48rem;color:rgba(250,250,248,.15);margin-right:4px">'+_('rehab_avoid')+'</span>'+
+ '<div class="rehab-ex-list"><span style="font-size:.48rem;color:rgba(250,250,248,0.65);margin-right:4px">'+_('rehab_avoid')+'</span>'+
  a.protocol.avoid.slice(0,5).map(function(e){return'<span class="rel-avoid"><svg class="mos-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> '+e+'</span>'}).join('')+'</div>';
  else html+='<div style="font-size:.6rem;color:#f44336;padding:4px 0;font-weight:600"><svg class="mos-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 5l6 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg> '+_('rehab_stop_all')+'</div>';
  html+='</div>';
@@ -5093,7 +5093,7 @@ window.alert = function(msg) { window.mosToast(msg, 'info'); };
  html+='<div class="rehab-card rehab-prehab">'+
  '<div class="rc-header"><span> '+prot.icon+' '+prot.name+'</span><span class="rc-severity warn">'+s.count+'</span></div>'+
  '<div class="rehab-phase"><div class="rp-label"> '+_('stress_prehab_title')+'</div><div class="rp-text">'+_('stress_prehab_desc').replace('{joint}',prot.name).replace('{n}',s.count)+'</div></div>'+
- (prehabExs.length?'<div class="rehab-ex-list"><span style="font-size:.48rem;color:rgba(250,250,248,.15);margin-right:4px">'+_('prehab_lbl')+'</span>'+
+ (prehabExs.length?'<div class="rehab-ex-list"><span style="font-size:.48rem;color:rgba(250,250,248,0.65);margin-right:4px">'+_('prehab_lbl')+'</span>'+
  prehabExs.map(function(e){return'<span class="rel-safe"> '+e+'</span>'}).join('')+'</div>':'')+
  '</div>';
  });
@@ -5319,7 +5319,7 @@ window.alert = function(msg) { window.mosToast(msg, 'info'); };
 
   function renderMesoPreview(mp){
     var el=document.getElementById('mesoPreview');
-    if(!mp){el.innerHTML='<p style="font-size:.55rem;color:rgba(250,250,248,.12);padding:8px;text-align:center">'+_('meso_configure_first')+'</p>';return;}
+    if(!mp){el.innerHTML='<p style="font-size:.55rem;color:rgba(250,250,248,0.65);padding:8px;text-align:center">'+_('meso_configure_first')+'</p>';return;}
     var periodBadge = '';
     if(mp.periodModel === 'linear'){
       var sName = (mp.specLift || 'squat').toUpperCase();
@@ -5331,7 +5331,7 @@ window.alert = function(msg) { window.mosToast(msg, 'info'); };
         '<span><svg class="mos-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="2" width="8" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M4 5.5h8M4 8.5h8M4 11.5h8M8 2v12" stroke="currentColor" stroke-width=".9"/></svg></span> <span><strong>Block Periodization (All 3 Lifts)</strong> · Accumulation → Intensification → Peak → Deload across SBD.</span>' +
       '</div>';
     }
-    var html='<div style="font-size:.55rem;color:rgba(250,250,248,.3);margin-bottom:6px">'+_('meso_vol_rpe_progression')+' — <strong>'+mp.weeks+' '+_('meso_weeks')+'</strong> · '+mp.type+'</div>';
+    var html='<div style="font-size:.55rem;color:rgba(250,250,248,0.65);margin-bottom:6px">'+_('meso_vol_rpe_progression')+' — <strong>'+mp.weeks+' '+_('meso_weeks')+'</strong> · '+mp.type+'</div>';
     html+=periodBadge;
     html+='<div style="display:flex;gap:3px;align-items:flex-end;height:36px;padding:2px 0;margin-top:6px;">';
     mp.days.forEach(function(w,i){
@@ -5340,9 +5340,9 @@ window.alert = function(msg) { window.mosToast(msg, 'info'); };
       var c=w.phase==='deload'?'#FF9800':(w.phase==='peak'||w.phase==='linear_peak')?'#f44336':(w.phase==='intensification'||w.phase==='linear_ramp')?'#2196F3':'#4CAF50';
       var pName = (w.phase==='linear_peak'?'Peak Realization':(w.phase==='linear_ramp'?'Linear Overload':(w.phase==='linear_base'?'Foundation':w.phase)));
       html+='<div style="flex:1;display:flex;flex-direction:column;align-items:center"><div title="Week '+(i+1)+': '+totalSets+' '+_('sets')+' · '+pName+'" style="width:100%;height:'+Math.max(h,4)+'px;background:'+c+';border-radius:2px;opacity:'+(w.phase==='deload'?'.6':'.8')+';position:relative">'+
-      '<span style="position:absolute;bottom:-13px;font-size:.4rem;color:rgba(250,250,248,.15);left:50%;transform:translateX(-50%)">'+(i+1)+'</span></div></div>';
+      '<span style="position:absolute;bottom:-13px;font-size:.4rem;color:rgba(250,250,248,0.65);left:50%;transform:translateX(-50%)">'+(i+1)+'</span></div></div>';
     });
-    html+='</div><div style="display:flex;gap:8px;margin-top:8px;font-size:.45rem;color:rgba(250,250,248,.15);flex-wrap:wrap">'+
+    html+='</div><div style="display:flex;gap:8px;margin-top:8px;font-size:.45rem;color:rgba(250,250,248,0.65);flex-wrap:wrap">'+
     '<span><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#4CAF50;vertical-align:middle;margin-right:2px"></span> '+(mp.periodModel==='linear'?'Linear Base / Acc':_('meso_phase_accumulation'))+'</span>'+
     '<span><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#2196F3;vertical-align:middle;margin-right:2px"></span> '+(mp.periodModel==='linear'?'Linear Overload':_('meso_phase_intensification'))+'</span>'+
     '<span><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#f44336;vertical-align:middle;margin-right:2px"></span> '+(mp.periodModel==='linear'?'Peak Realization':_('meso_phase_peak'))+'</span>'+
@@ -5364,10 +5364,10 @@ window.alert = function(msg) { window.mosToast(msg, 'info'); };
 
  function renderMesoCalendar(){
  var mp=ls(K.MP,null),ma=ls(K.MA,null);
- if(!mp||!ma){document.getElementById('mesoCalContent').innerHTML='<p style="font-size:.55rem;color:rgba(250,250,248,.15);padding:10px;text-align:center">'+_('no_data')+'</p>';return;}
+ if(!mp||!ma){document.getElementById('mesoCalContent').innerHTML='<p style="font-size:.55rem;color:rgba(250,250,248,0.65);padding:10px;text-align:center">'+_('no_data')+'</p>';return;}
  var cw=ma.currentWeek||1,html='<div class="meso-cal-header">'+
  '<span style="color:#E2E8F0;font-family:Archivo,sans-serif;font-weight:600;font-size:.75rem;text-transform:uppercase;letter-spacing:.5px">'+_('generate_meso')+': '+mp.type+'</span>'+
- '<span style="font-size:.55rem;color:rgba(250,250,248,.2)">'+_('day')+' '+cw+' of '+mp.weeks+' · '+mp.days[cw-1].phase+'</span></div>';
+ '<span style="font-size:.55rem;color:rgba(250,250,248,0.65)">'+_('day')+' '+cw+' of '+mp.weeks+' · '+mp.days[cw-1].phase+'</span></div>';
  html+='<div class="meso-week-grid">';
  mp.days.forEach(function(w,i){
  var wkNum=i+1,active=wkNum===cw,done=wkNum<cw;
@@ -5387,7 +5387,7 @@ window.alert = function(msg) { window.mosToast(msg, 'info'); };
  if(cwData){
  html+='<div class="meso-week-detail"><div class="section-header">'+_('day')+' '+cw+' Detail — '+cwData.phase+'</div>';
  cwData.days.forEach(function(d,di){
- if(d.restDay){html+='<div class="meso-day-card" style="border-color:rgba(250,250,248,.08);background:rgba(250,250,248,.02)"><div class="md-title" style="color:rgba(250,250,248,.35)">'+_('day')+' '+(di+1)+': '+d.n+' — '+_('rest_day')+'</div></div>';return;}
+ if(d.restDay){html+='<div class="meso-day-card" style="border-color:rgba(250,250,248,.08);background:rgba(250,250,248,.02)"><div class="md-title" style="color:rgba(250,250,248,0.65)">'+_('day')+' '+(di+1)+': '+d.n+' — '+_('rest_day')+'</div></div>';return;}
  html+='<div class="meso-day-card"><div class="md-title">'+_('day')+' '+(di+1)+': '+d.n+'</div>';
  d.ex.forEach(function(e){
  var specBadge = e.isSpec ? '<span style="display:inline-block;padding:1px 6px;margin-left:4px;border-radius:3px;background:rgba(226,232,240,0.2);border:1px solid #E2E8F0;color:#E2E8F0;font-size:0.48rem;font-weight:700;"><svg class="mos-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M8 2l1.8 3.7L14 6.3l-3 2.9.7 4.1L8 11.2 4.3 13.3l.7-4.1-3-2.9 4.2-.6z" fill="currentColor"/></svg> LINEAR FOCUS</span>' : '';
@@ -5402,7 +5402,7 @@ window.alert = function(msg) { window.mosToast(msg, 'info'); };
  var saved=ls('mos_ex_choices',{});
  var chosen=saved[c.name]||c.name;
  html+='<div class="ex-sel-row">'+
- '<span class="esr-lbl"><span style="color:rgba(250,250,248,.15);font-size:.45rem"><svg class="mos-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M8 1l1 4 4 1-4 1-1 4-1-4-4-1 4-1z" fill="currentColor"/></svg> </span>'+c.name+' <span style="font-size:.42rem;color:rgba(250,250,248,.1)">('+c.t+')</span></span>'+
+ '<span class="esr-lbl"><span style="color:rgba(250,250,248,0.65);font-size:.45rem"><svg class="mos-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M8 1l1 4 4 1-4 1-1 4-1-4-4-1 4-1z" fill="currentColor"/></svg> </span>'+c.name+' <span style="font-size:.42rem;color:rgba(250,250,248,0.65)">('+c.t+')</span></span>'+
  '<button class="ex-sel-chip'+(chosen===c.name?' selected':'')+'" data-ename="'+c.name+'" data-exval="'+c.name+'">'+c.name+'</button></div>';
  });
  });
@@ -5506,7 +5506,7 @@ window.alert = function(msg) { window.mosToast(msg, 'info'); };
  function renderMesoHistory(){
  var mh=ls(K.MH,[]);
  if(!mh.length){
- document.getElementById('mesoHistContent').innerHTML='<p style="font-size:.55rem;color:rgba(250,250,248,.15);padding:8px;text-align:center">'+_('meso_no_completed')+'</p>';
+ document.getElementById('mesoHistContent').innerHTML='<p style="font-size:.55rem;color:rgba(250,250,248,0.65);padding:8px;text-align:center">'+_('meso_no_completed')+'</p>';
  document.getElementById('mesoHistCard').style.display='none';
  return;
  }
@@ -5698,7 +5698,7 @@ window.alert = function(msg) { window.mosToast(msg, 'info'); };
  document.getElementById('quizProgress').innerHTML=QUIZ.map(function(){return'<div class="prog-step done"></div>'}).join('');
  document.getElementById('quizArea').innerHTML=
  '<div style="padding:8px 0;font-size:.7rem;color:#FAFAF8;font-weight:600;margin-bottom:6px">'+_('rec_split_recommended')+': <span style="color:#E2E8F0">'+rec.name+'</span></div>'+
- '<p style="font-size:.6rem;color:rgba(250,250,248,.35);margin-bottom:10px">'+rec.note+'</p>'+
+ '<p style="font-size:.6rem;color:rgba(250,250,248,0.65);margin-bottom:10px">'+rec.note+'</p>'+
  '<div class="recap-box" style="margin-bottom:6px"><div class="rb-title">'+_('quiz_summary')+'</div><strong>'+rec.key+'</strong> · '+
  quizA.days+' days · '+quizA.goal+' · '+quizA.exp+'</div>'+
  '<button class="btn-primary" id="quizReBtn">'+_('retake_quiz')+'</button>';
@@ -5780,7 +5780,7 @@ window.alert = function(msg) { window.mosToast(msg, 'info'); };
  bn.innerHTML='<div style="background:rgba(226,232,240,.05);border:1px solid rgba(226,232,240,.15);border-radius:8px;padding:8px 10px;margin-top:8px;font-size:.6rem;line-height:1.5">'+
  '<div style="font-weight:600;color:#E2E8F0;margin-bottom:2px">'+_('cyc_banner_head')+'</div>'+
  '<div>'+_('cyc_phase')+': <strong>'+lbl+'</strong>'+(day?' \u00b7 '+_('cyc_day')+' '+day+(vi.cycleLen?'/'+vi.cycleLen:''):'')+' \u00b7 '+cycleModText(cm)+'</div>'+
- '<div style="color:rgba(250,250,248,.55);margin-top:2px">'+_(cm.note)+'</div></div>';
+ '<div style="color:rgba(250,250,248,0.65);margin-top:2px">'+_(cm.note)+'</div></div>';
  bn.style.display='block';
  }
  function initCycleUI(){
@@ -6131,7 +6131,7 @@ window.alert = function(msg) { window.mosToast(msg, 'info'); };
  ss(K.VA,alloc);
  var html='';
  html+='<div class="vr-opt-row"><button class="btn-secondary" id="prCreditBtn" style="font-size:.5rem;padding:3px 10px">'+(prCredit?_('vr_pr_on'):_('vr_pr_off'))+'</button></div>';
- html+='<p style="font-size:.5rem;color:rgba(250,250,248,.3);line-height:1.3;margin:4px 0 8px">'+_('vr_sub')+'</p>';
+ html+='<p style="font-size:.5rem;color:rgba(250,250,248,0.65);line-height:1.3;margin:4px 0 8px">'+_('vr_sub')+'</p>';
  if(prCredit)html+='<p style="font-size:.5rem;color:#2196F3;line-height:1.3;margin:2px 0 8px">'+_('vr_pr_desc')+'</p>';
  if(!Object.keys(alloc).length){
  html+='<div class="vr-empty">'+_('vl_none')+'</div>';
@@ -6149,7 +6149,7 @@ window.alert = function(msg) { window.mosToast(msg, 'info'); };
  return(MUSCLE_NAME[sm]||sm)+' +'+Math.round(r.indirect[sm].sets*10)/10;
  }).join(' · ')+'</div>';
  });
- if(prCredit)html+='<p style="font-size:.45rem;color:rgba(250,250,248,.25);margin-top:6px">'+_('vl_direct_only')+' '+_('vr_indirect_note')+'</p>';
+ if(prCredit)html+='<p style="font-size:.45rem;color:rgba(250,250,248,0.65);margin-top:6px">'+_('vl_direct_only')+' '+_('vr_indirect_note')+'</p>';
  }
  // Day-level time estimate (layer 3 · 2a) — mirrors generateProgram's final set math
  var estSplit=SPLITS[splitKey]||(ls(K.SP,null)&&SPLITS[ls(K.SP,null).key]);
@@ -6428,7 +6428,7 @@ window.alert = function(msg) { window.mosToast(msg, 'info'); };
  var html='';
  MUSCLES.forEach(function(m){
  var t=targets[m.id]||{mev:4,mav:8,mrv:12,rec:6};var mx=Math.max(t.mrv,1);
- html+='<div class="vol-row"><span class="vol-label">'+m.name+'</span><div class="vol-bar-wrap"><div class="vol-bar-mev" style="width:'+(t.mev/mx*100)+'%"></div><div class="vol-bar-mav" style="left:'+(t.mev/mx*100)+'%;width:'+((t.mav-t.mev)/mx*100)+'%"></div><div class="vol-bar-mrv" style="left:'+(t.mrv/mx*100)+'%"></div></div><div class="vol-num"><span class="vol-rec">'+t.rec+'</span><span style="font-size:.45rem;color:rgba(250,250,248,.12)">'+t.mev+'-'+t.mav+'</span><div class="vol-adjust"><button class="vol-minus" data-muscle="'+m.id+'">–</button><button class="vol-plus" data-muscle="'+m.id+'">+</button></div></div></div>';
+ html+='<div class="vol-row"><span class="vol-label">'+m.name+'</span><div class="vol-bar-wrap"><div class="vol-bar-mev" style="width:'+(t.mev/mx*100)+'%"></div><div class="vol-bar-mav" style="left:'+(t.mev/mx*100)+'%;width:'+((t.mav-t.mev)/mx*100)+'%"></div><div class="vol-bar-mrv" style="left:'+(t.mrv/mx*100)+'%"></div></div><div class="vol-num"><span class="vol-rec">'+t.rec+'</span><span style="font-size:.45rem;color:rgba(250,250,248,0.65)">'+t.mev+'-'+t.mav+'</span><div class="vol-adjust"><button class="vol-minus" data-muscle="'+m.id+'">–</button><button class="vol-plus" data-muscle="'+m.id+'">+</button></div></div></div>';
  });
  document.getElementById('volBars').innerHTML=html;
 
@@ -7177,11 +7177,11 @@ window.alert = function(msg) { window.mosToast(msg, 'info'); };
  var rehabInfo=rehabSummary(pf);
  if(rehabInfo) html+='<div class="rehab-card rehab-'+(rehabInfo.hasRed?'red':'yellow')+'" style="margin-bottom:8px;font-size:.6rem">'+
  '<div class="rc-header"> '+_('rehab_inj_safe')+'</div>'+
- '<div style="color:rgba(250,250,248,.5);line-height:1.2">'+rehabInfo.areas.map(function(a){return a.icon+' '+a.name+' ('+a.severity+')'}).join(', ')+
+ '<div style="color:rgba(250,250,248,0.65);line-height:1.2">'+rehabInfo.areas.map(function(a){return a.icon+' '+a.name+' ('+a.severity+')'}).join(', ')+
  '. '+_('rehab_ex_green')+' <span class="rel-safe">green</span> '+_('rehab_ex_risk')+
  ' <a href="https://wa.me/201040796017" target="_blank" style="color:#E2E8F0">'+_('rehab_book_short')+'</a></div></div>';
  if(!muscleScreens.length){
- html += '<p style="text-align:center;padding:20px;color:rgba(250,250,248,.3);">' + _('no_data') + '</p>';
+ html += '<p style="text-align:center;padding:20px;color:rgba(250,250,248,0.65);">' + _('no_data') + '</p>';
  document.getElementById('exSelContent').innerHTML = html;
  return;
  }
@@ -7428,7 +7428,7 @@ window.alert = function(msg) { window.mosToast(msg, 'info'); };
  if(day.ssSuggested)html+='<div style="font-size:.5rem;color:#E2E8F0;margin-bottom:4px"> '+_('sess_suggest_ss')+'</div>';
  day.ex.forEach(function(ex){
  var rest=ex.rl<=6?_('gen_rest_2_3'):ex.rl<=10?_('gen_rest_90_120'):_('gen_rest_60_90');
- html+='<div style="display:flex;gap:8px;padding:3px 0;font-size:.62rem;border-bottom:1px solid rgba(250,250,248,.02)"><span style="flex:2;color:#FAFAF8;font-weight:500">'+exLinkHtml(ex.n)+(ex.optional?' <span class="opt-badge">'+_('sess_optional')+'</span>':'')+'</span><span style="flex:1;text-align:center;color:rgba(250,250,248,.4)">'+ex.sets+'×'+ex.rl+'-'+ex.rh+'</span><span style="flex:1;text-align:center;color:rgba(250,250,248,.3);font-size:.55rem">'+rest+'</span></div>';
+ html+='<div style="display:flex;gap:8px;padding:3px 0;font-size:.62rem;border-bottom:1px solid rgba(250,250,248,.02)"><span style="flex:2;color:#FAFAF8;font-weight:500">'+exLinkHtml(ex.n)+(ex.optional?' <span class="opt-badge">'+_('sess_optional')+'</span>':'')+'</span><span style="flex:1;text-align:center;color:rgba(250,250,248,0.65)">'+ex.sets+'×'+ex.rl+'-'+ex.rh+'</span><span style="flex:1;text-align:center;color:rgba(250,250,248,0.65);font-size:.55rem">'+rest+'</span></div>';
  });
  html+='</div>';
  });
@@ -7445,13 +7445,13 @@ window.alert = function(msg) { window.mosToast(msg, 'info'); };
   if(recs&&recs.applied_rules.length){
    var chips=recs.applied_rules.map(function(r){return'<span class="engine-rule-chip" title="'+esc(r.rule_id||'')+'">'+esc(r.source||r.rule_id||'')+'</span>';}).join('');
    var notes=[].concat(recs.program_notes||[],recs.nutrition_notes||[]).slice(0,6).map(function(n){return'<div style="padding:2px 0;border-bottom:1px solid rgba(250,250,248,.04)">\u2022 '+n+'</div>';}).join('');
-   ciEl.innerHTML='<div class="section-header" style="cursor:pointer;user-select:none" onclick="var b=document.getElementById(\'ciBody\');b.style.display=b.style.display===\'none\'?\'block\':\'none\'"><svg class="mos-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M3 8l4 4 6-8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Coach Intelligence <span style="font-size:.45rem;color:rgba(250,250,248,.3);float:right">tap to expand <svg class="mos-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>'+
+   ciEl.innerHTML='<div class="section-header" style="cursor:pointer;user-select:none" onclick="var b=document.getElementById(\'ciBody\');b.style.display=b.style.display===\'none\'?\'block\':\'none\'"><svg class="mos-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M3 8l4 4 6-8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Coach Intelligence <span style="font-size:.45rem;color:rgba(250,250,248,0.65);float:right">tap to expand <svg class="mos-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>'+
     '<div id="ciBody" style="display:none;margin-top:8px">'+
     '<div style="margin-bottom:6px">'+chips+'</div>'+
     '<div style="font-size:.55rem;background:rgba(13,14,18,.4);border-radius:6px;padding:8px 10px;line-height:1.8">'+
     '<strong style="color:#E2E8F0">Rep Range:</strong> '+esc(recs.rep_range)+' &nbsp;|&nbsp; <strong style="color:#E2E8F0">Rest Compounds:</strong> '+esc(recs.rest_compounds)+' &nbsp;|&nbsp; <strong style="color:#E2E8F0">Rest Isolation:</strong> '+esc(recs.rest_isolation)+'<br>'+
     '<strong style="color:#E2E8F0">Protein:</strong> '+recs.protein_per_kg+' g/kg/day</div>'+
-    (notes?'<div style="font-size:.52rem;color:rgba(250,250,248,.55);margin-top:6px;line-height:1.7">'+notes+'</div>':'')+
+    (notes?'<div style="font-size:.52rem;color:rgba(250,250,248,0.65);margin-top:6px;line-height:1.7">'+notes+'</div>':'')+
     '</div>';
    var progCard=document.getElementById('step3')&&document.getElementById('step3').querySelector('.card');
    if(progCard&&!progCard.contains(ciEl))progCard.insertBefore(ciEl,progCard.querySelector('#progOutput'));
@@ -7461,7 +7461,7 @@ window.alert = function(msg) { window.mosToast(msg, 'info'); };
   var dailyP=recs?Math.round(recs.protein_per_kg*bw):Math.round(1.6*bw);
   var pbEl=document.getElementById('proteinTargetBanner');
   if(!pbEl){pbEl=document.createElement('div');pbEl.id='proteinTargetBanner';pbEl.className='engine-protein-banner';}
-  pbEl.innerHTML='<svg class="mos-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M5 3c-1 0-2 1-2 3s1 4 2 5l3 3 3-3c1-1 2-3 2-5s-1-3-2-3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 6h4" stroke="currentColor" stroke-width="1"/></svg> <strong style="color:#81C784">Daily Protein Target:</strong> '+dailyP+'g '+(recs?'('+recs.protein_per_kg+' g/kg × '+bw+' kg)':'')+(recs&&recs.meal_timing?' — <em style="color:rgba(250,250,248,.4)">'+recs.meal_timing.split('.')[0]+'.</em>':'');
+  pbEl.innerHTML='<svg class="mos-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M5 3c-1 0-2 1-2 3s1 4 2 5l3 3 3-3c1-1 2-3 2-5s-1-3-2-3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 6h4" stroke="currentColor" stroke-width="1"/></svg> <strong style="color:#81C784">Daily Protein Target:</strong> '+dailyP+'g '+(recs?'('+recs.protein_per_kg+' g/kg × '+bw+' kg)':'')+(recs&&recs.meal_timing?' — <em style="color:rgba(250,250,248,0.65)">'+recs.meal_timing.split('.')[0]+'.</em>':'');
   var progCard2=document.getElementById('step3')&&document.getElementById('step3').querySelector('.card');
   if(progCard2&&!progCard2.contains(pbEl))progCard2.insertBefore(pbEl,progCard2.querySelector('#progOutput'));
   // Deload trigger check
@@ -7532,7 +7532,7 @@ window.alert = function(msg) { window.mosToast(msg, 'info'); };
  var splitName=split?split.name:(prog.splitName||'My Program');
  var W=1080,H=1350,c=document.getElementById('shareCanvas'),ctx=c.getContext('2d');
  c.width=W;c.height=H;
- ctx.fillStyle='#0E1C22';ctx.fillRect(0,0,W,H);
+ ctx.fillStyle='#08090C';ctx.fillRect(0,0,W,H);
  ctx.fillStyle='#E2E8F0';ctx.fillRect(0,0,W,16);
  ctx.fillStyle='#161822';ctx.fillRect(0,16,W,120);
  ctx.fillStyle='#E2E8F0';ctx.font='800 46px Arial,Helvetica,sans-serif';ctx.fillText('MUSCLE OS',60,95);
@@ -7751,31 +7751,31 @@ window.showBiofeedbackModal = function(di) {
   var dayName = prog.days[di].n;
   
   var modalHtml = '<div id="bioModal" style="position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(8, 9, 12,.9);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;">' +
-    '<div style="background:#0E1C22;border:1px solid rgba(250,250,248,.1);border-radius:12px;padding:24px;width:100%;max-width:400px;">' +
+    '<div style="background:#08090C;border:1px solid rgba(250,250,248,.1);border-radius:12px;padding:24px;width:100%;max-width:400px;">' +
       '<h2 style="font-family:\'Archivo\',sans-serif;font-size:1.2rem;color:#E2E8F0;margin-bottom:16px;text-transform:uppercase;">Log Biofeedback</h2>' +
       '<p style="font-size:.75rem;color:rgba(250,250,248,.6);margin-bottom:20px;">Rate your session to auto-regulate tomorrow\'s volume.</p>' +
       
       '<div style="margin-bottom:16px;">' +
         '<label style="display:block;font-size:.7rem;margin-bottom:6px;color:#FAFAF8;">Pump (0-4)</label>' +
         '<input type="range" id="bfPump" min="0" max="4" value="2" style="width:100%;accent-color:#E2E8F0;">' +
-        '<div style="display:flex;justify-content:space-between;font-size:.6rem;color:rgba(250,250,248,.4);margin-top:4px;"><span>None</span><span>Extreme</span></div>' +
+        '<div style="display:flex;justify-content:space-between;font-size:.6rem;color:rgba(250,250,248,0.65);margin-top:4px;"><span>None</span><span>Extreme</span></div>' +
       '</div>' +
       
       '<div style="margin-bottom:16px;">' +
         '<label style="display:block;font-size:.7rem;margin-bottom:6px;color:#FAFAF8;">Fatigue (0-4)</label>' +
         '<input type="range" id="bfFatigue" min="0" max="4" value="2" style="width:100%;accent-color:#E2E8F0;">' +
-        '<div style="display:flex;justify-content:space-between;font-size:.6rem;color:rgba(250,250,248,.4);margin-top:4px;"><span>Fresh</span><span>Exhausted</span></div>' +
+        '<div style="display:flex;justify-content:space-between;font-size:.6rem;color:rgba(250,250,248,0.65);margin-top:4px;"><span>Fresh</span><span>Exhausted</span></div>' +
       '</div>' +
       
       '<div style="margin-bottom:24px;">' +
         '<label style="display:block;font-size:.7rem;margin-bottom:6px;color:#FAFAF8;">Target Muscle Soreness (0-4)</label>' +
         '<input type="range" id="bfSoreness" min="0" max="4" value="2" style="width:100%;accent-color:#E2E8F0;">' +
-        '<div style="display:flex;justify-content:space-between;font-size:.6rem;color:rgba(250,250,248,.4);margin-top:4px;"><span>None</span><span>Crippling</span></div>' +
+        '<div style="display:flex;justify-content:space-between;font-size:.6rem;color:rgba(250,250,248,0.65);margin-top:4px;"><span>None</span><span>Crippling</span></div>' +
       '</div>' +
       
       '<div style="display:flex;gap:12px;">' +
         '<button onclick="document.getElementById(\'bioModal\').remove()" style="flex:1;padding:12px;background:transparent;border:1px solid rgba(250,250,248,.2);border-radius:6px;color:#FAFAF8;font-weight:600;font-size:.8rem;">Cancel</button>' +
-        '<button onclick="saveBiofeedback(' + di + ', \'' + dayName.replace(/'/g, "\\'") + '\')" style="flex:1;padding:12px;background:#E2E8F0;border:none;border-radius:6px;color:#0E1C22;font-weight:600;font-size:.8rem;">Save & Finish</button>' +
+        '<button onclick="saveBiofeedback(' + di + ', \'' + dayName.replace(/'/g, "\\'") + '\')" style="flex:1;padding:12px;background:#E2E8F0;border:none;border-radius:6px;color:#08090C;font-weight:600;font-size:.8rem;">Save & Finish</button>' +
       '</div>' +
     '</div>' +
   '</div>';
@@ -7810,7 +7810,7 @@ window.generateRadarCard = function() {
   canvas.width = 1080; canvas.height = 1080;
   var ctx = canvas.getContext('2d');
   
-  ctx.fillStyle = '#0E1C22'; ctx.fillRect(0, 0, 1080, 1080);
+  ctx.fillStyle = '#08090C'; ctx.fillRect(0, 0, 1080, 1080);
   ctx.fillStyle = '#E2E8F0'; ctx.font = 'bold 80px "Archivo", sans-serif';
   ctx.textAlign = 'center'; ctx.fillText('STRENGTH RADAR', 540, 120);
   ctx.fillStyle = '#FAFAF8'; ctx.font = '40px "Archivo", sans-serif';
@@ -7889,7 +7889,7 @@ window.generateShareCard = function(dayName, timeSec, sets, p, f, s) {
   var ctx = canvas.getContext('2d');
   
   // Background
-  ctx.fillStyle = '#0E1C22';
+  ctx.fillStyle = '#08090C';
   ctx.fillRect(0, 0, 1080, 1920);
   
   // Header
@@ -7965,7 +7965,7 @@ window.showShareModal = function(dataUrl) {
     '<img src="' + dataUrl + '" alt="Workout summary card preview" style="width:100%;max-width:300px;border-radius:12px;margin-bottom:24px;border:1px solid rgba(226,232,240,.2);">' +
     '<div style="display:flex;gap:12px;width:100%;max-width:300px;">' +
       '<button onclick="document.getElementById(\'shareModal\').remove();go(4);renderDashboard();" style="flex:1;padding:14px;background:transparent;border:1px solid rgba(250,250,248,.2);border-radius:8px;color:#FAFAF8;font-weight:600;font-size:.9rem;">Skip</button>' +
-      '<button id="nativeShareBtn" style="flex:1;padding:14px;background:#E2E8F0;border:none;border-radius:8px;color:#0E1C22;font-weight:600;font-size:.9rem;">Share Image</button>' +
+      '<button id="nativeShareBtn" style="flex:1;padding:14px;background:#E2E8F0;border:none;border-radius:8px;color:#08090C;font-weight:600;font-size:.9rem;">Share Image</button>' +
     '</div>' +
   '</div>';
   document.body.insertAdjacentHTML('beforeend', modalHtml);
@@ -8078,7 +8078,7 @@ function exportIcs(){
  // Deload bar
  var dt=dlTracker(),ov=dt.overshoots||0,deload=shouldDeload(dt,age,ov);
  var db=document.getElementById('deloadBar');
- if(dt.sessions>0){db.style.display='flex';db.className='deload-bar'+(deload.yes?' deload-now':'');db.innerHTML=deload.yes?'<span class="db-warn"> '+_('deload_now')+': '+deload.reason+'</span><span style="font-size:.5rem;color:rgba(250,250,248,.3)">'+deload.fix+'</span>':'<span class="db-lbl">'+_('weeks_since_deload')+'</span><span class="db-val">'+dt.sessions+'</span><span class="db-warn">'+(deloadInterval(age)-dt.sessions)+' '+_('wk_until_deload')+'</span>';if(deload.yes)evLog('deload_prompt',{reason:deload.reason},'dp_'+new Date().toISOString().split('T')[0]);}
+ if(dt.sessions>0){db.style.display='flex';db.className='deload-bar'+(deload.yes?' deload-now':'');db.innerHTML=deload.yes?'<span class="db-warn"> '+_('deload_now')+': '+deload.reason+'</span><span style="font-size:.5rem;color:rgba(250,250,248,0.65)">'+deload.fix+'</span>':'<span class="db-lbl">'+_('weeks_since_deload')+'</span><span class="db-val">'+dt.sessions+'</span><span class="db-warn">'+(deloadInterval(age)-dt.sessions)+' '+_('wk_until_deload')+'</span>';if(deload.yes)evLog('deload_prompt',{reason:deload.reason},'dp_'+new Date().toISOString().split('T')[0]);}
  else db.style.display='none';
 
  renderMissedBanner();
@@ -8174,7 +8174,7 @@ function exportIcs(){
  var h2=hparts[1]?hparts[1].trim():'10';
  return '<div class="fg-item"><label><span>'+labels[k]+'</span><span class="fg-val" id="fgv_'+k+'" style="color:'+col+'">'+v+'/10</span></label>'+
  '<input type="range" min="1" max="10" step="1" value="'+v+'" data-fk="'+k+'" style="--thumb-color:'+col+'" oninput="var b=document.getElementById(\'fgv_'+k+'\');if(b){var c=_fgColor(this.value);b.textContent=this.value+\'/10\';b.style.color=c;this.style.setProperty(\'--thumb-color\',c);}_updateLiveFatigue();">'+
- '<div style="display:flex;justify-content:space-between;font-size:.38rem;color:rgba(250,250,248,.35);margin-top:2px"><span style="color:#f44336">'+h1+'</span><span style="color:#4CAF50">'+h2+'</span></div></div>';
+ '<div style="display:flex;justify-content:space-between;font-size:.38rem;color:rgba(250,250,248,0.65);margin-top:2px"><span style="color:#f44336">'+h1+'</span><span style="color:#4CAF50">'+h2+'</span></div></div>';
  }).join('');
  }
 
@@ -8206,7 +8206,7 @@ function exportIcs(){
  document.getElementById('combinedLoadContent').innerHTML=
  '<div style="display:flex;gap:8px;flex-wrap:wrap">'+
  '<span>'+_('cl_today')+': <strong style="color:#E2E8F0">'+cl.today.combined+'</strong></span>'+
- '<span>'+_('cl_week')+': <strong style="color:#E2E8F0">'+cl.week.combined+'</strong> <span style="font-size:.45rem;color:rgba(250,250,248,.15)">('+_('cl_lift')+' '+cl.week.lift.toFixed(0)+' kg · '+_('cl_nonlift')+' '+cl.week.nonlift.toFixed(0)+')</span></span>'+
+ '<span>'+_('cl_week')+': <strong style="color:#E2E8F0">'+cl.week.combined+'</strong> <span style="font-size:.45rem;color:rgba(250,250,248,0.65)">('+_('cl_lift')+' '+cl.week.lift.toFixed(0)+' kg · '+_('cl_nonlift')+' '+cl.week.nonlift.toFixed(0)+')</span></span>'+
  '<span style="margin-left:auto">'+_('mono_label')+': <strong style="color:'+monoColor+'">'+ms.mono.toFixed(2)+'</strong></span>'+
  '</div>';
  }
@@ -8217,7 +8217,7 @@ function exportIcs(){
  el.style.display='block';
  var mainLifts=_('per_squat_label')+': '+(pl.squat||'—')+' kg · '+_('per_bench_label')+': '+(pl.bench||'—')+' kg · '+_('per_deadlift_label')+': '+(pl.deadlift||'—')+' kg';
  var weaks=pl.weaks&&pl.weaks.length?' · '+_('per_weak_points')+': '+pl.weaks.join(', '):'';
- el.innerHTML='<span class="per-label">'+_('per_periodization')+'</span> <strong>'+peri.name+'</strong><br><span style="color:rgba(250,250,248,.25)">'+peri.desc+'</span><br><span style="font-size:.5rem;color:rgba(250,250,248,.15)">'+mainLifts+weaks+'</span>';
+ el.innerHTML='<span class="per-label">'+_('per_periodization')+'</span> <strong>'+peri.name+'</strong><br><span style="color:rgba(250,250,248,0.65)">'+peri.desc+'</span><br><span style="font-size:.5rem;color:rgba(250,250,248,0.65)">'+mainLifts+weaks+'</span>';
  }
 
  function renderACWRDash(){
@@ -8231,7 +8231,7 @@ function exportIcs(){
  el.style.borderColor=acwr.color;
  el.innerHTML='<span class="acwr-val" style="color:'+acwr.color+'">'+acwr.ratio.toFixed(2)+'</span>'+
  '<span class="acwr-risk" style="color:'+acwr.color+'">'+acwr.risk.split(' — ')[0]+'</span>'+
- '<span style="font-size:.45rem;color:rgba(250,250,248,.15);margin-left:auto">'+_('acwr_ratio')+'</span>';
+ '<span style="font-size:.45rem;color:rgba(250,250,248,0.65);margin-left:auto">'+_('acwr_ratio')+'</span>';
  } else {el.style.display='none';}
  }
 
@@ -8384,7 +8384,7 @@ function exportIcs(){
  if(peri&&isMain){mainLiftRPE(peri,wkCount||1,goal,day.n);perHtml=' <span class="per-badge">'+peri.name+'</span>';}
  var last=sugg.last;
  var metaHtml='<div class="ex-meta">'+(last?_('last_session')+': <strong>'+(last.w||last.weight)+' '+_('weight')+' '+(last.r||last.reps)+' @ '+_('rpe')+' '+last.rpe+'</strong> · ':'')+_('e1rm_abbr')+': <strong>'+(sugg.e1RM?sugg.e1RM+' '+_('weight'):'—')+'</strong></div>';
- var prNoteHtml=pr?'<div style="font-size:.55rem;color:rgba(250,250,248,.3);margin-bottom:4px">'+pr.note+'</div>':'';
+ var prNoteHtml=pr?'<div style="font-size:.55rem;color:rgba(250,250,248,0.65);margin-bottom:4px">'+pr.note+'</div>':'';
  var safetyHtml='';
  if(safety.warn.length>0){
  var bl=safety.sub;
@@ -8500,7 +8500,7 @@ function exportIcs(){
  h+='</div><button class="add-set-btn" data-ex="'+ex.n+'">+ '+_('set')+'</button>';
   var safeExName = (ex.n||'').replace(/'/g, "\\'");
   h += '<div class="mos-quick-inc-bar" style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;">';
-  h += '<span style="font-size:0.6rem;color:rgba(250,250,248,0.4);font-weight:600;text-transform:uppercase;">Quick +kg:</span>';
+  h += '<span style="font-size:0.6rem;color:rgba(250,250,248,0.65);font-weight:600;text-transform:uppercase;">Quick +kg:</span>';
   h += '<button type="button" class="originkit-btn originkit-btn-ghost" style="padding:3px 8px;font-size:0.65rem;" onclick="window.mosQuickAddWeight('+di+', \''+safeExName+'\', 1.25)">+1.25</button>';
   h += '<button type="button" class="originkit-btn originkit-btn-ghost" style="padding:3px 8px;font-size:0.65rem;" onclick="window.mosQuickAddWeight('+di+', \''+safeExName+'\', 2.5)">+2.5</button>';
   h += '<button type="button" class="originkit-btn originkit-btn-ghost" style="padding:3px 8px;font-size:0.65rem;" onclick="window.mosQuickAddWeight('+di+', \''+safeExName+'\', 5.0)">+5.0</button>';
@@ -8942,35 +8942,35 @@ function exportIcs(){
  // Volume targets table
  var vh='';MUSCLES.forEach(function(m){var t=vt[m.id];if(!t)return;vh+='<tr><td>'+t.name+'</td><td class="c">'+t.prio+'</td><td class="c">'+t.mev+'</td><td class="c">'+t.mav+'</td><td class="c">'+t.mrv+'</td><td class="c">'+t.rec+'</td></tr>';});
  // Program days
- var ph='';prog.days.forEach(function(day,di){ph+='<div class="db"><div class="dt">'+_('day_prefix')+' '+(di+1)+': '+day.n+'</div><table><thead><tr><th>Exercise</th><th class="c">'+_('sets')+'</th><th class="c">'+_('reps')+'</th><th class="c">'+_('rest')+'</th></tr></thead><tbody>';if(day.restDay){ph+='<tr><td colspan="4" style="text-align:center;color:rgba(250,250,248,.25)">'+_('rest_day')+' - '+_('rest_day_recover')+'</td></tr>';}else{day.ex.forEach(function(ex){var r=ex.rl<=6?_('gen_rest_2_3'):ex.rl<=10?_('gen_rest_90_120'):_('gen_rest_60_90');ph+='<tr><td>'+(EX_TR[ex.n]?exDisplay(ex.n):ex.n)+'</td><td class="c">'+ex.sets+'</td><td class="c">'+ex.rl+'\u2013'+ex.rh+'</td><td class="c">'+r+'</td></tr>';});}ph+='</tbody></table></div>';});
+ var ph='';prog.days.forEach(function(day,di){ph+='<div class="db"><div class="dt">'+_('day_prefix')+' '+(di+1)+': '+day.n+'</div><table><thead><tr><th>Exercise</th><th class="c">'+_('sets')+'</th><th class="c">'+_('reps')+'</th><th class="c">'+_('rest')+'</th></tr></thead><tbody>';if(day.restDay){ph+='<tr><td colspan="4" style="text-align:center;color:rgba(250,250,248,0.65)">'+_('rest_day')+' - '+_('rest_day_recover')+'</td></tr>';}else{day.ex.forEach(function(ex){var r=ex.rl<=6?_('gen_rest_2_3'):ex.rl<=10?_('gen_rest_90_120'):_('gen_rest_60_90');ph+='<tr><td>'+(EX_TR[ex.n]?exDisplay(ex.n):ex.n)+'</td><td class="c">'+ex.sets+'</td><td class="c">'+ex.rl+'\u2013'+ex.rh+'</td><td class="c">'+r+'</td></tr>';});}ph+='</tbody></table></div>';});
  // RPE/RIR/Volume educational section
  var edu='<div class="sec"><div class="st" style="color:#E2E8F0">Understanding RPE, RIR &amp; Volume</div><div class="ec"><div class="ecard"><div class="ect">RPE Scale (Rate of Perceived Exertion)</div><table class="rpet"><thead><tr><th>RPE</th><th>Effort Level</th><th>RIR</th></tr></thead><tbody><tr><td class="c" style="font-weight:600">10</td><td>Max effort, cannot add another rep</td><td class="c">0</td></tr><tr><td class="c" style="font-weight:600;color:#E2E8F0">9</td><td>Very hard, 1 rep left in the tank</td><td class="c" style="color:#E2E8F0">1</td></tr><tr><td class="c" style="font-weight:600;color:#E2E8F0">8</td><td>Challenging, 2 reps left</td><td class="c" style="color:#E2E8F0">2</td></tr><tr><td class="c" style="font-weight:600">7</td><td>Moderately hard, 3 reps left</td><td class="c">3</td></tr><tr><td class="c" style="font-weight:600">6</td><td>Light, 4+ reps left (warm-up zone)</td><td class="c">4+</td></tr></tbody></table><div class="etip">RIR = 10 \u2212 RPE. Example: RPE 8 = 2 reps in reserve. Stay at RPE 7\u20139 for working sets. Training to failure every session increases fatigue without extra muscle gain.</div></div><div class="ecard"><div class="ect">Volume Guide — Weekly Sets Per Muscle</div><table><thead><tr><th>Zone</th><th>Meaning</th></tr></thead><tbody><tr><td style="font-weight:600;color:#4CAF50">MEV</td><td>Minimum Effective Volume \u2014 the least weekly sets to stimulate growth</td></tr><tr><td style="font-weight:600;color:#E2E8F0">MAV</td><td>Maximum Adaptive Volume \u2014 the sweet spot for optimal muscle growth</td></tr><tr><td style="font-weight:600;color:#f44336">MRV</td><td>Maximum Recoverable Volume \u2014 the ceiling before overtraining</td></tr></tbody></table><div class="etip"><strong>Progressive Overload:</strong> Start at MEV or slightly above. Add 1\u20132 sets per week as you adapt. If progress stalls for 2+ weeks, deload or increase toward MAV. Stay below MRV to avoid excessive fatigue.<br><br><strong>Rest Periods:</strong> 2\u20133 min for compound lifts (squat, bench, deadlift, row). 90\u2013120s for most isolation work. 60\u201390s for accessories.</div></div></div></div>';
  // User guide
  var gh='<div class="sec"><div class="st" style="color:#E2E8F0">How to Use Your Training App</div><div class="gs"><span class="gn">1</span><div><strong>Set Up Your Profile</strong> \u2014 Select training age, goal, days per week, and recovery factor. Mark muscles as Focus (full volume) or Maintain (~half volume).</div></div><div class="gs"><span class="gn">2</span><div><strong>Choose Your Split</strong> \u2014 Browse available splits matching your schedule, or take the built-in quiz for a personalised recommendation.</div></div><div class="gs"><span class="gn">3</span><div><strong>Generate &amp; Save Program</strong> \u2014 Review your program with sets, rep ranges, and rest periods. Optionally configure a mesocycle plan with progression phases and deload scheduling.</div></div><div class="gs"><span class="gn">4</span><div><strong>Train Each Day</strong> \u2014 Log weights, reps, and RPE for every set. The dashboard shows pre-session readiness, deload reminders, and fatigue tracking.</div></div><div class="gs"><span class="gn">5</span><div><strong>Track Progress</strong> \u2014 Review volume compliance, personal records, e1RM charts, ACWR (acute:chronic workload ratio), and deload history on the History page.</div></div><div class="gs"><span class="gn">6</span><div><strong>Export &amp; Share</strong> \u2014 Save your program as PDF, or export/import your data as JSON for backup across devices.</div></div></div>';
  var w=window.open('','_blank','width=900,height=700');
  w.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Training Program \u2014 '+prog.splitName+'</title><style>'+
- '@page{margin:15mm 12mm}@media print{body{background:#0E1C22!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}'+
+ '@page{margin:15mm 12mm}@media print{body{background:#08090C!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}'+
  '*{margin:0;padding:0;box-sizing:border-box}'+
- 'body{background:#0E1C22;color:#FAFAF8;font-family:"Archivo","Segoe UI",Arial,sans-serif;max-width:800px;margin:0 auto;padding:30px 24px}'+
+ 'body{background:#08090C;color:#FAFAF8;font-family:"Archivo","Segoe UI",Arial,sans-serif;max-width:800px;margin:0 auto;padding:30px 24px}'+
  'h1{font-family:"Archivo","Impact",sans-serif;font-size:1.8rem;text-transform:uppercase;letter-spacing:2px;color:#FAFAF8;margin-bottom:4px}'+
- '.sb{font-size:.7rem;color:rgba(250,250,248,.3);margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid rgba(250,250,248,.05)}'+
+ '.sb{font-size:.7rem;color:rgba(250,250,248,0.65);margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid rgba(250,250,248,.05)}'+
  '.st{font-family:"Archivo",sans-serif;font-size:.95rem;text-transform:uppercase;letter-spacing:1.5px;margin:16px 0 8px;padding-bottom:3px;border-bottom:1px solid rgba(226,232,240,.15)}'+
  '.rp{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 12px}'+
  '.rp>div{flex:1;min-width:70px;background:rgba(8, 9, 12,.4);border-radius:6px;padding:7px 8px;text-align:center;border:1px solid rgba(250,250,248,.03)}'+
- '.rp .v{font-size:1rem;font-weight:700;color:#E2E8F0}.rp .l{font-size:.48rem;text-transform:uppercase;letter-spacing:.5px;color:rgba(250,250,248,.2);margin-top:1px}'+
+ '.rp .v{font-size:1rem;font-weight:700;color:#E2E8F0}.rp .l{font-size:.48rem;text-transform:uppercase;letter-spacing:.5px;color:rgba(250,250,248,0.65);margin-top:1px}'+
  'table{width:100%;border-collapse:collapse;margin:4px 0 8px}'+
- 'th{text-align:left;font-size:.52rem;text-transform:uppercase;letter-spacing:1px;color:rgba(250,250,248,.25);padding:5px 6px 3px;border-bottom:1px solid rgba(250,250,248,.06);font-weight:500}'+
+ 'th{text-align:left;font-size:.52rem;text-transform:uppercase;letter-spacing:1px;color:rgba(250,250,248,0.65);padding:5px 6px 3px;border-bottom:1px solid rgba(250,250,248,.06);font-weight:500}'+
  'td{padding:4px 6px;font-size:.65rem;border-bottom:1px solid rgba(250,250,248,.02);color:rgba(250,250,248,.7)}'+
  '.c{text-align:center}.db{margin:8px 0 12px;background:rgba(8, 9, 12,.4);border-radius:8px;padding:8px 10px;border:1px solid rgba(250,250,248,.03)}'+
  '.dt{font-family:"Archivo",sans-serif;font-size:.8rem;text-transform:uppercase;letter-spacing:1px;color:#E2E8F0;margin-bottom:4px}'+
  '.sec{margin:16px 0;page-break-inside:avoid}.ec{display:flex;flex-direction:column;gap:8px}'+
  '.ecard{background:rgba(8, 9, 12,.35);border-radius:8px;padding:8px 10px;border:1px solid rgba(250,250,248,.03)}'+
  '.ect{font-size:.65rem;font-weight:600;color:#FAFAF8;margin-bottom:5px;text-transform:uppercase;letter-spacing:.4px}'+
- '.etip{font-size:.6rem;color:rgba(250,250,248,.45);margin-top:6px;line-height:1.4}'+
+ '.etip{font-size:.6rem;color:rgba(250,250,248,0.65);margin-top:6px;line-height:1.4}'+
  '.gs{display:flex;gap:8px;align-items:flex-start;padding:6px 8px;background:rgba(8, 9, 12,.25);border-radius:6px;margin-bottom:4px;border:1px solid rgba(250,250,248,.02)}'+
- '.gn{width:22px;height:22px;border-radius:50%;background:#E2E8F0;color:#0E1C22;font-size:.65rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}'+
+ '.gn{width:22px;height:22px;border-radius:50%;background:#E2E8F0;color:#08090C;font-size:.65rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}'+
  '.gs div{font-size:.62rem;color:rgba(250,250,248,.6);line-height:1.4}.gs div strong{color:#FAFAF8}'+
- '.ft{text-align:center;margin-top:24px;padding-top:10px;border-top:1px solid rgba(250,250,248,.04);font-size:.55rem;color:rgba(250,250,248,.2)}'+
+ '.ft{text-align:center;margin-top:24px;padding-top:10px;border-top:1px solid rgba(250,250,248,.04);font-size:.55rem;color:rgba(250,250,248,0.65)}'+
  '.ft a{color:rgba(226,232,240,.35);text-decoration:none}'+
  '</style></head><body>'+
  '<h1>Your Training Program</h1>'+
@@ -9012,7 +9012,7 @@ function exportIcs(){
  var sess=Object.keys(sessDates).length;
  var trainDays=0;
  if(sp&&SPLITS[sp.key])SPLITS[sp.key].days.forEach(function(day){if(!day.restDay)trainDays++;});
- if(sess===0||!trainDays)return '<span style="color:rgba(250,250,248,.15)">'+_('cn_empty')+'</span>';
+ if(sess===0||!trainDays)return '<span style="color:rgba(250,250,248,0.65)">'+_('cn_empty')+'</span>';
  var expected=trainDays*2,pct=Math.min(100,Math.round(sess/expected*100));
  var tone=pct>=80?'good':pct>=50?'ok':'warn';
  var toneIcon=tone==='good'?'':tone==='ok'?'':'';
@@ -9054,7 +9054,7 @@ function exportIcs(){
  MUSCLES.forEach(function(m){
  var v=table[VMAP[m.id]]||[4,8,12],t=vt[m.id]||{mev:v[0],mav:v[1],mrv:v[2]};
  var mx=Math.max(t.mrv,vols[m.id]||0,1),logged=vols[m.id]||0,over=logged>t.mrv;
- html+='<div class="vol-row"><span class="vol-label">'+m.name+'</span><div class="vol-bar-wrap"><div class="vol-bar-mev" style="width:'+(t.mev/mx*100)+'%"></div><div class="vol-bar-mav" style="left:'+(t.mev/mx*100)+'%;width:'+((t.mav-t.mev)/mx*100)+'%"></div><div class="vol-bar-mrv" style="left:'+(t.mrv/mx*100)+'%"></div><div class="vol-bar-logged'+(over?' over':'')+'" style="width:'+(logged/mx*100)+'%"></div></div><div class="vol-num">'+(over?'<span style="color:#f44336;font-weight:600">'+logged+'</span>':'<span class="logged-num">'+logged+'</span>')+'<br><span style="font-size:.42rem;color:rgba(250,250,248,.1)">'+t.mev+'-'+t.mav+'</span></div></div>';
+ html+='<div class="vol-row"><span class="vol-label">'+m.name+'</span><div class="vol-bar-wrap"><div class="vol-bar-mev" style="width:'+(t.mev/mx*100)+'%"></div><div class="vol-bar-mav" style="left:'+(t.mev/mx*100)+'%;width:'+((t.mav-t.mev)/mx*100)+'%"></div><div class="vol-bar-mrv" style="left:'+(t.mrv/mx*100)+'%"></div><div class="vol-bar-logged'+(over?' over':'')+'" style="width:'+(logged/mx*100)+'%"></div></div><div class="vol-num">'+(over?'<span style="color:#f44336;font-weight:600">'+logged+'</span>':'<span class="logged-num">'+logged+'</span>')+'<br><span style="font-size:.42rem;color:rgba(250,250,248,0.65)">'+t.mev+'-'+t.mav+'</span></div></div>';
  });
  document.getElementById('histVolBars').innerHTML=html;
 
@@ -9070,7 +9070,7 @@ function exportIcs(){
  sbEl.innerHTML=last14.map(function(x){var h=Math.max(3,Math.round(x.durationSec/mx*46));return '<div title="'+x.date+' — '+fmtClock(x.durationSec)+'" style="width:12px;height:'+h+'px;background:rgba(226,232,240,.45);border-radius:2px"></div>'}).join('');
  } else {
  document.getElementById('histSessionsHeader').innerHTML=_('session_timer');
- shEl.innerHTML='<span style="color:rgba(250,250,248,.15)">'+_('hist_log_more')+'</span>';
+ shEl.innerHTML='<span style="color:rgba(250,250,248,0.65)">'+_('hist_log_more')+'</span>';
  sbEl.innerHTML='';
  }
 
@@ -9079,7 +9079,7 @@ function exportIcs(){
  var allEx=[];Object.keys(hist).forEach(function(k){if(hist[k].length>1)allEx.push(k);});
  allEx.sort().forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=k;sel.appendChild(o);});
  if(allEx.length){sel.value=allEx[0];renderChart(allEx[0]);}
- else{document.getElementById('histChart').innerHTML='<p style="font-size:.6rem;color:rgba(250,250,248,.15);padding:20px;text-align:center">'+_('hist_log_more')+'</p>';}
+ else{document.getElementById('histChart').innerHTML='<p style="font-size:.6rem;color:rgba(250,250,248,0.65);padding:20px;text-align:center">'+_('hist_log_more')+'</p>';}
  sel.addEventListener('change',function(){if(this.value)renderChart(this.value);});
 
  // PRs
@@ -9092,7 +9092,7 @@ function exportIcs(){
  prs.sort(function(a,b){return b.best.e1-a.best.e1});
  var phtml='';
  if(prs.length){phtml='<table class="pr-table"><thead><tr><th>Exercise</th><th>Best Set</th><th>e1RM</th><th>Date</th></tr></thead><tbody>';prs.slice(0,20).forEach(function(p){var d=hist[p.ex].reduce(function(m,x){var e=x.e1RM||est1RM(x.w,x.r,x.rpe);return e>(m.e1||0)?{d:x.date,e:e}:m;},{d:'',e:0});phtml+='<tr><td><strong>'+p.ex+'</strong></td><td>'+p.best.w+' kg '+p.best.r+' @ '+p.best.rpe+'</td><td>'+Math.round(p.best.e1)+' kg</td><td style="font-size:.5rem">'+(d.d||'')+'</td></tr>';});phtml+='</tbody></table>';}
- else phtml='<p style="font-size:.6rem;color:rgba(250,250,248,.15);padding:10px;text-align:center">'+_('hist_log_pr')+'</p>';
+ else phtml='<p style="font-size:.6rem;color:rgba(250,250,248,0.65);padding:10px;text-align:center">'+_('hist_log_pr')+'</p>';
  document.getElementById('prTable').innerHTML=phtml;
 
  // Rehab / Injury log
@@ -9100,12 +9100,12 @@ function exportIcs(){
  var hasInjuries=pf&&Object.keys(pf).filter(function(k){return pf[k]==='red'||pf[k]==='yellow'}).length;
  if(hasInjuries){
  document.getElementById('rehabHistCard').style.display='block';
- var rh='<div style="font-size:.6rem;color:rgba(250,250,248,.35);line-height:1.5">';
+ var rh='<div style="font-size:.6rem;color:rgba(250,250,248,0.65);line-height:1.5">';
  Object.keys(pf).forEach(function(ex){
  if(pf[ex]==='red'||pf[ex]==='yellow'){
  var protocol=rehabForExercise(ex,pf);
  rh+='<div style="padding:4px 0;border-bottom:1px solid rgba(250,250,248,.02)"><strong>'+(pf[ex]==='red'?'🔴':'🟡')+' '+ex+'</strong> → ';
- rh+=protocol?protocol.name+' <span style="font-size:.5rem;color:rgba(250,250,248,.2)">('+protocol.icon+')</span>':'—';
+ rh+=protocol?protocol.name+' <span style="font-size:.5rem;color:rgba(250,250,248,0.65)">('+protocol.icon+')</span>':'—';
  rh+=' · <a href="https://wa.me/201040796017?text='+encodeURIComponent('Hi Coach Anas, I need help with my '+ex+' injury ('+(protocol?protocol.name:ex)+'). Please advise.')+'" target="_blank" style="color:#E2E8F0;font-size:.5rem">'+_('hist_book_consult')+'</a></div>';
  }
  });
@@ -9126,12 +9126,12 @@ function exportIcs(){
  document.getElementById('acwrHist').innerHTML='<div class="section-header">'+_('acwr_ratio')+' <span class="section-sub">'+_('acwr_history_title')+'</span></div>'+
  '<div style="display:flex;align-items:center;gap:8px;padding:6px 0"><span class="acwr-val" style="color:'+acwr.color+';font-size:1rem">'+acwr.ratio.toFixed(2)+'</span>'+
  '<span style="font-size:.55rem;color:'+acwr.color+';font-weight:600">'+acwr.risk+'</span></div>'+
- '<div style="font-size:.5rem;color:rgba(250,250,248,.15)">'+_('acwr_acute')+': '+acwr.acute.toFixed(0)+' kg · '+_('acwr_chronic')+': '+acwr.chronic.toFixed(0)+' kg/week</div>';
+ '<div style="font-size:.5rem;color:rgba(250,250,248,0.65)">'+_('acwr_acute')+': '+acwr.acute.toFixed(0)+' kg · '+_('acwr_chronic')+': '+acwr.chronic.toFixed(0)+' kg/week</div>';
  }
 
  // Deload history
  var dt=dlTracker();
- var dhtml='<div style="font-size:.6rem;color:rgba(250,250,248,.35);line-height:1.5">';
+ var dhtml='<div style="font-size:.6rem;color:rgba(250,250,248,0.65);line-height:1.5">';
  if(dt.lastDeload)dhtml+=_('hist_last_deload')+': <strong>'+dt.lastDeload+'</strong><br>';
  dhtml+=_('hist_sessions_tracked')+': <strong>'+(dt.sessions||0)+'</strong><br>';
  dhtml+=_('hist_deload_interval')+': <strong>'+deloadInterval(age)+' '+_('meso_weeks')+'</strong> ('+age+')<br>';
@@ -9143,10 +9143,10 @@ function exportIcs(){
  if(cl.length){
  document.getElementById('cardioHistCard').style.display='block';
  var wc=weeklyCardio();
- var ch='<div style="font-size:.6rem;color:rgba(250,250,248,.35);line-height:1.5">';
+ var ch='<div style="font-size:.6rem;color:rgba(250,250,248,0.65);line-height:1.5">';
  ch+=_('hist_this_week')+': <strong>'+wc.sessions+'</strong> '+_('cardio_sessions')+' · <strong>'+wc.minutes+'</strong> min';
- if(wc.detail)Object.keys(wc.detail).sort(function(a,b){return wc.detail[b]-wc.detail[a]}).forEach(function(t){ch+='<br> <span style="font-size:.52rem;color:rgba(250,250,248,.2)">'+t+': '+wc.detail[t]+' min</span>';});
- ch+='<br><br><div style="font-size:.5rem;color:rgba(250,250,248,.15)">'+_('hist_total_logged')+': '+cl.length+'</div></div>';
+ if(wc.detail)Object.keys(wc.detail).sort(function(a,b){return wc.detail[b]-wc.detail[a]}).forEach(function(t){ch+='<br> <span style="font-size:.52rem;color:rgba(250,250,248,0.65)">'+t+': '+wc.detail[t]+' min</span>';});
+ ch+='<br><br><div style="font-size:.5rem;color:rgba(250,250,248,0.65)">'+_('hist_total_logged')+': '+cl.length+'</div></div>';
  document.getElementById('cardioHistContent').innerHTML=ch;
  } else {document.getElementById('cardioHistCard').style.display='none';}
 
@@ -9162,11 +9162,11 @@ function exportIcs(){
  dates.forEach(function(d){
  var fs=fatigueScore(fl[d]);var h=Math.min(fs.score*8,50);
  var c=fs.color==='green'?'#4CAF50':fs.color==='yellow'?'#FF9800':'#f44336';
- ft+='<div style="flex:1;display:flex;flex-direction:column;align-items:center"><div title="'+d+': '+fs.score.toFixed(1)+' — '+fs.label+'" style="width:100%;height:'+Math.max(h,4)+'px;background:'+c+';border-radius:3px 3px 0 0;opacity:.7"></div><span style="font-size:.4rem;color:rgba(250,250,248,.15);margin-top:2px">'+d.slice(5)+'</span></div>';
+ ft+='<div style="flex:1;display:flex;flex-direction:column;align-items:center"><div title="'+d+': '+fs.score.toFixed(1)+' — '+fs.label+'" style="width:100%;height:'+Math.max(h,4)+'px;background:'+c+';border-radius:3px 3px 0 0;opacity:.7"></div><span style="font-size:.4rem;color:rgba(250,250,248,0.65);margin-top:2px">'+d.slice(5)+'</span></div>';
  });
  ft+='</div>';
  var avg=dates.reduce(function(s,d){return s+fatigueScore(fl[d]).score},0)/dates.length;
- ft+='<div style="font-size:.55rem;color:rgba(250,250,248,.2);margin-top:4px">'+_('hist_7day_fatigue')+': <strong>'+(avg.toFixed(1))+'</strong> — '+(avg>=7.5?_('hist_fatigue_green'):avg>=5?_('hist_fatigue_yellow'):_('hist_fatigue_red'))+'</div>';
+ ft+='<div style="font-size:.55rem;color:rgba(250,250,248,0.65);margin-top:4px">'+_('hist_7day_fatigue')+': <strong>'+(avg.toFixed(1))+'</strong> — '+(avg>=7.5?_('hist_fatigue_green'):avg>=5?_('hist_fatigue_yellow'):_('hist_fatigue_red'))+'</div>';
  document.getElementById('fatigueTrend').innerHTML=ft;
  } else {document.getElementById('fatigueHistCard').style.display='none';}
 
@@ -9174,7 +9174,7 @@ function exportIcs(){
  }
 
  function renderChart(ex){
- var hist=loadHist(),entries=hist[ex];if(!entries||entries.length<2){document.getElementById('histChart').innerHTML='<p style="font-size:.6rem;color:rgba(250,250,248,.15);padding:20px;text-align:center">'+_('chart_need_sessions')+'</p>';return;}
+ var hist=loadHist(),entries=hist[ex];if(!entries||entries.length<2){document.getElementById('histChart').innerHTML='<p style="font-size:.6rem;color:rgba(250,250,248,0.65);padding:20px;text-align:center">'+_('chart_need_sessions')+'</p>';return;}
  var sorted=entries.slice().sort(function(a,b){return a.date<b.date?-1:1}).slice(-8);
  var maxE=sorted.reduce(function(m,x){return Math.max(m,x.e1RM)},0);
  var html='<div class="hc-row">';
@@ -9182,9 +9182,9 @@ function exportIcs(){
  var h=e.e1RM/maxE*100;
  html+='<div class="hc-bar" style="height:'+Math.max(h,5)+'%"><span class="hc-tooltip">'+e.date+'<br>'+e.w+' kg '+e.r+' @ '+e.rpe+'<br>e1RM: '+e.e1RM+'</span></div>';
  });
- html+='</div><div style="display:flex;justify-content:space-between;font-size:.4rem;color:rgba(250,250,248,.12);margin-top:2px">';
+ html+='</div><div style="display:flex;justify-content:space-between;font-size:.4rem;color:rgba(250,250,248,0.65);margin-top:2px">';
  sorted.forEach(function(e){html+='<span>'+e.date.slice(5)+'</span>';});
- html+='</div><div style="margin-top:6px;font-size:.55rem;color:rgba(250,250,248,.2)">e1RM: <strong style="color:#E2E8F0">'+sorted[0].e1RM+'</strong> → <strong style="color:#E2E8F0">'+sorted[sorted.length-1].e1RM+'</strong> kg ('+(((sorted[sorted.length-1].e1RM-sorted[0].e1RM)/sorted[0].e1RM*100)||0).toFixed(1)+'%)</div>';
+ html+='</div><div style="margin-top:6px;font-size:.55rem;color:rgba(250,250,248,0.65)">e1RM: <strong style="color:#E2E8F0">'+sorted[0].e1RM+'</strong> → <strong style="color:#E2E8F0">'+sorted[sorted.length-1].e1RM+'</strong> kg ('+(((sorted[sorted.length-1].e1RM-sorted[0].e1RM)/sorted[0].e1RM*100)||0).toFixed(1)+'%)</div>';
  document.getElementById('histChart').innerHTML=html;
  }
 
@@ -9213,20 +9213,20 @@ function exportIcs(){
  var mxSets=Math.max.apply(null,weeks.map(function(w){return w.sets}).concat([1]));
  var mxCl=Math.max.apply(null,weeks.map(function(w){return w.combined}).concat([1]));
  var html='';
- html+='<div style="font-size:.5rem;color:rgba(250,250,248,.2);margin:6px 0 2px">'+_('trend_volume')+' <span style="font-size:.42rem;color:rgba(250,250,248,.1)">— '+_('weekly_sets')+'</span></div>';
+ html+='<div style="font-size:.5rem;color:rgba(250,250,248,0.65);margin:6px 0 2px">'+_('trend_volume')+' <span style="font-size:.42rem;color:rgba(250,250,248,0.65)">— '+_('weekly_sets')+'</span></div>';
  html+='<div style="display:flex;align-items:flex-end;gap:2px;height:44px">'+weeks.map(function(w){var h=Math.max(3,Math.round(w.sets/mxSets*40));return '<div title="'+w.label+': '+w.sets+' sets" style="flex:1;height:'+h+'px;background:rgba(226,232,240,.45);border-radius:2px"></div>';}).join('')+'</div>';
- html+='<div style="font-size:.5rem;color:rgba(250,250,248,.2);margin:8px 0 2px">'+_('trend_combined')+'</div>';
+ html+='<div style="font-size:.5rem;color:rgba(250,250,248,0.65);margin:8px 0 2px">'+_('trend_combined')+'</div>';
  html+='<div style="display:flex;align-items:flex-end;gap:2px;height:44px">'+weeks.map(function(w){var h=Math.max(3,Math.round(w.combined/mxCl*40));return '<div title="'+w.label+': '+w.combined+' u" style="flex:1;height:'+h+'px;background:rgba(33,150,243,.45);border-radius:2px"></div>';}).join('')+'</div>';
- html+='<div style="font-size:.5rem;color:rgba(250,250,248,.2);margin:8px 0 2px">'+_('mono_label')+' <span style="font-size:.42rem;color:rgba(250,250,248,.1)">— '+_('mono_thresh')+'</span></div>';
+ html+='<div style="font-size:.5rem;color:rgba(250,250,248,0.65);margin:8px 0 2px">'+_('mono_label')+' <span style="font-size:.42rem;color:rgba(250,250,248,0.65)">— '+_('mono_thresh')+'</span></div>';
  html+='<div style="display:flex;align-items:flex-end;gap:2px;height:44px">'+weeks.map(function(w){var h=Math.max(3,Math.min(40,Math.round(w.mono*16)));var c=w.mono>2?'#f44336':w.mono>1.5?'#FF9800':'#4CAF50';return '<div title="'+w.label+': mono '+w.mono.toFixed(2)+' · strain '+w.strain.toFixed(0)+'" style="flex:1;height:'+h+'px;background:'+c+';border-radius:2px;opacity:.75"></div>';}).join('')+'</div>';
  var pr=ls(K.PR,null);
  if(pr&&pr.muscles&&pr.muscles.length){
  var names=pr.muscles.map(function(m){for(var i2=0;i2<MUSCLES.length;i2++){if(MUSCLES[i2].id===m)return MUSCLES[i2].name;}return m;}).join(', ');
- html+='<div style="font-size:.5rem;color:rgba(250,250,248,.2);margin-top:8px">'+_('trend_priority')+': <strong style="color:#E2E8F0">'+names+'</strong> <span style="font-size:.45rem;color:rgba(250,250,248,.15)">— '+_('trend_updated')+': '+(pr.updated||'—')+'</span></div>';
+ html+='<div style="font-size:.5rem;color:rgba(250,250,248,0.65);margin-top:8px">'+_('trend_priority')+': <strong style="color:#E2E8F0">'+names+'</strong> <span style="font-size:.45rem;color:rgba(250,250,248,0.65)">— '+_('trend_updated')+': '+(pr.updated||'—')+'</span></div>';
  }
  var overMono=weeks.filter(function(w){return w.mono>2}).length;
  var totSets=weeks.reduce(function(a,w){return a+w.sets},0);
- html+='<div style="font-size:.5rem;color:rgba(250,250,248,.15);margin-top:6px">'+_('trend_summary').replace('{s}',totSets).replace('{w}',weeks.length).replace('{m}',overMono)+'</div>';
+ html+='<div style="font-size:.5rem;color:rgba(250,250,248,0.65);margin-top:6px">'+_('trend_summary').replace('{s}',totSets).replace('{w}',weeks.length).replace('{m}',overMono)+'</div>';
  document.getElementById('trendContent').innerHTML=html;
  }
  var urlParams = new URLSearchParams(window.location.search); var importSplit = urlParams.get('import_split'); if (importSplit) { try { var imported = JSON.parse(decodeURIComponent(escape(atob(importSplit)))); if (imported && imported.s && imported.d) { if (confirm('Import routine: ' + imported.s + '? This will overwrite your current program.')) { var prog = { splitName: imported.s + ' (Imported)', totalEx: 0, totalSets: 0, days: [] }; imported.d.forEach(function(d) { var day = { n: d.n, ex: [] }; if (d.e) d.e.forEach(function(e) { var sets = typeof e.s === 'number' ? e.s : 3; day.ex.push({ n: e.n, sets: sets }); prog.totalEx++; prog.totalSets += sets; }); prog.days.push(day); }); ss(K.PROG, prog); alert('Routine imported successfully!'); window.location.href = window.location.pathname; } else { window.location.href = window.location.pathname; } } } catch (e) { alert('Invalid or corrupted routine link.'); window.location.href = window.location.pathname; } }
@@ -9328,7 +9328,7 @@ document.getElementById('trendRange').addEventListener('change',renderTrendHisto
  <div style="font-family:'Archivo',sans-serif;font-size:1.15rem;color:#E2E8F0;margin-bottom:8px">${step.title}</div>
  <div style="font-size:.78rem;line-height:1.6;color:rgba(250,250,248,.85);margin-bottom:16px">${step.desc}</div>
  <div style="display:flex;justify-content:space-between;align-items:center">
- <span style="font-size:.65rem;color:rgba(250,250,248,.4)">Step ${stepIdx + 1} of ${MOS_TRAIN_TOUR.length}</span>
+ <span style="font-size:.65rem;color:rgba(250,250,248,0.65)">Step ${stepIdx + 1} of ${MOS_TRAIN_TOUR.length}</span>
  <div style="display:flex;gap:6px">
  ${stepIdx > 0 ? `<button class="btn-secondary" onclick="showTrainingTourStep(${stepIdx - 1})" style="padding:5px 10px;font-size:.65rem"><svg class="mos-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Back</button>` : ''}
  ${stepIdx < MOS_TRAIN_TOUR.length - 1 ? `<button class="btn-primary" onclick="showTrainingTourStep(${stepIdx + 1})" style="margin:0;padding:5px 12px;font-size:.65rem">Next <svg class="mos-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>` : `<button class="btn-primary" onclick="closeTrainingTourModal()" style="margin:0;padding:5px 12px;font-size:.65rem">Finish Tour </button>`}
@@ -9493,7 +9493,7 @@ window.closeTrainingTourModal = function(){
  var row=document.createElement('div');
  row.id='syncRecRow';
  row.style.cssText='margin-top:10px;border-top:1px solid rgba(250,250,248,.06);padding-top:8px';
- row.innerHTML='<p style="font-size:.5rem;color:rgba(250,250,248,.25);margin:0 0 6px" data-i18n="sync_rec_warn"></p>'+
+ row.innerHTML='<p style="font-size:.5rem;color:rgba(250,250,248,0.65);margin:0 0 6px" data-i18n="sync_rec_warn"></p>'+
  '<div style="display:flex;gap:6px">'+
  '<button id="syncRecShow" style="flex:1;background:rgba(33,150,243,.08);border:1px solid rgba(33,150,243,.2);color:#2196F3;border-radius:6px;padding:6px 10px;font-size:.55rem;cursor:pointer" data-i18n="sync_rec_show"></button>'+
  '<button id="syncRecRestore" style="flex:1;background:rgba(255,152,0,.08);border:1px solid rgba(255,152,0,.2);color:#FFB74D;border-radius:6px;padding:6px 10px;font-size:.55rem;cursor:pointer" data-i18n="sync_rec_restore"></button>'+
@@ -9651,8 +9651,8 @@ window.closeTrainingTourModal = function(){
  var el=document.getElementById('ceList');
  if(!el)return;
  var ce=ls(K.CE,[]);
- if(!ce.length){el.innerHTML='<p style="font-size:.5rem;color:rgba(250,250,248,.12);text-align:center" data-i18n="ce_none">No custom exercises yet.</p>';return;}
- el.innerHTML=ce.map(function(e){return '<div style="display:flex;align-items:center;justify-content:space-between;padding:4px 6px;border-bottom:1px solid rgba(250,250,248,.04);font-size:.55rem"><span>'+e.name+' <span style="color:rgba(250,250,248,.15);font-size:.5rem">('+e.t+', '+e.rr[0]+'-'+e.rr[1]+' reps)</span></span><span onclick="rmCustomEx(\''+e.name+'\');renderCeList()" style="color:#f44336;cursor:pointer;font-size:.55rem"><svg class="mos-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></div>';}).join('');
+ if(!ce.length){el.innerHTML='<p style="font-size:.5rem;color:rgba(250,250,248,0.65);text-align:center" data-i18n="ce_none">No custom exercises yet.</p>';return;}
+ el.innerHTML=ce.map(function(e){return '<div style="display:flex;align-items:center;justify-content:space-between;padding:4px 6px;border-bottom:1px solid rgba(250,250,248,.04);font-size:.55rem"><span>'+e.name+' <span style="color:rgba(250,250,248,0.65);font-size:.5rem">('+e.t+', '+e.rr[0]+'-'+e.rr[1]+' reps)</span></span><span onclick="rmCustomEx(\''+e.name+'\');renderCeList()" style="color:#f44336;cursor:pointer;font-size:.55rem"><svg class="mos-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></div>';}).join('');
  }
 
  // ── Exercise Library ──
@@ -9678,7 +9678,7 @@ window.closeTrainingTourModal = function(){
  });
  html+='</div>';
  var list=filter?names.filter(function(n){return all[n]===filter;}):names;
- if(!list.length){el.innerHTML=html+'<p style="font-size:.55rem;color:rgba(250,250,248,.25);text-align:center;padding:24px 0" data-i18n="lib_empty">No exercises in this group.</p>';return;}
+ if(!list.length){el.innerHTML=html+'<p style="font-size:.55rem;color:rgba(250,250,248,0.65);text-align:center;padding:24px 0" data-i18n="lib_empty">No exercises in this group.</p>';return;}
  var groups=[],gIdx={};
  list.forEach(function(n){
  var p=all[n];
@@ -10030,15 +10030,15 @@ window.closeTrainingTourModal = function(){
 <div class="modal-overlay" id="syncModal" style="display:none" onclick="if(event.target===this)hideSync()">
  <div class="modal-card">
  <div class="modal-header"><span data-i18n="sync_title">Data Sync</span><span class="modal-close" onclick="hideSync()"><svg class="mos-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></div>
- <p style="font-size:.6rem;color:rgba(250,250,248,.2);margin:6px 0 10px" data-i18n="sync_desc">Enter or create a sync ID to transfer your training data between devices.</p>
- <label style="font-size:.5rem;text-transform:uppercase;letter-spacing:.5px;color:rgba(250,250,248,.25);display:block;margin-bottom:4px">Sync ID</label>
+ <p style="font-size:.6rem;color:rgba(250,250,248,0.65);margin:6px 0 10px" data-i18n="sync_desc">Enter or create a sync ID to transfer your training data between devices.</p>
+ <label style="font-size:.5rem;text-transform:uppercase;letter-spacing:.5px;color:rgba(250,250,248,0.65);display:block;margin-bottom:4px">Sync ID</label>
  <div style="display:flex;gap:6px">
  <input type="text" id="syncKeyInput" placeholder="e.g. 8f3a-9c2b" style="flex:1;min-width:0;padding:8px 10px;background:rgba(8, 9, 12,.5);border:1px solid rgba(250,250,248,.08);border-radius:6px;color:#FAFAF8;font-size:.6rem;margin-bottom:10px">
  <button onclick="genSyncId()" title="New ID" style="background:rgba(33,150,243,.1);border:1px solid rgba(33,150,243,.25);color:#2196F3;border-radius:6px;padding:0 10px;font-size:.7rem;cursor:pointer;margin-bottom:10px">↻</button>
  </div>
- <label style="font-size:.5rem;text-transform:uppercase;letter-spacing:.5px;color:rgba(250,250,248,.25);display:block;margin-bottom:4px" data-i18n="sync_pw">Passphrase</label>
+ <label style="font-size:.5rem;text-transform:uppercase;letter-spacing:.5px;color:rgba(250,250,248,0.65);display:block;margin-bottom:4px" data-i18n="sync_pw">Passphrase</label>
  <input type="password" id="syncPwInput" placeholder="optional" style="width:100%;padding:8px 10px;background:rgba(8, 9, 12,.5);border:1px solid rgba(250,250,248,.08);border-radius:6px;color:#FAFAF8;font-size:.6rem;margin-bottom:10px">
- <div id="syncLastRow" style="font-size:.5rem;color:rgba(250,250,248,.25);margin-bottom:10px;display:none"><span data-i18n="sync_last">Last synced</span>: <span id="syncLastTs"></span></div>
+ <div id="syncLastRow" style="font-size:.5rem;color:rgba(250,250,248,0.65);margin-bottom:10px;display:none"><span data-i18n="sync_last">Last synced</span>: <span id="syncLastTs"></span></div>
  <div style="display:flex;gap:8px">
  <button class="btn-primary" onclick="doSyncUpload()" style="flex:1" data-i18n="sync_push">Push</button>
  <button class="btn-primary" onclick="doSyncDownload()" style="flex:1;background:rgba(76,175,80,.08);border-color:rgba(76,175,80,.15);color:#4CAF50" data-i18n="sync_pull">Pull</button>
@@ -10049,7 +10049,7 @@ window.closeTrainingTourModal = function(){
 <div class="modal-overlay" id="ceModal" style="display:none" onclick="if(event.target===this)hideCeModal()">
  <div class="modal-card">
  <div class="modal-header"><span data-i18n="ce_title">Custom Exercise</span><span class="modal-close" onclick="hideCeModal()"><svg class="mos-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></div>
- <p style="font-size:.6rem;color:rgba(250,250,248,.2);margin:6px 0 10px" data-i18n="ce_desc">Add an exercise not in our database. It will be available for program generation.</p>
+ <p style="font-size:.6rem;color:rgba(250,250,248,0.65);margin:6px 0 10px" data-i18n="ce_desc">Add an exercise not in our database. It will be available for program generation.</p>
  <input type="text" id="ceName" placeholder="e.g. Bulgarian Split Squat" style="width:100%;padding:8px 10px;background:rgba(8, 9, 12,.5);border:1px solid rgba(250,250,248,.08);border-radius:6px;color:#FAFAF8;font-size:.6rem;margin-bottom:8px">
  <div class="form-row" style="margin-bottom:6px">
  <div class="form-group"><label data-i18n="ce_type">Type</label><select id="ceType"><option value="compound">Compound</option><option value="isolation">Isolation</option></select></div>
@@ -10057,9 +10057,9 @@ window.closeTrainingTourModal = function(){
  <div class="form-group"><label data-i18n="ce_inc">Increment</label><select id="ceInc"><option value="1.25">1.25 kg</option><option value="2.5" selected>2.5 kg</option><option value="5">5 kg</option></select></div>
  </div>
  <div style="display:flex;gap:4px;margin-bottom:10px;align-items:center">
- <span style="font-size:.5rem;color:rgba(250,250,248,.18);font-weight:600;text-transform:uppercase;letter-spacing:.5px" data-i18n="ce_minrep">Min Reps</span>
+ <span style="font-size:.5rem;color:rgba(250,250,248,0.65);font-weight:600;text-transform:uppercase;letter-spacing:.5px" data-i18n="ce_minrep">Min Reps</span>
  <input type="number" id="ceMinRep" value="6" min="1" max="30" style="width:50px;padding:4px;background:rgba(8, 9, 12,.5);border:1px solid rgba(250,250,248,.08);border-radius:4px;color:#FAFAF8;font-size:.55rem;text-align:center">
- <span style="font-size:.5rem;color:rgba(250,250,248,.18);font-weight:600;text-transform:uppercase;letter-spacing:.5px" data-i18n="ce_maxrep">Max Reps</span>
+ <span style="font-size:.5rem;color:rgba(250,250,248,0.65);font-weight:600;text-transform:uppercase;letter-spacing:.5px" data-i18n="ce_maxrep">Max Reps</span>
  <input type="number" id="ceMaxRep" value="12" min="1" max="30" style="width:50px;padding:4px;background:rgba(8, 9, 12,.5);border:1px solid rgba(250,250,248,.08);border-radius:4px;color:#FAFAF8;font-size:.55rem;text-align:center">
  </div>
  <button class="btn-primary" onclick="saveCustomExFromModal()" style="width:100%" data-i18n="ce_save">Save Exercise</button>
@@ -10347,7 +10347,7 @@ if (window.self !== window.top) {
 <div class="modal-overlay" id="deloadQuizModal" style="display:none" onclick="if(event.target===this)hideDeloadQuiz()">
  <div class="modal-card">
  <div class="modal-header"><span>Deload Assessment</span><span class="modal-close" onclick="hideDeloadQuiz()">?</span></div>
- <p style="font-size:.6rem;color:rgba(250,250,248,.3);margin:6px 0 10px">Answer these questions to see if your body needs a deload week to shed fatigue and restore performance.</p>
+ <p style="font-size:.6rem;color:rgba(250,250,248,0.65);margin:6px 0 10px">Answer these questions to see if your body needs a deload week to shed fatigue and restore performance.</p>
  
  <div style="margin-bottom:12px;">
     <label style="font-size:.6rem;font-weight:600;color:var(--text);display:block;margin-bottom:6px;">1. How has your intensity been the last few sessions?</label>
@@ -10378,7 +10378,7 @@ if (window.self !== window.top) {
 
  <div id="dq_result" style="display:none;background:rgba(250,250,248,.02);padding:10px;border-radius:6px;margin-bottom:12px;">
     <div id="dq_result_text" style="font-size:.6rem;font-weight:600;margin-bottom:6px;"></div>
-    <div id="dq_result_desc" style="font-size:.55rem;color:rgba(250,250,248,.2);"></div>
+    <div id="dq_result_desc" style="font-size:.55rem;color:rgba(250,250,248,0.65);"></div>
  </div>
 
  <div style="display:flex;gap:8px;margin-top:16px;">
@@ -10390,13 +10390,13 @@ if (window.self !== window.top) {
 
 
 <!-- AI Coach FAB -->
-<button id="coachFab" style="position:fixed;bottom:20px;right:20px;padding:0 20px;width:auto;height:56px;border-radius:28px;background:#E2E8F0;color:#0E1C22;border:none;box-shadow:0 4px 12px rgba(0,0,0,0.3);font-size:1rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;z-index:99;display:flex;align-items:center;justify-content:center;">AI Coach</button>
+<button id="coachFab" style="position:fixed;bottom:20px;right:20px;padding:0 20px;width:auto;height:56px;border-radius:28px;background:#E2E8F0;color:#08090C;border:none;box-shadow:0 4px 12px rgba(0,0,0,0.3);font-size:1rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;z-index:99;display:flex;align-items:center;justify-content:center;">AI Coach</button>
 
 <!-- AI Coach Drawer -->
 <div id="coachDrawer" style="position:fixed;top:0;right:-400px;width:400px;max-width:100%;height:100%;background:#1a1b22;box-shadow:-4px 0 15px rgba(0,0,0,0.5);z-index:100;transition:right 0.3s ease;display:flex;flex-direction:column;border-left:1px solid rgba(250,250,248,0.05);">
   <div style="padding:16px;background:rgba(8, 9, 12,0.9);border-bottom:1px solid rgba(250,250,248,0.05);display:flex;justify-content:space-between;align-items:center;">
     <strong style="color:#FAFAF8;font-size:1rem;">MuscleOS AI Coach</strong>
-    <button onclick="document.getElementById('coachDrawer').style.right='-400px'" style="background:none;border:none;color:rgba(250,250,248,0.5);font-size:1.2rem;cursor:pointer;">?</button>
+    <button onclick="document.getElementById('coachDrawer').style.right='-400px'" style="background:none;border:none;color:rgba(250,250,248,0.65);font-size:1.2rem;cursor:pointer;">?</button>
   </div>
   <div id="coachChatLog" style="flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;">
     <div style="align-self:flex-start;background:rgba(250,250,248,0.05);color:#FAFAF8;padding:10px 14px;border-radius:12px 12px 12px 2px;max-width:85%;font-size:0.8rem;line-height:1.4;">
@@ -10405,7 +10405,7 @@ if (window.self !== window.top) {
   </div>
   <div style="padding:12px;background:rgba(8, 9, 12,0.9);border-top:1px solid rgba(250,250,248,0.05);display:flex;gap:8px;">
     <input type="text" id="coachInput" placeholder="Ask about your progress, plateau, or fatigue..." style="flex:1;background:rgba(250,250,248,0.05);border:1px solid rgba(250,250,248,0.1);color:#FAFAF8;padding:10px 12px;border-radius:20px;font-size:0.8rem;outline:none;">
-    <button id="coachSendBtn" style="background:#E2E8F0;color:#0E1C22;border:none;border-radius:20px;padding:0 16px;font-weight:600;cursor:pointer;">Send</button>
+    <button id="coachSendBtn" style="background:#E2E8F0;color:#08090C;border:none;border-radius:20px;padding:0 16px;font-weight:600;cursor:pointer;">Send</button>
   </div>
 </div>
 
@@ -10463,7 +10463,7 @@ if (window.self !== window.top) {
     input.value = '';
 
     var userBubble = document.createElement('div');
-    userBubble.style.cssText = 'align-self:flex-end;background:#E2E8F0;color:#0E1C22;padding:10px 14px;border-radius:12px 12px 2px 12px;max-width:85%;font-size:0.8rem;line-height:1.4;';
+    userBubble.style.cssText = 'align-self:flex-end;background:#E2E8F0;color:#08090C;padding:10px 14px;border-radius:12px 12px 2px 12px;max-width:85%;font-size:0.8rem;line-height:1.4;';
     userBubble.textContent = text;
     log.appendChild(userBubble);
     log.scrollTop = log.scrollHeight;

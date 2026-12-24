@@ -234,7 +234,7 @@
     toast.id = 'mosOfflineToast';
     toast.setAttribute('role', 'status');
     toast.setAttribute('aria-live', 'polite');
-    toast.style.cssText = 'position:fixed;bottom:24px;right:24px;background:#152830;color:#F8FAFC;border:1px solid #34505A;border-left:4px solid #10B981;padding:12px 18px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,0.55);font-family:Archivo,-apple-system,sans-serif;font-size:13px;z-index:999999;display:flex;align-items:center;gap:10px;';
+    toast.style.cssText = 'position:fixed;bottom:24px;right:24px;background:#14151A;color:#F8FAFC;border:1px solid #2A2F40;border-left:4px solid #10B981;padding:12px 18px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,0.55);font-family:Archivo,-apple-system,sans-serif;font-size:13px;z-index:999999;display:flex;align-items:center;gap:10px;';
     var icon = document.createElement('span');
     icon.style.cssText = 'color:#10B981;font-size:15px;font-weight:700;';
     icon.textContent = '✓';
@@ -510,17 +510,17 @@
       div.id = 'mosExpiryBanner';
       div.style.cssText = 'position:fixed;bottom:0;left:0;right:0;z-index:9999;background:' +
         (daysRemaining <= 1 ? '#EF4444' : '#F59E0B') +
-        ';color:#0E1C22;padding:12px 16px;text-align:center;font-size:.85rem;font-weight:600;' +
+        ';color:#08090C;padding:12px 16px;text-align:center;font-size:.85rem;font-weight:600;' +
         'display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap';
       var span = document.createElement('span');
       span.textContent = msg;
       var link = document.createElement('a');
       link.href = '../order.html?product=' + encodeURIComponent(productId || 'mobile_pro_monthly');
-      link.style.cssText = 'background:#0E1C22;color:#F8FAFC;padding:7px 14px;border-radius:6px;text-decoration:none;font-weight:700;font-size:.78rem';
+      link.style.cssText = 'background:#08090C;color:#F8FAFC;padding:7px 14px;border-radius:6px;text-decoration:none;font-weight:700;font-size:.78rem';
       link.textContent = daysRemaining > 0 ? 'Renew Access' : 'Order Access';
       var close = document.createElement('button');
       close.type = 'button';
-      close.style.cssText = 'background:none;border:none;color:#0E1C22;font-size:1.1rem;cursor:pointer;padding:0 4px';
+      close.style.cssText = 'background:none;border:none;color:#08090C;font-size:1.1rem;cursor:pointer;padding:0 4px';
       close.textContent = '✕';
       close.addEventListener('click', function () { div.remove(); });
       div.appendChild(span);

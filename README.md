@@ -20,3 +20,24 @@ Photos are in `website/assets/photos/`. Replace a file with a new one of the **s
 | `share.jpg` | The picture WhatsApp and Instagram show with a link | Exactly 1200 x 630 |
 
 Keep each file under about 300 KB.
+
+## Add a testimonial
+
+There are none on the site now, on purpose. Only add real ones, and get the person's written yes first (the privacy page promises this).
+
+Open `website/index.html`, find the line that starts with `<!-- TESTIMONIALS`, and paste this under it. Copy the `figure` line once for each person.
+
+```html
+<section class="band">
+  <div class="wrap">
+    <div class="band-head"><h2>What athletes say</h2></div>
+    <div class="quotes">
+      <figure><blockquote>Their words here.</blockquote><figcaption>First name<span>What changed, for example: +20 kg squat in 4 months</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+```
+
+## Colours
+
+The site uses the same colours as the app. They are at the top of `website/assets/css/site.css` and in `website/assets/css/tokens.css` (keep `website/tools/css/tokens.css` the same as that one).

@@ -26,8 +26,8 @@
  z-index: 99999;
  width: 90%;
  max-width: 480px;
- background: #10222A;
- border: 1.5px solid #F2BE22;
+ background: #08090C;
+ border: 1.5px solid #E2E8F0;
  border-radius: 14px;
  padding: 14px 18px;
  display: flex;
@@ -47,7 +47,7 @@
  .update-banner-title {
  font-size: 1rem;
  font-weight: 700;
- color: #F2BE22;
+ color: #E2E8F0;
  margin-bottom: 2px;
  display: flex;
  align-items: center;
@@ -59,7 +59,7 @@
  line-height: 1.3;
  }
  .update-btn-action {
- background: #F2BE22;
+ background: #E2E8F0;
  color: #08090C;
  border: none;
  border-radius: 8px;
@@ -72,7 +72,7 @@
  transition: transform 0.15s, background 0.15s;
  }
  .update-btn-action:hover {
- background: #F2BE22;
+ background: #E2E8F0;
  }
  .update-btn-close {
  background: transparent;

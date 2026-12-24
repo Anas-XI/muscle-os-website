@@ -334,7 +334,7 @@
       '  <polygon points="' + polygonCoords + '" fill="url(#' + radarGradId + ')" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round" filter="url(#radarGlow)" />',
       '  <!-- Interactive Vertices -->',
       dataPts.map(function (p) {
-        return '<circle class="radar-vertex" cx="' + p.x + '" cy="' + p.y + '" r="4" fill="#FFFFFF" stroke="#0E1C22" stroke-width="1.8" style="cursor:pointer;transition:transform 0.2s;" data-tip="' + p.group.name + ': ' + (p.group.sets || 14) + ' sets/wk" />';
+        return '<circle class="radar-vertex" cx="' + p.x + '" cy="' + p.y + '" r="4" fill="#FFFFFF" stroke="#08090C" stroke-width="1.8" style="cursor:pointer;transition:transform 0.2s;" data-tip="' + p.group.name + ': ' + (p.group.sets || 14) + ' sets/wk" />';
       }).join(''),
       '  <!-- Axis Labels -->',
       labels.map(function (l) {

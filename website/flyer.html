@@ -8,22 +8,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Muscle OS tester flyer (A4)</title>
 <meta name="description" content="A printable A4 flyer looking for 3 to 5 intermediate lifters to test Muscle OS training programs for free.">
-<meta name="theme-color" content="#10222A">
+<meta name="theme-color" content="#08090C">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/site.css">
 <style>
   @page { size: A4; margin: 0; }
-  .sheet { display: flex; flex-direction: column; width: min(210mm, 100%); min-height: 297mm; margin: 0 auto; background: var(--white); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sheet { display: flex; flex-direction: column; width: min(210mm, 100%); min-height: 297mm; margin: 0 auto; background: var(--card); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .sheet > * { padding: 14mm 16mm; }
-  .top { background: var(--iron); color: var(--white); }
+  .top { background: var(--bg); color: var(--text); }
   .top p { margin-top: 6mm; font-size: 1.3rem; line-height: 1.45; }
   .site .top h1 { font-size: clamp(2.3rem, 9vw, 4rem); max-width: none; }
   .mid { flex: 1; }
   .mid .ticks { margin-top: 7mm; font-size: 1.2rem; }
-  .join { display: flex; align-items: center; gap: 10mm; background: var(--plate); }
+  .join { display: flex; align-items: center; gap: 10mm; background: var(--silver); color: var(--on-silver); }
+  .join h2, .join p, .join a { color: var(--on-silver); }
+  .join .qr { color: var(--text); }
   .join p { margin-top: 3mm; font-size: 1.15rem; }
-  .qr { flex: none; display: grid; place-items: center; width: 42mm; height: 42mm; padding: 4mm; border: 2px dashed var(--iron); background: var(--white); text-align: center; }
+  .qr { flex: none; display: grid; place-items: center; width: 42mm; height: 42mm; padding: 4mm; border: 2px dashed var(--line); background: var(--card); text-align: center; }
   @media screen and (max-width: 600px) { .sheet > * { padding: 32px 20px; } .join { flex-direction: column; align-items: flex-start; } }
   @media print { .sheet { width: 210mm; min-height: 0; height: 296mm; } }
 </style>
@@ -37,7 +39,7 @@
   <div class="mid">
     <h2>What you get</h2>
     <ul class="ticks">
-      <li>A program built from 28 questions about your training, goals and recovery</li>
+      <li>A program built from 25 questions about your training, goals and recovery</li>
       <li>A weekly check-in on your weight, sleep and how ready you feel</li>
       <li>An AI coach you can message with questions</li>
       <li>All of it free, with no strings attached</li>

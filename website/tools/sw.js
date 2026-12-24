@@ -1,5 +1,5 @@
-// Muscle OS free tools: service worker (v7.0.0)
-const CACHE_NAME = 'mos-science-lab-v7.0.0';
+// Muscle OS free tools: service worker (v8.0.0)
+const CACHE_NAME = 'mos-science-lab-v8.0.0';
 const ASSETS = [
   './index.html',
   './tdee_macro_calculator.html',

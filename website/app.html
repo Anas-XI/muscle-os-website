@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Muscle OS app | Workout log, 3D muscles and food in one place</title>
 <meta name="description" content="Log sets in one tap, see what has recovered on a 3D body with 98 muscles, and get calorie targets that follow your weight. English and Arabic. Free for 7 days.">
-<meta name="theme-color" content="#10222A">
+<meta name="theme-color" content="#08090C">
 <link rel="canonical" href="https://anas-xi.github.io/muscle-os-website/app.html">
 <meta property="og:title" content="Muscle OS app | Workout log, 3D muscles and food in one place">
 <meta property="og:description" content="Log sets in one tap, see what has recovered on a 3D body with 98 muscles, and get calorie targets that follow your weight. English and Arabic. Free for 7 days.">
@@ -26,36 +26,40 @@
 <style>
   .app-hero { padding-block: clamp(36px, 5vw, 72px); }
   .app-hero .split { grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); }
-  .app-hero .small { margin-top: 18px; color: var(--iron-text); }
+  .app-hero .small { margin-top: 18px; color: var(--text-2); }
   .demo { width: min(400px, 100%); margin-inline: auto; }
-  .demo-phone { display: flex; flex-direction: column; height: 650px; border: 9px solid #0A171C; outline: 2px solid var(--iron-line); border-radius: 44px; background: var(--iron-2); overflow: hidden; }
+  .demo-phone { display: flex; flex-direction: column; height: 650px; border: 9px solid #1E212B; outline: 1px solid var(--edge); border-radius: 44px; background: var(--bg); overflow: hidden; }
   .demo-body { flex: 1; min-height: 0; padding: 24px 20px 12px; }
   .site .screen-pane h2 { font-size: 1.35rem; line-height: 1.2; }
-  .screen-pane p { color: var(--iron-text); font-size: 1rem; line-height: 1.45; margin-top: 4px; }
+  .screen-pane p { color: var(--text-2); font-size: 1rem; line-height: 1.45; margin-top: 4px; }
   .screen-pane table { margin-top: 14px; font-variant-numeric: tabular-nums; }
-  .screen-pane th, .screen-pane td { padding: 9px 6px 9px 0; border-color: var(--iron-line); }
-  .screen-pane tr.now td { color: var(--plate); font-weight: 700; }
-  .site .demo-go, .site .demo-go:hover { width: 100%; margin-top: 16px; background: var(--white); font-weight: 700; }
+  .screen-pane th, .screen-pane td { padding: 9px 6px 9px 0; border-color: var(--line); }
+  #pane-workout td { font-stretch: 78%; font-size: 1.25rem; font-weight: 700; }
+  #pane-workout td:last-child { font-stretch: 100%; font-size: .95rem; color: var(--green); }
+  .screen-pane tr.now { outline: 2px solid var(--silver); outline-offset: -1px; border-radius: 10px; }
+  #pane-workout tr.now td:last-child { color: var(--text); }
+  .screen-pane td:first-child, .screen-pane th:first-child { padding-left: 10px; }
+  .site .demo-go, .site .demo-go:hover { width: 100%; margin-top: 16px; background: var(--silver); font-weight: 700; }
   .plates { display: flex; align-items: center; gap: 4px; height: 84px; margin-top: 16px; }
-  .plates::before { content: ''; width: 34px; height: 10px; margin-right: -4px; background: var(--iron-text); }
-  .plates::after { content: ''; flex: 1; height: 14px; margin-left: -4px; background: var(--iron-text); }
-  .plates span { display: grid; place-items: center; width: 34px; height: var(--h); border-radius: 4px; background: var(--white); color: var(--iron); font-weight: 800; font-size: .95rem; }
+  .plates::before { content: ''; width: 34px; height: 10px; margin-right: -4px; background: var(--edge); }
+  .plates::after { content: ''; flex: 1; height: 14px; margin-left: -4px; background: var(--edge); }
+  .plates span { display: grid; place-items: center; width: 34px; height: var(--h); border-radius: 4px; background: var(--card); color: var(--text); font-weight: 800; font-size: .95rem; }
   .bars { margin-top: 18px; }
   .bars > div { padding: 9px 0; }
   .bars dt, .big-row { display: flex; justify-content: space-between; gap: 12px; }
-  .bars dt span { color: var(--iron-text); }
-  .bars dd { height: 10px; margin-top: 6px; border-radius: 5px; background: var(--iron); }
-  .bars i { display: block; width: var(--w); height: 100%; border-radius: 5px; background: var(--iron-text); }
-  .bars .main i { background: var(--plate); }
-  .screen-pane .big { color: var(--white); margin-top: 16px; font-stretch: 118%; font-weight: 800; font-size: 2.3rem; line-height: 1.1; letter-spacing: -.02em; }
+  .bars dt span { color: var(--text-2); }
+  .bars dd { height: 10px; margin-top: 6px; border-radius: 5px; background: var(--card-2); }
+  .bars i { display: block; width: var(--w); height: 100%; border-radius: 5px; background: var(--edge); }
+  .bars .main i { background: var(--silver); }
+  .screen-pane .big { color: var(--text); margin-top: 16px; font-stretch: 78%; font-weight: 800; font-size: 2.8rem; line-height: 1.05; }
   .big small { font-size: 1rem; font-weight: 400; font-stretch: 100%; letter-spacing: 0; }
   .chart { display: block; width: 100%; margin-top: 18px; }
-  .big-row { padding: 11px 0; border-top: 1px solid var(--iron-line); }
-  .screen-tabs { display: grid; grid-template-columns: repeat(4, 1fr); padding: 0 8px 12px; border-top: 1px solid var(--iron-line); background: var(--iron); }
-  .site .screen-tab { min-height: 56px; padding: 8px 2px; border: 0; border-top: 4px solid transparent; background: none; color: var(--iron-text); font-weight: 600; font-size: .95rem; cursor: pointer; }
-  .site .screen-tab[aria-selected="true"] { border-color: var(--plate); color: var(--white); }
+  .big-row { padding: 11px 0; border-top: 1px solid var(--line); }
+  .screen-tabs { display: grid; grid-template-columns: repeat(4, 1fr); padding: 0 8px 12px; border-top: 1px solid var(--line); background: var(--bg); }
+  .site .screen-tab { min-height: 56px; padding: 8px 2px; border: 0; border-top: 4px solid transparent; background: none; color: var(--text-2); font-weight: 600; font-size: .95rem; cursor: pointer; }
+  .site .screen-tab[aria-selected="true"] { border-color: var(--silver); color: var(--text); }
   .site .demo :focus-visible { outline-offset: -4px; box-shadow: none; }
-  .demo > p { margin-top: 18px; color: var(--iron-text); text-align: center; }
+  .demo > p { margin-top: 18px; color: var(--text-2); text-align: center; }
   .rows-2 .row { grid-template-columns: minmax(0,1fr) minmax(0,1.6fr); align-items: baseline; }
   .plan .row-end { white-space: normal; }
   .plan .row-end .btn { min-width: 210px; }
@@ -109,7 +113,7 @@
           <div class="screen-pane" id="pane-workout" role="tabpanel" aria-labelledby="tab-workout" tabindex="0">
             <h2>Low-bar squat</h2>
             <p>Week 4, stop with 1 rep left</p>
-            <div class="plates" role="img" aria-label="Plates on each side: 25, 25, 20, 15 and 10 kg"><span style="--h:84px">25</span><span style="--h:84px">25</span><span style="--h:76px">20</span><span style="--h:66px">15</span><span style="--h:56px">10</span></div>
+            <div class="plates" role="img" aria-label="Plates on each side: 25, 25, 20, 15 and 10 kg"><span style="--h:84px;background:#EF4444;color:#08090C">25</span><span style="--h:84px;background:#EF4444;color:#08090C">25</span><span style="--h:76px;background:#3B82F6;color:#08090C">20</span><span style="--h:66px;background:#F59E0B;color:#08090C">15</span><span style="--h:56px;background:#10B981;color:#08090C">10</span></div>
             <table>
               <thead><tr><th scope="col">Set</th><th scope="col">kg</th><th scope="col">Reps</th><th scope="col">State</th></tr></thead>
               <tbody>
@@ -118,7 +122,7 @@
                 <tr class="now" id="demoSet"><td>3</td><td>210</td><td>4</td><td>Now</td></tr>
               </tbody>
             </table>
-            <button class="btn btn-primary demo-go" id="demoLog" type="button">Log set 3</button>
+            <button class="btn btn-primary demo-go" id="demoLog" type="button">Done, start rest</button>
             <p id="demoMsg" role="status">Tap once to log it.</p>
           </div>
           <div class="screen-pane" id="pane-anatomy" role="tabpanel" aria-labelledby="tab-anatomy" tabindex="0" hidden>
@@ -156,8 +160,8 @@
             <p>Worked out from your own weight and food logs.</p>
             <p class="big num">2,915 <small>kcal a day</small></p>
             <svg class="chart" viewBox="0 0 320 120" role="img" aria-label="Daily weigh-ins jump up and down while the trend line falls steadily">
-              <g fill="#C3D0D2"><circle cx="8" cy="22" r="4"/><circle cx="34" cy="10" r="4"/><circle cx="60" cy="44" r="4"/><circle cx="86" cy="26" r="4"/><circle cx="112" cy="58" r="4"/><circle cx="138" cy="40" r="4"/><circle cx="164" cy="72" r="4"/><circle cx="190" cy="50" r="4"/><circle cx="216" cy="86" r="4"/><circle cx="242" cy="68" r="4"/><circle cx="268" cy="100" r="4"/><circle cx="294" cy="82" r="4"/></g>
-              <path d="M8 18 C90 34 200 66 312 98" fill="none" stroke="#F2BE22" stroke-width="5" stroke-linecap="round"/>
+              <g fill="#94A3B8"><circle cx="8" cy="22" r="4"/><circle cx="34" cy="10" r="4"/><circle cx="60" cy="44" r="4"/><circle cx="86" cy="26" r="4"/><circle cx="112" cy="58" r="4"/><circle cx="138" cy="40" r="4"/><circle cx="164" cy="72" r="4"/><circle cx="190" cy="50" r="4"/><circle cx="216" cy="86" r="4"/><circle cx="242" cy="68" r="4"/><circle cx="268" cy="100" r="4"/><circle cx="294" cy="82" r="4"/></g>
+              <path d="M8 18 C90 34 200 66 312 98" fill="none" stroke="#E2E8F0" stroke-width="5" stroke-linecap="round"/>
             </svg>
             <p>Dots are weigh-ins. The line is your real trend.</p>
             <div style="margin-top:16px">
@@ -292,7 +296,7 @@
   log.addEventListener('click', function () {
     var done = row.classList.toggle('now');
     row.lastElementChild.textContent = done ? 'Now' : 'Done';
-    log.textContent = done ? 'Log set 3' : 'Undo';
+    log.textContent = done ? 'Done, start rest' : 'Undo';
     msg.textContent = done ? 'Tap once to log it.' : 'Logged. Your rest timer starts.';
   });
 })();

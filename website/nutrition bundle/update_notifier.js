@@ -61,7 +61,7 @@
  }
  .update-btn-action {
  background: linear-gradient(135deg, #FFFFFF, #CBD5E1);
- color: #0E1C22;
+ color: #08090C;
  border: none;
  border-radius: 8px;
  padding: 8px 14px;

@@ -1,5 +1,5 @@
 // Muscle OS Website — Service Worker (v7)
-const CACHE_NAME = 'mos-site-v7.0.0';
+const CACHE_NAME = 'mos-site-v8.0.0';
 const CORE_ASSETS = [
   './index.html',
   './app.html',

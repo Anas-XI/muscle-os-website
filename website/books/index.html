@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Muscle OS books | Training, food and recovery by Anas Mo'men</title>
 <meta name="description" content="Six books and 158 chapters on training, nutrition, strength, recovery, sleep and hormones. Read the first chapter of each free, then buy one book or all six.">
-<meta name="theme-color" content="#10222A">
+<meta name="theme-color" content="#08090C">
 <link rel="canonical" href="https://anas-xi.github.io/muscle-os-website/books/index.html">
 <meta property="og:title" content="Muscle OS books | Training, food and recovery by Anas Mo'men">
 <meta property="og:description" content="Six books and 158 chapters on training, nutrition, strength, recovery, sleep and hormones. Read the first chapter of each free, then buy one book or all six.">
@@ -32,26 +32,15 @@
   .buy-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
   .row p + p { margin-top: 4px; }
   .tap { display: inline-flex; align-items: center; min-height: 44px; }
-  .compare td, .compare th { padding: 20px 24px 20px 0; vertical-align: middle; }
-  .compare tbody th { font-size: 1.15rem; border-bottom: 1px solid var(--rule); }
-  .compare td:last-child, .compare th:last-child { padding-right: 0; }
-  .compare .btn { white-space: nowrap; }
-  .compare tbody th { min-width: 180px; }
-  .compare .price { font-size: 1.35rem; white-space: nowrap; }
-  .compare .best > * { background: var(--plate); border-color: var(--plate); }
-  .compare .best > :first-child { padding-left: 18px; }
-  .compare .best > :last-child { padding-right: 18px; }
-  @media (max-width: 860px) {
-    .compare, .compare tbody, .compare tr, .compare th, .compare td { display: block; }
-    .compare thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-    .compare tr { padding: 24px 0; border-bottom: 1px solid var(--rule); }
-    .compare tbody { border-top: 2px solid currentColor; }
-    .site .compare tbody th, .site .compare tbody td { border: 0; padding: 0; }
-    .compare td { margin-top: 8px; }
-    .compare .btn { width: 100%; margin-top: 8px; }
-    .site .compare .best > * { padding: 0; }
-    .compare .best { background: var(--plate); margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); }
-  }
+  .ladder { display: grid; grid-template-columns: 1fr 1.25fr 1fr; align-items: center; gap: 20px; }
+  .step { display: flex; flex-direction: column; gap: 12px; padding: clamp(22px, 2.6vw, 34px); border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+  .step.pick { border: 2px solid var(--silver); background: var(--card-2); padding-block: clamp(30px, 3.6vw, 48px); }
+  .step .btn { margin-top: 8px; }
+  .step .link { align-self: center; padding: 8px 0; }
+  .step .tag { color: var(--text-2); font-weight: 600; }
+  .step.pick .price { font-size: 2.7rem; }
+  .ladder-foot { margin-top: 28px; }
+  @media (max-width: 860px) { .ladder { grid-template-columns: minmax(0,1fr); } .step.pick { order: -1; } }
 </style>
 </head>
 <body class="site">
@@ -88,7 +77,7 @@
     <div>
       <h1>Learn to plan your own training and food</h1>
       <p class="lead">I put everything I teach into six books. Read them online or download the PDF, and keep them for life. The first chapter of each one is free, with no sign-up.</p>
-      <div class="actions"><a class="link tap" href="../samples/index.html">Read the free chapters</a><a class="link tap" href="#which">Which one do I need?</a></div>
+      <div class="actions"><a class="link tap" href="../samples/index.html">Read the free chapters</a><a class="link tap" href="#bundles">Compare one, two or six</a></div>
       <dl class="facts">
         <div><dt>6</dt><dd>books</dd></div>
         <div><dt>158</dt><dd>chapters</dd></div>
@@ -160,18 +149,15 @@
 <section class="band band-white" id="bundles">
   <div class="wrap">
     <div class="band-head">
-      <h2>Compare the bundles</h2>
-      <p class="lead">For when one book is too little and six is too many.</p>
+      <h2>One book, two or all six</h2>
+      <p class="lead">Not sure where to start? Take the Foundation bundle. It covers food and training, the two things that move everything else.</p>
     </div>
-    <table class="compare">
-      <thead><tr><th scope="col">Bundle</th><th scope="col">What you get</th><th scope="col">Price</th><th scope="col"><span hidden>Buy</span></th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Training bundle</th><td>The training book, plus one month of PRO training access.</td><td class="price"><span data-egp="650 EGP" data-usd="$13">650 EGP</span></td><td><a class="btn btn-line btn-sm" href="../products/training-bundle.html">See the training bundle</a></td></tr>
-        <tr><th scope="row">Nutrition bundle</th><td>The nutrition book, plus one month of PRO access to the calorie tool.</td><td class="price"><span data-egp="650 EGP" data-usd="$13">650 EGP</span></td><td><a class="btn btn-line btn-sm" href="../products/nutrition-bundle.html">See the nutrition bundle</a></td></tr>
-        <tr><th scope="row">Both books</th><td>Diet and nutrition with Training and programming, 60 chapters. Saves <span data-egp="200 EGP" data-usd="$4">200 EGP</span>. <a class="link" href="muscle_os_sample.html">Read four free chapters</a></td><td class="price"><span data-egp="800 EGP" data-usd="$16">800 EGP</span></td><td><a class="btn btn-line btn-sm" href="../order.html?product=both_books">Buy both books</a></td></tr>
-        <tr class="best"><th scope="row">All six books</th><td>Every book, 158 chapters. Saves <span data-egp="1,000 EGP" data-usd="$20">1,000 EGP</span>.</td><td class="price"><span data-egp="2,000 EGP" data-usd="$40">2,000 EGP</span></td><td><a class="btn btn-dark btn-sm" data-main-cta href="../order.html?product=master_book">Buy all six</a></td></tr>
-      </tbody>
-    </table>
+    <div class="ladder">
+      <div class="step"><h3>One book</h3><p class="price"><span data-egp="500 EGP" data-usd="$10">500 EGP</span></p><p>For one clear problem, like sleep or a stuck bench press.</p><a class="btn btn-line" href="#which">Pick a book</a></div>
+      <div class="step pick"><p class="tag">Best place to start</p><h3>Foundation bundle</h3><p class="price"><span data-egp="800 EGP" data-usd="$16">800 EGP</span></p><p>Diet and nutrition with Training and programming. 60 chapters. You save <span data-egp="200 EGP" data-usd="$4">200 EGP</span>.</p><a class="btn btn-primary" href="../order.html?product=both_books">Get both books</a><a class="link" href="../products/foundation-bundle.html">See what's inside</a></div>
+      <div class="step"><h3>All six books</h3><p class="price"><span data-egp="2,000 EGP" data-usd="$40">2,000 EGP</span></p><p>Everything, 158 chapters. You save <span data-egp="1,000 EGP" data-usd="$20">1,000 EGP</span>, so two of the six are free.</p><a class="btn btn-line" data-main-cta href="../order.html?product=master_book">Buy all six</a></div>
+    </div>
+    <p class="ladder-foot">Want me to do the planning? <a class="link" href="../index.html#coaching">1-on-1 coaching</a> includes the app and every book.</p>
   </div>
 </section>
 

@@ -9,7 +9,7 @@
 <meta name="robots" content="noindex">
 <title>Book reader | Muscle OS books</title>
 <meta name="description" content="Read your Muscle OS books online or download the PDF with the access code from your order.">
-<meta name="theme-color" content="#10222A">
+<meta name="theme-color" content="#08090C">
 <link rel="canonical" href="https://anas-xi.github.io/muscle-os-website/pdf/viewer.html">
 <meta property="og:title" content="Book reader | Muscle OS books">
 <meta property="og:description" content="Read your Muscle OS books online or download the PDF with the access code from your order.">
@@ -23,22 +23,22 @@
 <link rel="stylesheet" href="../assets/css/fonts.css">
 <link rel="stylesheet" href="../assets/css/site.css">
 <style>
-body.site{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--iron);color:#fff;opacity:0;transition:opacity .2s}
+body.site{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:#fff;opacity:0;transition:opacity .2s}
 body.site.loaded{opacity:1}
-.mos-nav{position:sticky;top:0;z-index:99;background:var(--iron);border-bottom:1px solid var(--iron-line);transition:transform .2s}
+.mos-nav{position:sticky;top:0;z-index:99;background:var(--bg);border-bottom:1px solid var(--line);transition:transform .2s}
 .mos-nav.nav-hidden{transform:translateY(-100%)}
 .mos-nav-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;max-width:1180px;margin:0 auto;padding:6px 24px}
 .mos-nav a{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:600;text-decoration:none}
 .mos-nav a:hover{text-decoration:underline}
 .mos-brand{font-weight:800;font-stretch:125%}
 .mos-nav-links{display:flex;gap:24px}
-.toolbar{display:none;align-items:center;justify-content:center;gap:10px;padding:8px 16px;background:var(--iron-2);border-bottom:1px solid var(--iron-line)}
+.toolbar{display:none;align-items:center;justify-content:center;gap:10px;padding:8px 16px;background:var(--card);border-bottom:1px solid var(--line)}
 .toolbar .filename{margin-right:auto;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.toolbar button,.unlock-row button{min-height:44px;min-width:44px;padding:8px 16px;border:2px solid var(--iron-line);border-radius:6px;background:transparent;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.toolbar button,.unlock-row button{min-height:44px;min-width:44px;padding:8px 16px;border:2px solid var(--line);border-radius:6px;background:transparent;color:#fff;font:inherit;font-weight:700;cursor:pointer}
 .toolbar button:hover{border-color:#fff}
-.toolbar button:disabled{opacity:.45;cursor:default;border-color:var(--iron-line)}
-.toolbar .dl,.unlock-row button{background:var(--plate);border-color:var(--plate);color:var(--iron)}
-.toolbar .dl:hover,.unlock-row button:hover{background:var(--plate-hover);border-color:var(--plate-hover)}
+.toolbar button:disabled{opacity:.45;cursor:default;border-color:var(--line)}
+.toolbar .dl,.unlock-row button{background:var(--silver);border-color:var(--silver);color:var(--on-silver)}
+.toolbar .dl:hover,.unlock-row button:hover{background:var(--silver-2);border-color:var(--silver-2)}
 .page-info,.zoom-info{min-width:56px;text-align:center;font-variant-numeric:tabular-nums}
 .page-info{min-width:90px}
 #viewerContainer{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;overflow:auto;padding:20px 0;-webkit-overflow-scrolling:touch}
@@ -51,35 +51,35 @@ body.reading .mos-footer{display:none}
 body.reading .mos-nav{position:static;transform:none}
 body.reading #viewerContainer{min-height:0;background:#0A171D}
 .loading,.error-state{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:40px 24px;text-align:center}
-.spinner{width:36px;height:36px;border:4px solid var(--iron-line);border-top-color:var(--plate);border-radius:50%;animation:spin .8s linear infinite}
+.spinner{width:36px;height:36px;border:4px solid var(--line);border-top-color:var(--silver);border-radius:50%;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .error-state h2{font-size:1.6rem}
-.error-state p{max-width:44ch;color:var(--iron-text)}
+.error-state p{max-width:44ch;color:var(--text-2)}
 .error-state a,.unlock a,.mos-footer a{display:inline-flex;align-items:center;min-height:44px;color:#fff}
 .library,.unlock{width:100%;padding:48px 24px 64px}
 .lib-wrap{max-width:860px;margin:0 auto}
 .site .library h1{font-size:clamp(2.2rem,5vw,3.4rem)}
-.lib-sub{margin-top:14px;font-size:1.15rem;color:var(--iron-text)}
+.lib-sub{margin-top:14px;font-size:1.15rem;color:var(--text-2)}
 .lib-section{margin-top:48px}
 .site .lib-section h2{font-size:1.5rem}
 .lib-section ul{list-style:none;margin:16px 0 0;padding:0;border-top:2px solid #fff}
-.lib-section li{border-bottom:1px solid var(--iron-line)}
+.lib-section li{border-bottom:1px solid var(--line)}
 .lib-section a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:4px 24px;padding:16px 0;color:#fff;text-decoration:none}
 .lib-name{font-weight:700;font-size:1.1rem}
-.lib-section a:hover .lib-name{text-decoration:underline;text-decoration-color:var(--plate);text-decoration-thickness:3px;text-underline-offset:4px}
-.lib-desc{color:var(--iron-text)}
+.lib-section a:hover .lib-name{text-decoration:underline;text-decoration-color:var(--silver);text-decoration-thickness:3px;text-underline-offset:4px}
+.lib-desc{color:var(--text-2)}
 .unlock-card{max-width:520px;margin:0 auto}
 .site .unlock-card h1{font-size:clamp(1.9rem,5vw,2.6rem)}
-#unlockText{margin-top:14px;color:var(--iron-text)}
+#unlockText{margin-top:14px;color:var(--text-2)}
 .unlock-card label{display:block;margin:28px 0 8px;font-weight:700}
 .unlock-row{display:flex;gap:10px}
-.unlock-row input{flex:1;min-width:0;min-height:52px;padding:10px 14px;border:2px solid #fff;border-radius:6px;background:#fff;color:var(--iron);font:inherit;text-transform:uppercase}
-.unlock-row input::placeholder{color:var(--steel);text-transform:none}
+.unlock-row input{flex:1;min-width:0;min-height:52px;padding:10px 14px;border:2px solid #fff;border-radius:6px;background:#fff;color:var(--text);font:inherit;text-transform:uppercase}
+.unlock-row input::placeholder{color:var(--text-2);text-transform:none}
 .unlock-row button:disabled{opacity:.6;cursor:default}
-.unlock-error{margin-top:14px;padding:12px 14px;border-radius:6px;background:#fff;color:var(--bad);font-weight:600}
-.unlock-links{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:28px;padding-top:12px;border-top:1px solid var(--iron-line)}
-.mos-footer{padding:16px 24px;border-top:1px solid var(--iron-line);text-align:center}
-.site :focus-visible{outline:3px solid var(--plate);outline-offset:3px}
+.unlock-error{margin-top:14px;padding:12px 14px;border-radius:6px;background:#fff;color:var(--red);font-weight:600}
+.unlock-links{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:28px;padding-top:12px;border-top:1px solid var(--line)}
+.mos-footer{padding:16px 24px;border-top:1px solid var(--line);text-align:center}
+.site :focus-visible{outline:3px solid var(--silver);outline-offset:3px}
 @media(max-width:700px){.toolbar{gap:8px;padding:8px 12px}.toolbar .filename,.toolbar .page-btn{display:none}.toolbar .page-info{min-width:60px;margin-right:auto}.toolbar .zoom-info{min-width:48px}.toolbar button{padding:8px 10px;font-size:.95rem;white-space:nowrap}#viewerContainer{padding:12px 0}.mos-nav-inner{padding:4px 16px;column-gap:8px}.mos-nav-links{gap:14px}.library,.unlock{padding:32px 20px 48px}.lib-section a{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>

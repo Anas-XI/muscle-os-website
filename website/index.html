@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Coach Anas Mo'men | Strength and muscle coaching, app and books</title>
 <meta name="description" content="1-on-1 coaching from Anas Mo'men, a raw powerlifter with a 700 kg+ total at about 82 kg. Training, food and weekly video checks. Plus the Muscle OS app, six books and free calculators.">
-<meta name="theme-color" content="#10222A">
+<meta name="theme-color" content="#08090C">
 <meta property="og:title" content="Train with Coach Anas Mo'men">
 <meta property="og:description" content="1-on-1 coaching, the Muscle OS app, six training and nutrition books, and free calculators.">
 <meta property="og:image" content="https://anas-xi.github.io/muscle-os-website/assets/photos/share.jpg">
@@ -44,13 +44,19 @@
   .offer .lead { margin-top: 18px; }
   .offer .price small { display: block; margin-top: 6px; }
   .offer .price { font-size: clamp(2.6rem, 5vw, 4rem); }
-  .phone { width: min(330px, 100%); margin-inline: auto; padding: 22px 18px 24px; border: 8px solid #0A171C; outline: 2px solid var(--iron-line); border-radius: 40px; background: var(--iron-2); }
-  .phone h3 { font-size: 1.2rem; }
-  .phone p { color: var(--iron-text); font-size: .95rem; }
-  .phone table { margin-top: 16px; }
-  .phone th, .phone td { border-color: var(--iron-line); padding: 12px 6px 12px 0; font-variant-numeric: tabular-nums; }
-  .phone tr.now td { font-weight: 700; color: var(--plate); }
-  .phone .rest { margin-top: 18px; padding: 13px; border-radius: 8px; background: var(--plate); color: var(--iron); font-weight: 700; text-align: center; }
+  .found { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 40px; margin-bottom: 40px; padding: clamp(20px, 2.6vw, 32px); border: 1px solid var(--edge); border-radius: 14px; background: var(--card-2); }
+  .found p { margin-top: 6px; max-width: 60ch; }
+  .phone { width: min(340px, 100%); margin-inline: auto; padding: 24px 16px 20px; border: 8px solid #1E212B; outline: 1px solid var(--edge); border-radius: 44px; background: var(--bg); }
+  .phone p { color: var(--text-2); font-size: .95rem; }
+  .phone .prog { height: 6px; margin: 14px 0 16px; border-radius: 3px; background: linear-gradient(90deg, var(--green) 58%, var(--card-2) 0); }
+  .phone .set { display: grid; grid-template-columns: 24px 1fr 1fr 34px; align-items: center; gap: 10px; margin-top: 8px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+  .phone .set b { font-stretch: 78%; font-size: 1.5rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .phone .set small { margin-left: 4px; color: var(--text-2); font-size: .85rem; font-weight: 400; font-stretch: 100%; }
+  .phone .set i { width: 26px; height: 26px; border: 2px solid var(--edge); border-radius: 50%; }
+  .phone .set.ok i { border: 0; background: var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2308090C' stroke-width='3.500' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.500l4 4 8-9'/%3E%3C/svg%3E") center/80% no-repeat; }
+  .phone .set.now { border: 2px solid var(--silver); padding: 14px; }
+  .phone .go { margin-top: 14px; padding: 15px; border-radius: 10px; background: var(--silver); color: var(--on-silver); font-weight: 700; text-align: center; }
+  .phone .next { display: flex; justify-content: space-between; margin-top: 14px; }
   .close-cta .wrap { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 28px; }
   .close-cta .lead { margin-top: 14px; }
   .tools-foot { margin-top: 28px; }
@@ -170,13 +176,12 @@
     <div class="phone" role="img" aria-label="Example of a workout in the Muscle OS app: squat, three sets, third set in progress">
       <h3>Squat</h3>
       <p>Lower body, exercise 1 of 5</p>
-      <table>
-        <tr><th>Set</th><th>kg</th><th>Reps</th><th></th></tr>
-        <tr><td>1</td><td>140</td><td>5</td><td>Done</td></tr>
-        <tr><td>2</td><td>150</td><td>5</td><td>Done</td></tr>
-        <tr class="now"><td>3</td><td>155</td><td>5</td><td>Now</td></tr>
-      </table>
-      <div class="rest">Rest 2:14</div>
+      <div class="prog"></div>
+      <div class="set ok"><span>1</span><b>140<small>kg</small></b><b>5<small>reps</small></b><i></i></div>
+      <div class="set ok"><span>2</span><b>150<small>kg</small></b><b>5<small>reps</small></b><i></i></div>
+      <div class="set now"><span>3</span><b>155<small>kg</small></b><b>5<small>reps</small></b><i></i></div>
+      <div class="go">Done, start rest</div>
+      <p class="next"><span>Next</span><span>Romanian deadlift</span></p>
     </div>
   </div>
 </section>
@@ -192,6 +197,10 @@
         <p class="price"><span data-egp="2,000 EGP" data-usd="$40">2,000 EGP</span> <small>for all six</small></p>
         <a class="btn btn-primary btn-lg btn-block" href="order.html?product=master_book">Buy all six and save <span data-egp="1,000 EGP" data-usd="$20">1,000 EGP</span></a>
       </div>
+    </div>
+    <div class="found">
+      <div><h3>New to this? Start with the Foundation bundle</h3><p>Diet and nutrition with Training and programming. 60 chapters for <span data-egp="800 EGP" data-usd="$16">800 EGP</span>, so you save <span data-egp="200 EGP" data-usd="$4">200 EGP</span>.</p></div>
+      <div class="row-end"><a class="link" href="products/foundation-bundle.html">What's inside</a><a class="btn btn-line" href="order.html?product=both_books">Get both books</a></div>
     </div>
     <div class="rows">
       <div class="row">
@@ -226,7 +235,7 @@
       </div>
     </div>
     <div class="actions tools-foot">
-      <a class="link" href="books/index.html">Compare books and bundles</a>
+      <a class="link" href="books/index.html#bundles">Compare one, two or all six</a>
       <div class="curr" role="group" aria-label="Show prices in">
         <button type="button" data-curr="EGP" aria-pressed="true">EGP</button>
         <button type="button" data-curr="USD" aria-pressed="false">USD</button>
@@ -245,7 +254,7 @@
       <a class="row" href="tools/tdee_macro_calculator.html"><h3>How much should I eat?</h3><p>Your calories, protein, carbs and fat for cutting, maintaining or gaining.</p><span class="link">Calculate</span></a>
       <a class="row" href="tools/volume_set_calculator.html"><h3>How many sets should I do?</h3><p>Weekly sets for each muscle, based on your experience and recovery.</p><span class="link">Calculate</span></a>
       <a class="row" href="tools/rpe_load_calculator.html"><h3>What weight goes on the bar?</h3><p>Working weights, warm-ups and back-off sets from a recent lift.</p><span class="link">Calculate</span></a>
-      <a class="row" href="tools/split_selector_quiz.html"><h3>Which split fits my week?</h3><p>Eight questions about your schedule and recovery.</p><span class="link">Take the quiz</span></a>
+      <a class="row" href="tools/split_selector_quiz.html"><h3>Which split fits my week?</h3><p>Five questions about your schedule and recovery.</p><span class="link">Take the quiz</span></a>
     </div>
     <p class="tools-foot">Prefer to read? There are <a class="link" href="guides/index.html">six free guides</a> you can print, and short answers in the <a class="link" href="knowledge-hub/index.html">knowledge hub</a>.</p>
   </div>
@@ -267,18 +276,10 @@
   </div>
 </section>
 
-<section class="band">
-  <div class="wrap">
-    <div class="band-head"><h2>What athletes say</h2></div>
-    <div class="quotes">
-      <figure><blockquote>"Working with Coach Anas changed how I approach volume. My squat jumped from 140kg to 180kg in 16 weeks while keeping fatigue manageable. Logging inside Muscle OS makes every session seamless."</blockquote><figcaption>Omar K.<span>Powerlifting, +40 kg squat</span></figcaption></figure>
-      <figure><blockquote>"The engineering approach to biomechanics fixed my recurring shoulder discomfort on bench. We dialed in grip width and active ROM, and I hit a 20kg bench PR 3 months later."</blockquote><figcaption>Youssef M.<span>Muscle gain, +20 kg bench</span></figcaption></figure>
-      <figure><blockquote>"The EMA adaptive TDEE engine took all the panic out of my cut. Down 9kg in 12 weeks while maintaining all my compound numbers. Best coaching investment I've ever made."</blockquote><figcaption>Ahmed S.<span>Fat loss, down 9 kg</span></figcaption></figure>
-    </div>
-  </div>
-</section>
+<!-- TESTIMONIALS: none for now. When you have real ones (with written consent, see privacy.html),
+     paste the block from "Add a testimonial" in README.md on the next line. -->
 
-<section class="band band-white" id="faq">
+<section class="band" id="faq">
   <div class="wrap wrap-narrow">
     <div class="band-head"><h2>Questions people ask</h2></div>
     <div class="faq">
