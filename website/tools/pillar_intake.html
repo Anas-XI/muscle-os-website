@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client https://accounts.google.com https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style https://www.gstatic.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: https://*.googleusercontent.com https://accounts.google.com https://www.gstatic.com https://ssl.gstatic.com; frame-src 'self' https://accounts.google.com/gsi/ https://accounts.google.com; connect-src 'self' https://muscleos-access-control.muscleos.workers.dev https://accounts.google.com/gsi/ https://accounts.google.com; frame-ancestors 'self'; base-uri 'self'">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pillar Intake — Muscle OS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="../assets/css/mos-nav.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--mos-font-body);background:var(--mos-bg);color:var(--mos-text);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:24px 16px}
+.container{width:100%;max-width:820px}
+.header{text-align:center;margin-bottom:20px}
+.header h1{font-family:var(--mos-font-display);font-size:1.95rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:1px}
+.header p{font-size:.86rem;color:var(--mos-text-muted);margin-top:6px}
+.stepper{display:flex;gap:4px;background:rgba(8, 9, 12,.6);border:1px solid var(--mos-border);border-radius:12px;padding:4px;margin-bottom:18px}
+.step{flex:1;text-align:center;padding:10px 6px;min-height:44px;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.4px;color:var(--mos-text-muted);cursor:pointer;transition:all .2s;border-radius:8px}
+.step:hover{color:var(--mos-text)}
+.step.active{background:var(--accent);color:var(--mos-bg);font-weight:700}
+.step.done{color:var(--mos-text-secondary);background:rgba(226,232,240,0.06)}
+.step .num{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;font-size:.72rem;font-weight:700;margin-right:6px;background:rgba(255,255,255,0.08)}
+.step.active .num{background:var(--mos-bg);color:var(--accent)}
+.step.done .num{background:rgba(226,232,240,.18);color:var(--mos-text)}
+.step-content{display:none;animation:fadeSlideIn .35s ease-out}
+.step-content.active{display:block}
+@keyframes fadeSlideIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.card{background:var(--mos-card);border:1px solid var(--mos-border);border-radius:16px;padding:22px;margin-bottom:16px}
+.card-title{font-family:var(--mos-font-display);font-size:1.05rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--accent);border-bottom:1px solid var(--mos-border-subtle);padding-bottom:8px;margin-bottom:16px}
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-size:.76rem;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--mos-text-secondary);margin-bottom:6px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+input,select,textarea{width:100%;min-height:44px;padding:10px 12px;background:rgba(8, 9, 12,.65);border:1.5px solid var(--mos-border);border-radius:8px;color:var(--mos-text);font-family:var(--mos-font-mono);font-size:.86rem;outline:none;transition:border-color .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+textarea{font-family:var(--mos-font-body);resize:vertical;min-height:64px}
+select{font-family:var(--mos-font-body);cursor:pointer;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7' viewBox='0 0 12 8'%3E%3Cpath fill='%23FAFAF8' opacity='0.65' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;padding-right:32px}
+select option{background:var(--mos-card);color:var(--mos-text)}
+
+/* Pillar Cards */
+.pillar-card{background:rgba(8, 9, 12,.45);border-radius:12px;padding:16px;margin-bottom:12px;border:1px solid var(--mos-border-subtle);transition:border-color .2s}
+.pillar-card:hover{border-color:var(--mos-border)}
+.pillar-card .p-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.pillar-card .p-name{font-family:var(--mos-font-display);font-size:.95rem;font-weight:600;color:var(--mos-text);text-transform:uppercase;letter-spacing:.4px}
+.pillar-card .p-code{font-size:.72rem;color:var(--mos-text-muted);font-weight:600;letter-spacing:1px;margin-left:6px}
+.pillar-card .p-desc{font-size:.8rem;color:var(--mos-text-muted);margin-bottom:10px;line-height:1.45}
+.slider-row{display:grid;grid-template-columns:72px 1fr 72px;gap:10px;align-items:center}
+.slider-label{font-size:.74rem;font-weight:600;text-transform:uppercase;letter-spacing:.6px;text-align:center}
+.slider-label.current{color:var(--mos-text-muted)}
+.slider-label.desired{color:var(--accent)}
+.slider-wrap{position:relative;padding:6px 0;display:flex;flex-direction:column;gap:8px}
+.slider-wrap input[type=range]{width:100%;min-height:auto;padding:0;border:none;height:6px;-webkit-appearance:none;appearance:none;background:rgba(250,250,248,.14);border-radius:4px;outline:none;cursor:pointer}
+.slider-wrap input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--accent);cursor:pointer;border:2px solid var(--mos-card);transition:transform .15s}
+.slider-wrap input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.15)}
+.slider-wrap input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--accent);cursor:pointer;border:2px solid var(--mos-card)}
+.slider-value{font-family:var(--mos-font-mono);font-size:.92rem;font-weight:700;text-align:center;min-width:24px}
+.slider-value.current{color:var(--mos-text-secondary)}
+.slider-value.desired{color:var(--accent)}
+.gap-bar{height:5px;border-radius:3px;margin:4px auto 0;transition:all .3s;background:rgba(250,250,248,.08);max-width:140px}
+.gap-bar.high{background:var(--accent);width:100%}
+.gap-bar.medium{background:rgba(226, 232, 240,.55);width:60%}
+.gap-bar.low{background:rgba(250,250,248,.2);width:30%}
+.gap-bar.zero{background:rgba(16,185,129,.45);width:20%}
+.gap-label{font-size:.74rem;padding-right:2px;margin-top:2px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;display:block}
+.gap-label.high{color:var(--accent)}
+.gap-label.medium{color:var(--mos-text-secondary)}
+.gap-label.low{color:var(--mos-text-muted)}
+.gap-label.zero{color:var(--mos-emerald)}
+
+/* Buttons */
+.btn-group{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn-primary{padding:12px 18px;min-height:46px;background:linear-gradient(135deg, #FFFFFF, #CBD5E1);color:var(--mos-bg);border:none;border-radius:10px;font-family:var(--mos-font-display);font-size:.95rem;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;cursor:pointer;transition:opacity .2s,transform .15s;flex:1;min-width:160px;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn-primary:hover{opacity:.92}
+.btn-primary:active{transform:scale(.98)}
+.btn-primary:disabled{opacity:.35;cursor:default}
+.btn-secondary{padding:12px 20px;min-height:46px;background:transparent;border:1.5px solid var(--mos-border);border-radius:10px;color:var(--mos-text-secondary);font-family:var(--mos-font-body);font-size:.82rem;font-weight:600;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn-secondary:hover{border-color:var(--accent);color:var(--mos-text)}
+
+/* Results */
+.result-box{display:none;background:var(--mos-card);border-radius:16px;padding:24px 20px;margin-top:16px;text-align:center;border:1.5px solid rgba(226, 232, 240,.25)}
+.result-box.show{display:block;animation:fadeSlideIn .4s ease-out}
+.result-box .rb-icon{font-size:2.4rem;margin-bottom:8px}
+.result-box .rb-title{font-family:var(--mos-font-display);font-size:1.25rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.5px}
+.result-box .rb-detail{font-size:.86rem;color:var(--mos-text-secondary);margin-top:8px;line-height:1.6}
+.result-box .rb-pillars{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.result-box .rb-pill{background:var(--mos-accent-dim);border:1px solid rgba(226, 232, 240,.28);border-radius:6px;padding:5px 10px;font-size:.75rem;font-weight:600;color:var(--accent)}
+.result-box .rb-pill.sec{background:rgba(250,250,248,.04);border-color:var(--mos-border);color:var(--mos-text-muted)}
+.result-box .rb-error{color:var(--mos-danger);font-size:.82rem;margin-top:10px}
+
+/* Summary review */
+.review-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.review-item{padding:10px 12px;background:rgba(8, 9, 12,.45);border:1px solid var(--mos-border-subtle);border-radius:8px}
+.review-item .ri-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.8px;color:var(--mos-text-muted);font-weight:600}
+.review-item .ri-value{font-family:var(--mos-font-mono);font-size:.85rem;color:var(--mos-text);margin-top:4px}
+.review-section{margin-bottom:14px}
+.review-section .rs-title{font-family:var(--mos-font-display);font-size:.9rem;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:.4px;margin-bottom:8px;border-bottom:1px solid var(--mos-border-subtle);padding-bottom:4px}
+
+/* Loading */
+.loading{display:none;text-align:center;padding:30px 0}
+.loading.show{display:block}
+.spinner{width:32px;height:32px;border:3px solid rgba(226, 232, 240,.15);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite;margin:0 auto 10px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading .lt{font-size:.86rem;color:var(--mos-text-secondary)}
+.loading .ld{font-size:.76rem;color:var(--mos-text-muted);margin-top:4px}
+
+.footer{text-align:center;margin-top:24px;font-size:.78rem;color:var(--mos-text-muted)}
+.footer a{color:var(--accent);text-decoration:none;font-weight:500}
+
+@media(max-width:600px){
+  .form-row,.form-row-3{grid-template-columns:1fr}
+  .slider-row{grid-template-columns:56px 1fr 56px;gap:6px}
+  .review-grid{grid-template-columns:1fr}
+  .pillar-card{padding:14px}
+  .step{font-size:.72rem;padding:8px 4px}
+  .step .num{width:16px;height:16px;font-size:.7rem;margin-right:3px}
+}
+</style>
+</head>
+<body>
+<nav class="mos-nav"></nav>
+
+<div class="container" id="app">
+  <div class="header">
+    <h1>Muscle OS</h1>
+    <p>Pillar-Based Program Intake — powered by vault science</p>
+  </div>
+
+  <div class="stepper">
+    <div class="step active" data-step="1"><span class="num">1</span> Basics</div>
+    <div class="step" data-step="2"><span class="num">2</span> Training</div>
+    <div class="step" data-step="3"><span class="num">3</span> Pillars</div>
+    <div class="step" data-step="4"><span class="num">4</span> Review</div>
+  </div>
+
+  <!-- STEP 1: Basic Info -->
+  <div class="step-content active" data-step="1">
+    <div class="card">
+      <div class="card-title">Client Information</div>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="name" placeholder="e.g. John Doe" value="">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Age</label>
+          <input type="number" id="age" placeholder="30" min="16" max="99" value="30">
+        </div>
+        <div class="form-group">
+          <label>Sex</label>
+          <select id="sex"><option value="male">Male</option><option value="female">Female</option></select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Body Weight</label>
+          <input type="text" id="bodyweight" placeholder="e.g. 80 kg or 176 lb" value="80 kg">
+        </div>
+        <div class="form-group">
+          <label>Height</label>
+          <input type="text" id="height" placeholder="e.g. 175 cm or 5'9" value="175 cm">
+        </div>
+      </div>
+    </div>
+    <div class="btn-group">
+      <div style="flex:1"></div>
+      <button class="btn-primary" onclick="goStep(2)">Next →</button>
+    </div>
+  </div>
+
+  <!-- STEP 2: Training & Goals -->
+  <div class="step-content" data-step="2">
+    <div class="card">
+      <div class="card-title">Goals &amp; Training Background</div>
+      <div class="form-group">
+        <label>Primary Goal</label>
+        <select id="goal">
+          <option value="muscle">Build Muscle (Hypertrophy)</option>
+          <option value="fat_loss">Fat Loss</option>
+          <option value="strength">Get Stronger</option>
+          <option value="recomp">Body Recomposition</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Training Experience</label>
+          <select id="experience">
+            <option value="beginner">Less than 1 year</option>
+            <option value="intermediate" selected>1-3 years</option>
+            <option value="advanced">3+ years</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Training Days / Week</label>
+          <select id="training_days">
+            <option value="1-2">1-2 days</option>
+            <option value="3-4" selected>3-4 days</option>
+            <option value="5+">5+ days</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Session Length</label>
+          <select id="session_length">
+            <option value="under45">Under 45 min</option>
+            <option value="45-75" selected>45-75 min</option>
+            <option value="75-100">75-100 min</option>
+            <option value="over100">100+ min</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Current Split</label>
+          <select id="current_split">
+            <option value="">None / not sure</option>
+            <option value="full_body">Full Body</option>
+            <option value="upper_lower">Upper / Lower</option>
+            <option value="push_pull_legs">Push / Pull / Legs</option>
+            <option value="bro_split">Body Part Split</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Injuries or Limitations (comma-separated, optional)</label>
+        <textarea id="injuries" placeholder="e.g. knee pain, lower back tightness"></textarea>
+      </div>
+    </div>
+    <div class="btn-group">
+      <button class="btn-secondary" onclick="goStep(1)">← Back</button>
+      <button class="btn-primary" onclick="goStep(3)">Next →</button>
+    </div>
+  </div>
+
+  <!-- STEP 3: Pillar Sliders -->
+  <div class="step-content" data-step="3">
+    <div class="card">
+      <div class="card-title">Pillar Assessment</div>
+      <p style="font-size:.6rem;color:var(--mos-text-muted, #8B95A7);margin-bottom:12px;line-height:1.4">
+        For each pillar, rate where you are <strong>currently</strong> (left) and where you
+        <strong>want to be</strong> (right). The gap tells us what to prioritise.
+      </p>
+      <div id="pillarContainer"></div>
+    </div>
+    <div class="btn-group">
+      <button class="btn-secondary" onclick="goStep(2)">← Back</button>
+      <button class="btn-primary" onclick="goStep(4)">Review →</button>
+    </div>
+  </div>
+
+  <!-- STEP 4: Review & Generate -->
+  <div class="step-content" data-step="4">
+    <div class="card">
+      <div class="card-title">Review &amp; Generate Program</div>
+      <div class="review-section">
+        <div class="rs-title">Client</div>
+        <div class="review-grid" id="reviewClient"></div>
+      </div>
+      <div class="review-section">
+        <div class="rs-title">Pillar Gaps (highest first)</div>
+        <div id="reviewPillars"></div>
+      </div>
+    </div>
+    <div class="loading" id="loading">
+      <div class="spinner"></div>
+      <div class="lt">Generating your program...</div>
+      <div class="ld">Querying vault, applying book engine rules, and rendering PDF</div>
+    </div>
+    <div class="result-box" id="resultBox">
+      <div class="rb-icon">✅</div>
+      <div class="rb-title" id="resultTitle">Program Generated</div>
+      <div class="rb-detail" id="resultDetail"></div>
+      <div class="rb-pillars" id="resultPillars"></div>
+      <div style="margin-top:14px">
+        <a id="downloadLink" class="btn-primary" style="display:inline-block;padding:10px 28px;text-decoration:none;font-size:.8rem" href="#">Download PDF</a>
+      </div>
+      <div class="rb-error" id="resultError"></div>
+    </div>
+    <div class="btn-group">
+      <button class="btn-secondary" onclick="goStep(3)">← Back</button>
+      <button class="btn-primary" id="generateBtn" onclick="generateProgram()">Generate Program</button>
+    </div>
+  </div>
+
+  <div class="footer">
+    Muscle OS — Pillar Intake Tool &bull; Data processed locally
+  </div>
+</div>
+
+<script>
+const PILLARS = [
+  { code:"P1", name:"P1 - Diet Maxing", desc:"How optimised is your nutrition for your goals? (calories, macros, food quality, meal timing)" },
+  { code:"P2", name:"P2 - Training Maxing", desc:"How effective is your training? (progressive overload, exercise selection, periodisation)" },
+  { code:"P3", name:"P3 - Sleep Maxing", desc:"How consistent and restorative is your sleep? (duration, quality, schedule, hygiene)" },
+  { code:"P4", name:"P4 - Recovery Maxing", desc:"How well does your body recover between sessions? (deloads, mobility, stress management)" },
+  { code:"P5", name:"P5 - Strength Maxing", desc:"How focused are you on building strength? (intensity, heavy compounds, peaking protocols)" },
+  { code:"P6", name:"P6 - Fatigue Management", desc:"How well do you manage accumulated fatigue? (volume balance, CNS recovery, auto-regulation)" },
+  { code:"P7", name:"P7 - Adherence Engineering", desc:"How consistent are you with your routine? (habit systems, barriers, accountability)" },
+  { code:"P8", name:"P8 - Individualization", desc:"How well does your program fit your unique context? (schedule, preferences, lifestyle)" },
+  { code:"P9", name:"P9 - Measurement and Feedback Systems", desc:"How well do you track progress? (metrics, data-driven adjustments, feedback loops)" },
+  { code:"P10", name:"P10 - Integration", desc:"How well do all elements work together? (training + nutrition + recovery synergy)" },
+];
+
+let currentStep = 1;
+
+function initPillars() {
+  const container = document.getElementById('pillarContainer');
+  PILLARS.forEach(p => {
+    const div = document.createElement('div');
+    div.className = 'pillar-card';
+    div.innerHTML = `
+      <div class="p-header">
+        <div><span class="p-name">${p.name}</span></div>
+      </div>
+      <div class="p-desc">${p.desc}</div>
+      <div class="slider-row">
+        <div class="slider-label current">Current</div>
+        <div class="slider-wrap">
+          <input type="range" min="1" max="10" value="5" class="s-current" data-pillar="${p.code}" oninput="updatePillar('${p.code}')">
+          <input type="range" min="1" max="10" value="5" class="s-desired" data-pillar="${p.code}" oninput="updatePillar('${p.code}')">
+        </div>
+        <div class="slider-label desired">Desired</div>
+      </div>
+      <div class="slider-row" style="margin-top:2px">
+        <div class="slider-value current" id="curVal_${p.code}">5</div>
+        <div style="text-align:center">
+          <span class="gap-label" id="gapLabel_${p.code}">gap 0</span>
+          <div class="gap-bar" id="gap_${p.code}"></div>
+        </div>
+        <div class="slider-value desired" id="desVal_${p.code}">5</div>
+      </div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function updatePillar(code) {
+  const cur = parseInt(document.querySelector(`.s-current[data-pillar="${code}"]`).value);
+  const des = parseInt(document.querySelector(`.s-desired[data-pillar="${code}"]`).value);
+  const gap = des - cur;
+
+  document.getElementById(`curVal_${code}`).textContent = cur;
+  document.getElementById(`desVal_${code}`).textContent = des;
+
+  const gapBar = document.getElementById(`gap_${code}`);
+  const gapLabel = document.getElementById(`gapLabel_${code}`);
+  const pct = Math.min(100, Math.max(0, (gap / 9) * 100));
+
+  gapBar.className = 'gap-bar';
+  gapLabel.className = 'gap-label';
+
+  if (gap >= 4) {
+    gapBar.classList.add('high');
+    gapLabel.classList.add('high');
+    gapLabel.textContent = `priority ${gap}`;
+  } else if (gap >= 2) {
+    gapBar.classList.add('medium');
+    gapLabel.classList.add('medium');
+    gapLabel.textContent = `moderate ${gap}`;
+  } else if (gap > 0) {
+    gapBar.classList.add('low');
+    gapLabel.classList.add('low');
+    gapLabel.textContent = `minor ${gap}`;
+  } else {
+    gapLabel.classList.add('zero');
+    gapLabel.textContent = gap === 0 ? 'maintain' : 'already set';
+  }
+}
+
+function goStep(n) {
+  currentStep = n;
+  document.querySelectorAll('.step').forEach(el => {
+    const s = parseInt(el.dataset.step);
+    el.classList.toggle('active', s === n);
+    el.classList.toggle('done', s < n);
+  });
+  document.querySelectorAll('.step-content').forEach(el => {
+    el.classList.toggle('active', parseInt(el.dataset.step) === n);
+  });
+  if (n === 4) buildReview();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function buildReview() {
+  const name = document.getElementById('name').value || 'Client';
+  const goalEl = document.getElementById('goal');
+  const goal = goalEl.options[goalEl.selectedIndex].text;
+  const bw = document.getElementById('bodyweight').value;
+  const ht = document.getElementById('height').value;
+  const age = document.getElementById('age').value;
+
+  document.getElementById('reviewClient').innerHTML = `
+    <div class="review-item"><div class="ri-label">Name</div><div class="ri-value">${name}</div></div>
+    <div class="review-item"><div class="ri-label">Goal</div><div class="ri-value">${goal}</div></div>
+    <div class="review-item"><div class="ri-label">Weight / Height</div><div class="ri-value">${bw} / ${ht}</div></div>
+    <div class="review-item"><div class="ri-label">Age</div><div class="ri-value">${age} yrs</div></div>
+  `;
+
+  const gaps = [];
+  PILLARS.forEach(p => {
+    const cur = parseInt(document.querySelector(`.s-current[data-pillar="${p.code}"]`).value);
+    const des = parseInt(document.querySelector(`.s-desired[data-pillar="${p.code}"]`).value);
+    gaps.push({code:p.code, name:p.name, cur, des, gap: des - cur});
+  });
+  gaps.sort((a,b) => b.gap - a.gap);
+
+  const container = document.getElementById('reviewPillars');
+  container.innerHTML = gaps.map(g => {
+    const cls = g.gap >= 4 ? 'high' : g.gap >= 2 ? 'medium' : g.gap > 0 ? 'low' : 'zero';
+    const lbl = g.gap >= 4 ? 'Priority' : g.gap >= 2 ? 'Moderate' : g.gap > 0 ? 'Minor' : g.gap === 0 ? 'Maintain' : 'Already set';
+    return `<div style="display:flex;justify-content:space-between;padding:8px 10px;background:rgba(8, 9, 12,.35);border-radius:6px;margin-bottom:4px;font-size:.8rem">
+      <span style="color:#FAFAF8;font-weight:500">${g.name}</span>
+      <span style="display:flex;gap:10px">
+        <span style="color:var(--mos-text-muted)">${g.cur} → ${g.des}</span>
+        <span style="color:${g.gap >= 4 ? '#E2E8F0' : g.gap >= 2 ? 'var(--mos-text-secondary)' : 'var(--mos-text-muted)'};font-weight:600">${lbl} (${g.gap})</span>
+      </span>
+    </div>`;
+  }).join('');
+}
+
+function saveIntakeDraft() {
+  try {
+    const draft = {
+      name: document.getElementById('name').value,
+      age: document.getElementById('age').value,
+      sex: document.getElementById('sex').value,
+      bodyweight: document.getElementById('bodyweight').value,
+      height: document.getElementById('height').value,
+      goal: document.getElementById('goal').value,
+      experience: document.getElementById('experience').value,
+      training_days: document.getElementById('training_days').value,
+      session_length: document.getElementById('session_length').value,
+      current_split: document.getElementById('current_split').value,
+      injuries: document.getElementById('injuries').value,
+      pillars: {}
+    };
+    PILLARS.forEach(p => {
+      const curEl = document.querySelector(`.s-current[data-pillar="${p.code}"]`);
+      const desEl = document.querySelector(`.s-desired[data-pillar="${p.code}"]`);
+      if (curEl && desEl) {
+        draft.pillars[p.code] = { current: curEl.value, desired: desEl.value };
+      }
+    });
+    localStorage.setItem('mos_pillar_intake_draft', JSON.stringify(draft));
+  } catch (e) {}
+}
+
+function loadIntakeDraft() {
+  try {
+    const raw = localStorage.getItem('mos_pillar_intake_draft');
+    if (!raw) return;
+    const d = JSON.parse(raw);
+    ['name', 'age', 'sex', 'bodyweight', 'height', 'goal', 'experience', 'training_days', 'session_length', 'current_split', 'injuries'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el && d[id] !== undefined && d[id] !== '') el.value = d[id];
+    });
+    if (d.pillars) {
+      PILLARS.forEach(p => {
+        const saved = d.pillars[p.code];
+        if (!saved) return;
+        const curEl = document.querySelector(`.s-current[data-pillar="${p.code}"]`);
+        const desEl = document.querySelector(`.s-desired[data-pillar="${p.code}"]`);
+        if (curEl) curEl.value = saved.current;
+        if (desEl) desEl.value = saved.desired;
+        updatePillar(p.code);
+      });
+    }
+  } catch (e) {}
+}
+
+function synthesizeLocalBlueprint(payload) {
+  const ranked = PILLARS.map(p => {
+    const entry = payload.pillars[p.name] || { current: 5, desired: 5 };
+    return { code: p.code, name: p.name, gap: entry.desired - entry.current };
+  }).sort((a, b) => b.gap - a.gap);
+
+  const primary = ranked.slice(0, 3).map(r => `${r.name} (+${Math.max(0, r.gap)} gap)`);
+  const secondary = ranked.slice(3, 6).map(r => r.name);
+  const splitMap = {
+    '1-2': '2-Day Full Body Strength & Hypertrophy',
+    '3-4': '4-Day Upper / Lower Periodized Split',
+    '5+': '5-Day Push / Pull / Legs + Weak Point Block'
+  };
+  const recSplit = splitMap[payload.training_days] || '4-Day Upper / Lower Split';
+  return {
+    split: recSplit,
+    primary,
+    secondary,
+    summaryText: `Muscle OS Blueprint — ${payload.name} | Goal: ${payload.goal} | Split: ${recSplit} | Focus Pillars: ${primary.join(', ')}`
+  };
+}
+
+async function generateProgram() {
+  saveIntakeDraft();
+  const btn = document.getElementById('generateBtn');
+  const loading = document.getElementById('loading');
+  const resultBox = document.getElementById('resultBox');
+  const resultError = document.getElementById('resultError');
+
+  btn.disabled = true;
+  loading.classList.add('show');
+  resultBox.classList.remove('show');
+  resultError.textContent = '';
+
+  const pillarData = {};
+  PILLARS.forEach(p => {
+    const cur = parseInt(document.querySelector(`.s-current[data-pillar="${p.code}"]`).value);
+    const des = parseInt(document.querySelector(`.s-desired[data-pillar="${p.code}"]`).value);
+    pillarData[p.name] = {current: cur, desired: des};
+  });
+
+  const payload = {
+    name: document.getElementById('name').value || 'Client',
+    age: parseInt(document.getElementById('age').value) || 30,
+    sex: document.getElementById('sex').value,
+    bodyweight: document.getElementById('bodyweight').value || '70 kg',
+    height: document.getElementById('height').value || '175 cm',
+    goal: document.getElementById('goal').value,
+    experience: document.getElementById('experience').value,
+    training_days: document.getElementById('training_days').value,
+    session_length: document.getElementById('session_length').value,
+    current_split: document.getElementById('current_split').value,
+    injuries: document.getElementById('injuries').value,
+    pillars: pillarData,
+  };
+
+  const renderClientFallback = () => {
+    const bp = synthesizeLocalBlueprint(payload);
+    try {
+      localStorage.setItem('mos_pillar_blueprint', JSON.stringify({ ...bp, payload, ts: new Date().toISOString() }));
+    } catch (e) {}
+    document.getElementById('resultTitle').textContent = `Blueprint Ready for ${payload.name}`;
+    document.getElementById('resultDetail').innerHTML = `
+      Recommended Split: <strong style="color:var(--accent)">${bp.split}</strong><br>
+      Experience: ${payload.experience} &bull; Session Window: ${payload.session_length} min
+    `;
+    const pillContainer = document.getElementById('resultPillars');
+    pillContainer.innerHTML = bp.primary.map(p =>
+      `<span class="rb-pill">${p}</span>`
+    ).join('') + bp.secondary.map(p =>
+      `<span class="rb-pill sec">${p}</span>`
+    ).join('');
+    const dl = document.getElementById('downloadLink');
+    dl.textContent = 'Launch Training Tool →';
+    dl.href = 'training_tool.html';
+    resultBox.classList.add('show');
+  };
+
+  try {
+    const res = await fetch('/generate', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(payload),
+    });
+    if (!res.ok) throw new Error('Offline / Static mode');
+    const data = await res.json();
+    loading.classList.remove('show');
+
+    if (data && data.success) {
+      document.getElementById('resultTitle').textContent = `Program ready for ${data.client_name}`;
+      document.getElementById('resultDetail').innerHTML = `
+        Generated at ${new Date().toLocaleString()}<br>
+        Primary pillars: ${data.pillars.primary.join(', ')}
+      `;
+      const pillContainer = document.getElementById('resultPillars');
+      pillContainer.innerHTML = data.pillars.primary.map(p =>
+        `<span class="rb-pill">${p}</span>`
+      ).join('') + data.pillars.secondary.map(p =>
+        `<span class="rb-pill sec">${p}</span>`
+      ).join('');
+      const dl = document.getElementById('downloadLink');
+      dl.textContent = 'Download PDF';
+      dl.href = data.pdf_path;
+      resultBox.classList.add('show');
+    } else {
+      renderClientFallback();
+    }
+  } catch (err) {
+    loading.classList.remove('show');
+    renderClientFallback();
+  }
+
+  btn.disabled = false;
+}
+
+initPillars();
+loadIntakeDraft();
+document.getElementById('app').addEventListener('input', saveIntakeDraft);
+document.getElementById('app').addEventListener('change', saveIntakeDraft);
+</script>
+<script src="../assets/js/mos-nav.js"></script>
+</body>
+</html>

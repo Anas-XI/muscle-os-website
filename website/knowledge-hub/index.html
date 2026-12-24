@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client https://accounts.google.com https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style https://www.gstatic.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: https://*.googleusercontent.com https://accounts.google.com https://www.gstatic.com https://ssl.gstatic.com; frame-src 'self' https://accounts.google.com/gsi/ https://accounts.google.com; connect-src 'self' https://muscleos-access-control.muscleos.workers.dev https://accounts.google.com/gsi/ https://accounts.google.com; frame-ancestors 'self'; base-uri 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Knowledge Hub — 6-Pillar Books, Free Samples &amp; Field Guides | Muscle OS</title>
+<meta name="description" content="Official Muscle OS Knowledge Hub by Coach Anas Mo'men — browse the 6-Pillar Digital Reference Books, read free sample chapters, and open 7 free printable decision trees and quick-start guides.">
+<meta property="og:title" content="Knowledge Hub — Books, Free Samples & Field Guides | Muscle OS">
+<meta property="og:description" content="6-Pillar Reference Books, free sample chapters, and 7 printable quick-start guides by Coach Anas Mo'men.">
+<meta property="og:image" content="https://muscleos.is-a.dev/assets/portrait.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1200">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://muscleos.is-a.dev/knowledge-hub/index.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Knowledge Hub — Books, Free Samples & Field Guides | Muscle OS">
+<meta name="twitter:description" content="6-Pillar Reference Books, free sample chapters, and 7 printable quick-start guides by Coach Anas Mo'men.">
+<meta name="twitter:image" content="https://muscleos.is-a.dev/assets/portrait.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/reader-shell.css">
+<style>
+:root{--ink:var(--mos-bg, #08090C);--ink-2:var(--mos-surface, #14151A);--ink-3:var(--mos-card, #16181F);--accent:var(--mos-accent, #E2E8F0);--paper:var(--mos-text, #F8FAFC);--gray:var(--mos-text-secondary, #94A3B8);--line:var(--mos-border, #232735)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--mos-font-body, 'Inter',sans-serif);background:var(--ink);color:var(--paper);line-height:1.55;min-height:100vh;display:flex;flex-direction:column}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px;width:100%}
+::selection{background:var(--accent);color:var(--ink)}
+header{background:rgba(20,21,26,.95);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50;backdrop-filter:blur(12px)}
+.header-inner{max-width:1180px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{font-family:var(--mos-font-display, 'Oswald',sans-serif);font-weight:700;font-size:16px;letter-spacing:.5px;text-transform:uppercase}
+.brand span{color:var(--accent)}
+.nav-links{display:flex;gap:18px;font-size:12px;font-weight:600;letter-spacing:.3px;text-transform:uppercase;flex-wrap:wrap}
+.nav-links a{color:#CBD5E1;transition:color .2s;min-height:40px;display:inline-flex;align-items:center}
+.nav-links a:hover{color:var(--accent)}
+main{flex:1;padding:56px 0 76px}
+.page-title{font-family:var(--mos-font-display, 'Oswald',sans-serif);font-size:clamp(28px,4vw,40px);font-weight:700;text-transform:uppercase;text-align:center;margin-bottom:8px}
+.page-sub{text-align:center;color:var(--gray);font-size:15px;max-width:650px;margin:0 auto 28px;line-height:1.65}
+.top-controls{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:24px}
+.curr-toggle{display:inline-flex;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:8px;padding:3px;gap:4px}
+.curr-btn{background:transparent;border:none;color:#CBD5E1;font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:700;padding:6px 12px;border-radius:6px;cursor:pointer}
+.curr-btn.active{background:var(--accent);color:#08090C}
+
+.section-head{font-family:var(--mos-font-display, 'Oswald',sans-serif);font-size:20px;font-weight:600;text-transform:uppercase;color:var(--accent);margin:32px 0 16px;padding-bottom:6px;border-bottom:2px solid rgba(226,232,240,.35);display:inline-block}
+.card-grid{display:grid;grid-template-columns:repeat(2, 1fr);gap:16px;margin-bottom:24px}
+.card{background:var(--ink-3);border:1px solid var(--line);border-radius:12px;padding:24px;transition:border-color .2s,transform .2s;display:flex;flex-direction:column;justify-content:space-between}
+.card:hover{border-color:rgba(226,232,240,.42);transform:translateY(-2px)}
+.card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px}
+.card .card-title{font-family:var(--mos-font-display, 'Oswald',sans-serif);font-size:19px;font-weight:600;color:var(--paper);text-transform:uppercase;letter-spacing:.3px;margin-bottom:6px}
+.card .card-desc{font-size:13.8px;color:var(--gray);line-height:1.58;margin-bottom:14px}
+.card .card-link{font-family:var(--mos-font-mono, 'JetBrains Mono',monospace);font-size:12px;color:var(--accent);font-weight:700}
+.badge{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;padding:3px 9px;border-radius:4px}
+.badge-book{background:rgba(226,232,240,.1);color:var(--accent);border:1px solid rgba(226,232,240,.22)}
+.badge-guide{background:rgba(16,185,129,.14);color:#34D399;border:1px solid rgba(16,185,129,.28)}
+.price-tag{font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:#fff}
+.card-actions{display:flex;gap:8px;flex-wrap:wrap;padding-top:14px;border-top:1px solid rgba(255,255,255,.07)}
+.act-btn{display:inline-flex;align-items:center;justify-content:center;padding:8px 11px;border-radius:6px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;flex:1;white-space:nowrap;transition:all .2s}
+.act-buy{background:linear-gradient(135deg,#FFFFFF,#CBD5E1);color:#08090C}
+.act-buy:hover{background:#fff}
+.act-sample{background:rgba(16,185,129,.1);color:#34D399;border:1px solid rgba(16,185,129,.3)}
+.act-unlock{background:rgba(255,255,255,.04);color:#E2E8F0;border:1px solid rgba(255,255,255,.16)}
+footer{padding:28px 24px;text-align:center;border-top:1px solid var(--line);font-size:12.5px;color:var(--mos-text-muted, #8B95A7)}
+footer a{color:var(--accent)}
+@media(max-width:768px){.card-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="../index.html" class="brand">ANAS MO'MEN <span>&middot; MUSCLE OS</span></a>
+    <nav class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../app.html">Mobile App</a>
+      <a href="../books/index.html">Books</a>
+      <a href="../tools/">Free Lab</a>
+      <a href="../knowledge-hub/" style="color:var(--accent)">Knowledge Hub</a>
+      <a href="../portal.html">Portal</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <h1 class="page-title">Muscle OS Knowledge Hub</h1>
+    <p class="page-sub">Explore Coach Anas Mo'men's 6-Pillar Reference Library (with free Chapter 1 previews &amp; lifetime licensing) alongside 7 permanently free printable field guides and diagnostics.</p>
+
+    <div class="top-controls">
+      <div class="mos-filter-bar" role="tablist" aria-label="Filter Knowledge Hub resources" style="margin:0">
+        <button type="button" class="mos-filter-pill active" data-kh-filter="all" aria-selected="true">All Resources</button>
+        <button type="button" class="mos-filter-pill" data-kh-filter="books" aria-selected="false">Reference Books</button>
+        <button type="button" class="mos-filter-pill" data-kh-filter="bundles" aria-selected="false">Compendium &amp; Bundles</button>
+        <button type="button" class="mos-filter-pill" data-kh-filter="guides" aria-selected="false">Free Guides (7)</button>
+        <button type="button" class="mos-filter-pill" data-kh-filter="tools" aria-selected="false">Free Diagnostics</button>
+      </div>
+      <div class="curr-toggle" role="group" aria-label="Currency selector">
+        <button type="button" class="curr-btn active" id="khEgp" onclick="setKhCurrency('EGP')">EGP</button>
+        <button type="button" class="curr-btn" id="khUsd" onclick="setKhCurrency('USD')">USD</button>
+      </div>
+    </div>
+
+    <div data-kh-group="books">
+      <div class="section-head">Paid Reference Books <span style="font-size:12px;color:#94A3B8;font-family:'JetBrains Mono',monospace;vertical-align:middle">&mdash; Free Sample Chapters Available</span></div>
+      <div class="card-grid">
+
+        <div class="card">
+          <div>
+            <div class="card-head">
+              <span class="badge badge-book">P1 &middot; Nutrition</span>
+              <span class="price-tag" data-egp="500 EGP" data-usd="$10 USD">500 EGP</span>
+            </div>
+            <div class="card-title">Diet &amp; Nutrition</div>
+            <div class="card-desc">33 chapters — energy balance, macros, leucine thresholds, micronutrients, meal timing, supplements, diet phases, adherence psychology. 200+ references.</div>
+          </div>
+          <div class="card-actions">
+            <a class="act-btn act-sample" href="../books/sample_diet.html">Read Free Sample</a>
+            <a class="act-btn act-buy" href="../order.html?product=nutrition_book">Buy Volume</a>
+            <a class="act-btn act-unlock" href="../books/muscle_os_nutrition_book.html">Unlock / Read Full Book</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-head">
+              <span class="badge badge-book">P2 &middot; Training</span>
+              <span class="price-tag" data-egp="500 EGP" data-usd="$10 USD">500 EGP</span>
+            </div>
+            <div class="card-title">Training &amp; Programming</div>
+            <div class="card-desc">27 chapters — program design, periodisation, exercise selection, MEV/MAV/MRV volume landmarks, RIR autoregulation, fatigue management. 200+ references.</div>
+          </div>
+          <div class="card-actions">
+            <a class="act-btn act-sample" href="../books/sample_training.html">Read Free Sample</a>
+            <a class="act-btn act-buy" href="../order.html?product=training_book">Buy Volume</a>
+            <a class="act-btn act-unlock" href="../books/muscle_os_training_book.html">Unlock / Read Full Book</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-head">
+              <span class="badge badge-book">P3 &middot; Strength</span>
+              <span class="price-tag" data-egp="500 EGP" data-usd="$10 USD">500 EGP</span>
+            </div>
+            <div class="card-title">Strength Maxing</div>
+            <div class="card-desc">24 chapters — neural adaptations, periodisation for maximal force, squat/bench/deadlift programming, peaking, meet prep, plateau diagnosis. 200+ references.</div>
+          </div>
+          <div class="card-actions">
+            <a class="act-btn act-sample" href="../books/sample_strength.html">Read Free Sample</a>
+            <a class="act-btn act-buy" href="../order.html?product=strength_book">Buy Volume</a>
+            <a class="act-btn act-unlock" href="../books/muscle_os_strength.html">Unlock / Read Full Book</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-head">
+              <span class="badge badge-book">P4 &middot; Recovery</span>
+              <span class="price-tag" data-egp="500 EGP" data-usd="$10 USD">500 EGP</span>
+            </div>
+            <div class="card-title">Recovery &amp; Fatigue Management</div>
+            <div class="card-desc">24 chapters — autonomic nervous system, inflammation, stress hormones, active recovery, cold/heat therapy, HRV, reactive deload protocols. 200+ references.</div>
+          </div>
+          <div class="card-actions">
+            <a class="act-btn act-sample" href="../books/sample_recovery.html">Read Free Sample</a>
+            <a class="act-btn act-buy" href="../order.html?product=recovery_book">Buy Volume</a>
+            <a class="act-btn act-unlock" href="../books/muscle_os_recovery.html">Unlock / Read Full Book</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-head">
+              <span class="badge badge-book">P5 &middot; Sleep</span>
+              <span class="price-tag" data-egp="500 EGP" data-usd="$10 USD">500 EGP</span>
+            </div>
+            <div class="card-title">Sleep Optimization</div>
+            <div class="card-desc">25 chapters — circadian biology, sleep architecture, light management, supplements, chronotype, shift work, sleep disorder screening. 200+ references.</div>
+          </div>
+          <div class="card-actions">
+            <a class="act-btn act-sample" href="../books/sample_sleep.html">Read Free Sample</a>
+            <a class="act-btn act-buy" href="../order.html?product=sleep_book">Buy Volume</a>
+            <a class="act-btn act-unlock" href="../books/muscle_os_sleep.html">Unlock / Read Full Book</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-head">
+              <span class="badge badge-book">P6 &middot; Hormones</span>
+              <span class="price-tag" data-egp="500 EGP" data-usd="$10 USD">500 EGP</span>
+            </div>
+            <div class="card-title">Hormonal Optimization</div>
+            <div class="card-desc">25 chapters — steroid hormone physiology, testosterone, cortisol, thyroid, female cycle periodization, biomarkers, endocrine-informed programming. 200+ references.</div>
+          </div>
+          <div class="card-actions">
+            <a class="act-btn act-sample" href="../books/sample_hormones.html">Read Free Sample</a>
+            <a class="act-btn act-buy" href="../order.html?product=hormonal_book">Buy Volume</a>
+            <a class="act-btn act-unlock" href="../books/muscle_os_hormonal_book.html">Unlock / Read Full Book</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div data-kh-group="bundles">
+      <div class="section-head">Master Compendium &amp; Bundles</div>
+      <div class="card-grid">
+        <div class="card" style="border-color:rgba(226,232,240,.4)">
+          <div>
+            <div class="card-head">
+              <span class="badge badge-book">All 6 Books &middot; Best Value</span>
+              <span class="price-tag" data-egp="2,000 EGP" data-usd="$40 USD">2,000 EGP</span>
+            </div>
+            <div class="card-title">Complete 6-Pillar Master Compendium</div>
+            <div class="card-desc"><strong>All 6 books (P1–P6, 158 chapters)</strong> unified in one digital reader + PDF library. Save 33% compared to buying individual volumes.</div>
+          </div>
+          <div class="card-actions">
+            <a class="act-btn act-sample" href="../books/muscle_os_sample.html">Read Free Sample</a>
+            <a class="act-btn act-buy" href="../order.html?product=master_book">Buy Compendium</a>
+            <a class="act-btn act-unlock" href="../books/muscle_os_master_book.html">Unlock / Read Full Book</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-head">
+              <span class="badge badge-guide">Dual Bundle &middot; Save 20%</span>
+              <span class="price-tag" data-egp="800 EGP" data-usd="$16 USD">800 EGP</span>
+            </div>
+            <div class="card-title">Foundations Bundle (P1 + P2)</div>
+            <div class="card-desc"><strong>P1 Diet &amp; Nutrition</strong> + <strong>P2 Training &amp; Programming</strong> — 60 essential chapters covering hypertrophy programming and fueling science.</div>
+          </div>
+          <div class="card-actions">
+            <a class="act-btn act-sample" href="../books/muscle_os_sample.html">Read Free Sample</a>
+            <a class="act-btn act-buy" href="../order.html?product=both_books">Buy Dual Bundle &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-kh-group="guides">
+      <div class="section-head">100% Free Printable Field Guides &amp; Worksheets</div>
+      <div class="card-grid">
+        <a class="card" href="../guides/train_maxing_quick_start.html">
+          <div>
+            <div class="card-head"><span class="badge badge-guide">Free Quick-Start</span></div>
+            <div class="card-title">Train Maxing Quick Start</div>
+            <div class="card-desc">Five steps to a structured, progressive programme — pick your split, set volume, track overload, deload.</div>
+          </div>
+          <div class="card-link">Open Free Guide &rarr;</div>
+        </a>
+
+        <a class="card" href="../guides/diet_maxing_quick_start.html">
+          <div>
+            <div class="card-head"><span class="badge badge-guide">Free Quick-Start</span></div>
+            <div class="card-title">Diet Maxing Quick Start</div>
+            <div class="card-desc">Set calories, macros, and meal structure for fat loss, maintenance, or muscle gain — adherence-first approach.</div>
+          </div>
+          <div class="card-link">Open Free Guide &rarr;</div>
+        </a>
+
+        <a class="card" href="../guides/deload_decision_tree.html">
+          <div>
+            <div class="card-head"><span class="badge badge-guide">Free Decision Aid</span></div>
+            <div class="card-title">Deload Decision Tree</div>
+            <div class="card-desc">Visual flowchart for when and how to deload — time-based, performance-based, and symptom-based triggers.</div>
+          </div>
+          <div class="card-link">Open Free Guide &rarr;</div>
+        </a>
+
+        <a class="card" href="../guides/plateau_decision_tree.html">
+          <div>
+            <div class="card-head"><span class="badge badge-guide">Free Decision Aid</span></div>
+            <div class="card-title">Plateau Decision Tree</div>
+            <div class="card-desc">Stalled progress? Walk through nutrition, training, and recovery variables to diagnose the bottleneck.</div>
+          </div>
+          <div class="card-link">Open Free Guide &rarr;</div>
+        </a>
+
+        <a class="card" href="../guides/recomp_protocol_cheat_sheet.html">
+          <div>
+            <div class="card-head"><span class="badge badge-guide">Free Cheat Sheet</span></div>
+            <div class="card-title">Recomp Protocol Cheat Sheet</div>
+            <div class="card-desc">Quick reference for body recomposition — calorie targets, macros, training adjustment, timeline expectations.</div>
+          </div>
+          <div class="card-link">Open Free Guide &rarr;</div>
+        </a>
+
+        <a class="card" href="../guides/consistency_workbook.html">
+          <div>
+            <div class="card-head"><span class="badge badge-guide">Free Workbook</span></div>
+            <div class="card-title">Consistency Workbook</div>
+            <div class="card-desc">6-week guided workbook for building training and nutrition habits that stick — daily logs, weekly reviews, reflection prompts.</div>
+          </div>
+          <div class="card-link">Open Free Workbook &rarr;</div>
+        </a>
+      </div>
+    </div>
+
+    <div data-kh-group="tools">
+      <div class="section-head">Free Diagnostics, Samples &amp; Mobile App</div>
+      <div class="card-grid">
+        <a class="card" href="../quiz/">
+          <div>
+            <div class="card-head"><span class="badge badge-guide">Free Diagnostic</span></div>
+            <div class="card-title">Which Book Should You Read First?</div>
+            <div class="card-desc">3-question branching assessment matching you to the exact Muscle OS pillar that solves your biggest bottleneck right now.</div>
+          </div>
+          <div class="card-link">Take the Quiz &rarr;</div>
+        </a>
+
+        <a class="card" href="../samples/">
+          <div>
+            <div class="card-head"><span class="badge badge-guide">Free Samples</span></div>
+            <div class="card-title">Free Book Sample Chapters</div>
+            <div class="card-desc">Read Chapter 1 from each of the 6 books (P1–P6) plus the combined Master Sample before purchasing.</div>
+          </div>
+          <div class="card-link">Browse Free Samples &rarr;</div>
+        </a>
+
+        <a class="card" href="../tools/">
+          <div>
+            <div class="card-head"><span class="badge badge-guide">100% Free Lab</span></div>
+            <div class="card-title">4 Free Science Calculators</div>
+            <div class="card-desc">TDEE &amp; Macro Calculator, MEV/MRV Volume Calculator, RPE Working Load Calculator, and Split Selector Quiz.</div>
+          </div>
+          <div class="card-link">Open Science Lab &rarr;</div>
+        </a>
+
+        <a class="card" href="../app.html">
+          <div>
+            <div class="card-head"><span class="badge badge-book">iOS &amp; Android</span></div>
+            <div class="card-title">Muscle OS Mobile App</div>
+            <div class="card-desc">1-Tap Autoregulated Logger, 98-Muscle 3D Z-Anatomy Engine, SQLite FTS5 Nutrition &amp; EMA Adaptive TDEE (7-Day Free Trial).</div>
+          </div>
+          <div class="card-link">Explore Mobile App &rarr;</div>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  &copy; Coach Anas Mo'men &middot; Muscle OS &mdash; <a href="https://wa.me/201040796017" target="_blank" rel="noopener noreferrer">Apply for 1-on-1 Coaching &rarr;</a>
+</footer>
+
+<script>
+window.setKhCurrency = function (curr) {
+  var mode = curr === 'USD' ? 'USD' : 'EGP';
+  try { localStorage.setItem('mos_currency', mode); } catch (e) {}
+  var bEgp = document.getElementById('khEgp');
+  var bUsd = document.getElementById('khUsd');
+  if (bEgp) bEgp.classList.toggle('active', mode === 'EGP');
+  if (bUsd) bUsd.classList.toggle('active', mode === 'USD');
+  document.querySelectorAll('[data-egp][data-usd]').forEach(function (el) {
+    el.textContent = mode === 'USD' ? el.getAttribute('data-usd') : el.getAttribute('data-egp');
+  });
+};
+
+(function () {
+  try {
+    var saved = localStorage.getItem('mos_currency');
+    if (saved === 'USD' || saved === 'EGP') {
+      window.setKhCurrency(saved);
+    } else {
+      var tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || '').toLowerCase();
+      window.setKhCurrency((tz.indexOf('cairo') !== -1 || tz.indexOf('egypt') !== -1) ? 'EGP' : 'USD');
+    }
+  } catch (e) {}
+
+  var pills = document.querySelectorAll('[data-kh-filter]');
+  var groups = document.querySelectorAll('[data-kh-group]');
+  pills.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var target = btn.getAttribute('data-kh-filter');
+      pills.forEach(function (b) {
+        var active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      groups.forEach(function (g) {
+        g.style.display = (target === 'all' || g.getAttribute('data-kh-group') === target) ? 'block' : 'none';
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

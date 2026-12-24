@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client https://accounts.google.com https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style https://www.gstatic.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: https://*.googleusercontent.com https://accounts.google.com https://www.gstatic.com https://ssl.gstatic.com; frame-src 'self' https://accounts.google.com/gsi/ https://accounts.google.com; connect-src 'self' https://muscleos-access-control.muscleos.workers.dev https://accounts.google.com/gsi/ https://accounts.google.com; frame-ancestors 'self'; base-uri 'self'">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MuscleOS - Analytics & Insights</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="../assets/css/mos-nav.css">
+<link rel="stylesheet" href="../assets/css/mos-tables.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<script src="../assets/js/mos_charts.js"></script>
+<style>
+  :root { --bg: var(--mos-bg); --surface: var(--mos-surface); --surface2: var(--mos-card-elevated); --primary: var(--mos-accent); --primary-dim: var(--mos-accent-dim); --text: var(--mos-text); --text-muted: var(--mos-text-muted); --border: var(--mos-border); --danger: var(--mos-danger); --success: var(--mos-emerald); }
+  body { margin:0; font-family:var(--mos-font-body); background:var(--bg); color:var(--text); padding-bottom:100px; padding-top: 10px; }
+  .container { max-width: 720px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 20px; }
+  .card { background: var(--surface); border-radius: 14px; padding: 22px; border: 1px solid var(--border); }
+  h2 { font-family: var(--mos-font-display); text-transform: uppercase; margin: 0 0 16px 0; font-size: 1.2rem; letter-spacing: 0.5px; color: var(--primary); display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .chart-container { position: relative; height: 250px; width: 100%; }
+  .status-pill { font-family: var(--mos-font-mono); font-size: 0.68rem; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border); color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+  .status-pill.live { border-color: rgba(16,185,129,0.4); color: var(--success); background: var(--mos-emerald-dim); }
+  .empty-banner { background: linear-gradient(135deg, rgba(226,232,240,0.08), rgba(20,21,26,0.9)); border: 1px solid rgba(226,232,240,0.22); border-radius: 14px; padding: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+  .empty-banner p { margin: 4px 0 0; font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; }
+  .empty-cta { background: linear-gradient(135deg, #FFFFFF, #CBD5E1); color: var(--mos-bg); padding: 10px 18px; min-height: 44px; border-radius: 8px; text-decoration: none; font-family: var(--mos-font-display); font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; display: inline-flex; align-items: center; }
+  
+  /* Muscle status: every state has its own sign and its own words, the colour only supports them */
+  .heatmap-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; list-style: none; margin: 0; padding: 0; }
+  .heat-node { border-radius: 8px; background: var(--surface2); padding: 12px 10px; border: 1px solid var(--border); }
+  .heat-node .name { font-size: 0.82rem; font-weight: 600; color: var(--text); }
+  .heat-node .state { display: flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 0.75rem; color: var(--mos-text-secondary); }
+  .heat-node .sign { flex: none; width: 18px; height: 18px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; line-height: 1; color: #08090C; background: var(--state); }
+  .heat-node .sets { margin-top: 2px; font-size: 0.75rem; color: var(--mos-text-secondary); }
+  .card-note { margin: -8px 0 14px; font-size: 0.8rem; line-height: 1.5; color: var(--mos-text-secondary); }
+  .chart-table { margin-top: 12px; font-size: 0.82rem; }
+  .chart-table summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--mos-text-secondary); }
+  .chart-table summary::before { content: '+'; width: 18px; }
+  .chart-table[open] summary::before { content: '\2212'; }
+  .chart-table summary::-webkit-details-marker { display: none; }
+  .chart-table .mos-table-wrap { margin: 4px 0 0; max-height: 320px; overflow-y: auto; }
+  
+  .empty-state { text-align: center; padding: 36px 18px; color: var(--text-muted); font-size: 0.88rem; }
+  
+  /* KPI Row */
+  .kpi-row { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 4px; }
+  .kpi-card { flex: 1; min-width: 120px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; text-align: center; }
+  .kpi-val { font-family: var(--mos-font-display); font-size: 1.8rem; color: var(--text); line-height: 1.2; }
+  .kpi-lbl { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; font-weight: 600; letter-spacing: 0.5px; margin-top: 4px; }
+  .kpi-trend { font-size: 0.75rem; font-weight: 600; margin-top: 4px; }
+  .trend-up { color: var(--success); }
+  .trend-down { color: var(--danger); }
+</style>
+</head>
+<body>
+<nav class="mos-nav"></nav>
+<div class="container">
+  <div id="analyticsBanner"></div>
+
+  <!-- KPIs -->
+  <div class="kpi-row" id="kpiRow">
+    <div class="kpi-card">
+      <div class="kpi-val" id="kpiSessions">-</div>
+      <div class="kpi-lbl">Sessions Logged</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val" id="kpiWeight">-</div>
+      <div class="kpi-lbl">Current Weight</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val" id="kpiTdee">-</div>
+      <div class="kpi-lbl">Est. TDEE</div>
+    </div>
+  </div>
+
+  <!-- Muscle status -->
+  <div class="card">
+    <h2>Muscle Recovery Status</h2>
+    <p class="card-note">Based on your sessions from the last 7 days, up to four.</p>
+    <ul id="heatmapGrid" class="heatmap-grid"></ul>
+  </div>
+
+  <!-- Charts. Each box is filled by renderChart(), with a table of the same numbers under it -->
+  <div class="card">
+    <h2>Sets per Muscle</h2>
+    <p class="card-note" id="muscleNote">All sets you have logged, by main muscle.</p>
+    <div id="muscleBox"></div>
+  </div>
+  <div class="card">
+    <h2>Bodyweight Trend</h2>
+    <p class="card-note" id="weightNote">Your last 30 weigh-ins.</p>
+    <div id="weightBox"></div>
+  </div>
+  <div class="card">
+    <h2>Weekly Volume</h2>
+    <p class="card-note" id="volumeNote">Total sets per week, Monday to Sunday.</p>
+    <div id="volumeBox"></div>
+  </div>
+
+</div>
+
+<script>
+  // --- Data Loading ---
+  function ls(key, def) {
+    try { const r = localStorage.getItem(key); return r ? JSON.parse(r) : def; } 
+    catch(e) { return def; }
+  }
+
+  const { parse: parseDay, mondayOf, addDays, shortDay, key: dateKey } = MOS_Charts.dates;
+  const DAY = 86400000;
+  const plural = (n, word) => n + ' ' + word + (n === 1 ? '' : 's');
+
+  const MUSCLES = [
+    ['chest', 'Chest'], ['back', 'Back'], ['quads', 'Quads'], ['hamstrings', 'Hamstrings'], ['delts', 'Shoulders'],
+    ['biceps', 'Biceps'], ['triceps', 'Triceps'], ['calves', 'Calves'], ['abs', 'Abs'], ['other', 'Other']
+  ];
+
+  // First match wins, so the specific names come before the general ones ("lateral raise" before "lat")
+  const MUSCLE_RULES = [
+    ['calves', /calf|calves/],
+    ['hamstrings', /leg curl|hamstring|nordic|rdl|romanian|stiff.?leg|good ?morning/],
+    ['triceps', /tricep|push.?down|skull|close.?grip bench/],
+    ['delts', /lateral raise|side raise|delt|shoulder|overhead press|ohp|military|face pull|arnold/],
+    ['quads', /squat|leg press|quad|leg extension|lunge|step.?up/],
+    ['chest', /bench|pec|chest|\bfly|flye|push.?up|\bdips?\b|(incline|decline).*press/],
+    ['back', /row|pull|\blats?\b|deadlift|chin.?up/],
+    ['biceps', /curl|bicep/],
+    ['abs', /\babs?\b|crunch|plank|sit.?up|\bcore\b|leg raise|knee raise|rollout|russian twist/]
+  ];
+  function classifyMuscle(exName) {
+    // Logs may use "Day__Exercise"; the day name ("Push") must not decide the muscle
+    const n = String(exName || '').toLowerCase().split('__').pop();
+    const rule = MUSCLE_RULES.find(r => r[1].test(n));
+    return rule ? rule[0] : 'other';
+  }
+
+  // A set counts once it has reps or weight. The logger also stores empty rows.
+  function countSets(sets) {
+    return Array.isArray(sets) ? sets.filter(s => s && (parseFloat(s.reps) > 0 || parseFloat(s.weight) > 0)).length : 0;
+  }
+  function exercisesOf(session) {
+    const list = Array.isArray(session.exercises)
+      ? session.exercises.map(ex => ex && [ex.name, ex.sets])
+      : Object.keys(session).filter(k => k !== '_biofeedback').map(k => session[k] && [k, session[k].sets]);
+    return list.filter(Boolean).map(([name, sets]) => ({ muscle: classifyMuscle(name), sets: countSets(sets) })).filter(x => x.sets > 0);
+  }
+
+  function emptyState(box, before, href, linkText, after) {
+    const div = document.createElement('div');
+    div.className = 'empty-state';
+    const a = document.createElement('a');
+    a.href = href;
+    a.textContent = linkText;
+    a.style.cssText = 'color:var(--primary);text-decoration:underline';
+    div.append(before, a, after);
+    box.replaceChildren(div);
+  }
+
+  // Chart plus a table with the same numbers. If Chart.js did not load, the open table replaces the chart.
+  function renderChart(boxId, opts) {
+    const box = document.getElementById(boxId);
+    const details = document.createElement('details');
+    details.className = 'chart-table';
+    const summary = document.createElement('summary');
+    summary.textContent = 'Show as table';
+    const wrap = document.createElement('div');
+    wrap.className = 'mos-table-wrap';
+    const table = document.createElement('table');
+    table.className = 'mos-table';
+    table.dataset.num = '2';
+    const headRow = table.createTHead().insertRow();
+    opts.head.forEach(h => {
+      const th = document.createElement('th');
+      th.scope = 'col';
+      th.textContent = h;
+      headRow.append(th);
+    });
+    const body = table.createTBody();
+    opts.rows.forEach(r => {
+      const tr = body.insertRow();
+      r.forEach(v => { tr.insertCell().textContent = v; });
+    });
+    wrap.append(table);
+    details.append(summary, wrap);
+    box.replaceChildren(details);
+
+    if (!window.Chart) {
+      const msg = document.createElement('p');
+      msg.className = 'card-note';
+      msg.style.margin = '0';
+      msg.setAttribute('role', 'status');
+      msg.textContent = 'The chart could not load. Check your connection and reload the page. Your numbers are in the table below.';
+      details.open = true;
+      box.prepend(msg);
+      return;
+    }
+    const holder = document.createElement('div');
+    holder.className = 'chart-container';
+    holder.style.height = (opts.height || 250) + 'px';
+    const canvas = document.createElement('canvas');
+    canvas.setAttribute('role', 'img');
+    canvas.setAttribute('aria-label', opts.label);
+    holder.append(canvas);
+    box.prepend(holder);
+    new Chart(canvas, opts.config);
+  }
+
+  function initAnalytics() {
+    const t = MOS_Charts.theme();
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (window.Chart) {
+      Chart.defaults.color = t.muted;
+      Chart.defaults.font.family = "'Inter', sans-serif";
+      Chart.defaults.font.size = 12;
+    }
+    const tooltip = (title, label) => ({ displayColors: false, padding: 10, callbacks: { title: i => title(i[0].dataIndex), label: i => label(i.dataIndex) } });
+    const axisTitle = text => ({ display: true, text, color: t.muted });
+    const base = { responsive: true, maintainAspectRatio: false };
+    if (still) base.animation = false;
+
+    const tdeeStore = ls('muscle_os_adaptive_tdee', {}) || {};
+    const weights = (Array.isArray(tdeeStore.weights) ? tdeeStore.weights : [])
+      .map(w => ({ day: parseDay(w && w.date), kg: Number(w && w.weight) }))
+      .filter(w => w.day && w.kg > 0)
+      .sort((a, b) => a.day - b.day);
+
+    const logs = ls('mos_logs', {}) || {};
+    const sessions = Object.keys(logs)
+      .map(d => ({ day: parseDay(d), soreness: Number(((logs[d] || {})._biofeedback || {}).soreness) || 0, exercises: exercisesOf(logs[d] || {}) }))
+      .filter(s => s.day && s.exercises.length)
+      .sort((a, b) => a.day - b.day);
+    const setsIn = s => s.exercises.reduce((sum, x) => sum + x.sets, 0);
+
+    // --- KPIs ---
+    document.getElementById('kpiSessions').textContent = sessions.length;
+    if (weights.length) document.getElementById('kpiWeight').textContent = weights[weights.length - 1].kg.toFixed(1) + ' kg';
+    const tdee = Number((tdeeStore.dashboard || {}).tdee);
+    if (tdee > 0) document.getElementById('kpiTdee').textContent = Math.round(tdee).toLocaleString('en') + ' kcal';
+
+    if (!sessions.length && !weights.length) {
+      document.getElementById('analyticsBanner').innerHTML = `
+        <div class="empty-banner">
+          <div>
+            <strong style="color:var(--primary); font-family:var(--mos-font-display); text-transform:uppercase; font-size:1rem;">No Workout or Weight Logs Found Yet</strong>
+            <p>Log sets in the Training Tool or weigh in with the TDEE Engine to see your volume, recovery and weight here.</p>
+          </div>
+          <a href="training_tool.html" class="empty-cta">Open Training Tool &rarr;</a>
+        </div>
+      `;
+    }
+
+    const now = new Date();
+    const today = addDays(now, 0);
+
+    // --- Muscle status ---
+    const recent = sessions.filter(s => s.day > addDays(today, -7) && s.day <= today).slice(-4);
+    const STATES = {
+      none: ['No data', '?', 'var(--mos-viz-axis)'],
+      recovered: ['Recovered', '\u2713', 'var(--mos-viz-recovery-ready)'],
+      recovering: ['Recovering', '~', 'var(--mos-viz-recovery-nearly)'],
+      sore: ['Very sore', '!', 'var(--mos-viz-recovery-fatigued)'],
+      high: ['High volume', '\u2191', 'var(--mos-viz-recovery-fatigued)'],
+      fatigued: ['Fatigued', '\u00D7', 'var(--mos-viz-recovery-strained)']
+    };
+    document.getElementById('heatmapGrid').innerHTML = MUSCLES.filter(([id]) => id !== 'other').map(([id, name]) => {
+      let sets = 0, sore = 0;
+      recent.forEach(s => {
+        const n = s.exercises.filter(x => x.muscle === id).reduce((a, x) => a + x.sets, 0);
+        sets += n;
+        if (n) sore = Math.max(sore, s.soreness);
+      });
+      const state = STATES[!sessions.length ? 'none' : sore >= 4 ? 'fatigued' : sore >= 3 ? 'sore' : sets > 15 ? 'high' : sets > 0 ? 'recovering' : 'recovered'];
+      return `<li class="heat-node" style="--state:${state[2]}"><div class="name">${name}</div>
+        <div class="state"><span class="sign" aria-hidden="true">${state[1]}</span>${state[0]}</div>
+        <div class="sets">${sessions.length ? plural(sets, 'set') : '\u2014'}</div></li>`;
+    }).join('');
+
+    // --- Sets per muscle ---
+    const totals = MUSCLES.map(([id, name]) => ({ name, sets: sessions.reduce((sum, s) => sum + s.exercises.filter(x => x.muscle === id).reduce((a, x) => a + x.sets, 0), 0) }))
+      .filter(m => m.sets > 0 || m.name !== 'Other')
+      .sort((a, b) => b.sets - a.sets);
+    if (sessions.length) {
+      const first = sessions[0].day, last = sessions[sessions.length - 1].day;
+      document.getElementById('muscleNote').textContent = 'All sets you have logged, by main muscle. ' + plural(sessions.length, 'session') + ', ' +
+        (first.getTime() === last.getTime() ? shortDay(first) : shortDay(first) + ' to ' + shortDay(last)) + '.';
+      renderChart('muscleBox', {
+        height: 60 + totals.length * 30,
+        label: 'Sets per muscle, bar chart. ' + totals.map(m => m.name + ': ' + m.sets).join(', ') + '.',
+        head: ['Muscle', 'Sets'],
+        rows: totals.map(m => [m.name, m.sets]),
+        config: {
+          type: 'bar',
+          data: { labels: totals.map(m => m.name), datasets: [{ data: totals.map(m => m.sets), backgroundColor: t.series1, borderRadius: 4, maxBarThickness: 18 }] },
+          options: { ...base, indexAxis: 'y',
+            plugins: { legend: { display: false }, tooltip: tooltip(i => totals[i].name, i => plural(totals[i].sets, 'set')) },
+            scales: {
+              x: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: t.grid }, title: axisTitle('Sets logged') },
+              y: { grid: { display: false }, ticks: { autoSkip: false, color: t.text } }
+            } }
+        }
+      });
+    } else {
+      emptyState(document.getElementById('muscleBox'), 'Log a workout in the ', 'training_tool.html', 'Training Tool', ' to see sets per muscle.');
+    }
+
+    // --- Bodyweight ---
+    if (weights.length) {
+      const data = weights.slice(-30);
+      const kgs = data.map(w => w.kg);
+      const lo = Math.min(...kgs), hi = Math.max(...kgs);
+      const scale = MOS_Charts.niceTicks(lo - Math.max(0.3, (hi - lo) * 0.15), hi + Math.max(0.3, (hi - lo) * 0.15), 4);
+      const from = data[0].day.getTime(), to = data[data.length - 1].day.getTime();
+      const days = Math.max(1, Math.round((to - from) / DAY));
+      const every = Math.max(1, Math.ceil(days / (innerWidth < 600 ? 4 : 7)));
+      const ticks = [];
+      for (let d = days; d >= 0; d -= every) ticks.unshift({ value: addDays(data[0].day, d).getTime() });
+      const kg = v => v.toFixed(1) + ' kg';
+      document.getElementById('weightNote').textContent = data.length === 1 ? 'One weigh-in so far. Add another to see a trend.'
+        : 'Your last ' + data.length + ' weigh-ins. The scale does not start at zero, so small changes stay visible.';
+      renderChart('weightBox', {
+        label: 'Bodyweight, line chart. ' + plural(data.length, 'weigh-in') + ' from ' + shortDay(data[0].day) + ' (' + kg(kgs[0]) + ') to ' +
+          shortDay(data[data.length - 1].day) + ' (' + kg(kgs[kgs.length - 1]) + '), lowest ' + kg(lo) + ', highest ' + kg(hi) + '.',
+        head: ['Date', 'Weight (kg)'],
+        rows: data.map(w => [shortDay(w.day) + ' ' + w.day.getFullYear(), w.kg.toFixed(1)]).reverse(),
+        config: {
+          type: 'line',
+          data: { datasets: [{ data: data.map(w => ({ x: w.day.getTime(), y: w.kg })), borderColor: t.series1, backgroundColor: t.series1, borderWidth: 2,
+            pointRadius: 4, pointHoverRadius: 6, pointBorderColor: t.card, pointBorderWidth: 2, cubicInterpolationMode: 'monotone' }] },
+          options: { ...base, interaction: { mode: 'nearest', axis: 'x', intersect: false },
+            plugins: { legend: { display: false }, tooltip: tooltip(i => shortDay(data[i].day) + ' ' + data[i].day.getFullYear(), i => kg(data[i].kg)) },
+            scales: {
+              y: { min: scale.min, max: scale.max, grid: { color: t.grid }, title: axisTitle('Bodyweight (kg)'),
+                afterBuildTicks: axis => { axis.ticks = scale.ticks.map(value => ({ value })); }, ticks: { callback: v => v.toFixed(scale.decimals) } },
+              x: { type: 'linear', min: from - (days === 1 && from === to ? DAY : 0), max: to + (from === to ? DAY : 0), grid: { display: false }, title: axisTitle('Date'),
+                afterBuildTicks: axis => { axis.ticks = from === to ? [{ value: from }] : ticks; },
+                ticks: { autoSkip: false, maxRotation: 0, callback: v => shortDay(new Date(v)) } }
+            } }
+        }
+      });
+    } else {
+      emptyState(document.getElementById('weightBox'), 'Log a weigh-in in the ', 'tdee_adaptive_engine.html', 'TDEE Adaptive Engine', ' to see your trend.');
+    }
+
+    // --- Weekly volume: real Monday weeks, with a zero for weeks without training ---
+    const perWeek = {};
+    sessions.forEach(s => { const k = dateKey(mondayOf(s.day)); perWeek[k] = (perWeek[k] || 0) + setsIn(s); });
+    const thisWeek = mondayOf(today);
+    const weeks = [];
+    if (sessions.length) {
+      const end = new Date(Math.max(thisWeek, mondayOf(sessions[sessions.length - 1].day)));
+      for (let w = end, i = 0; i < 10 && w >= mondayOf(sessions[0].day); w = addDays(w, -7), i++) {
+        weeks.unshift({ start: w, sets: perWeek[dateKey(w)] || 0, now: w.getTime() === thisWeek.getTime() });
+      }
+      const name = w => shortDay(w.start) + ' to ' + shortDay(addDays(w.start, 6)) + (w.now ? ' (this week so far)' : '');
+      document.getElementById('volumeNote').textContent = 'Total sets per week, Monday to Sunday. Each label is the Monday that starts the week.';
+      renderChart('volumeBox', {
+        label: 'Sets per week, bar chart. ' + weeks.map(w => name(w) + ': ' + w.sets).join(', ') + '.',
+        head: ['Week', 'Sets'],
+        rows: weeks.map(w => [name(w), w.sets]).reverse(),
+        config: {
+          type: 'bar',
+          data: { labels: weeks.map(w => shortDay(w.start)), datasets: [{ data: weeks.map(w => w.sets), backgroundColor: t.series1, borderRadius: 4, maxBarThickness: 24 }] },
+          options: { ...base, interaction: { mode: 'index', intersect: false },
+            plugins: { legend: { display: false }, tooltip: tooltip(i => name(weeks[i]), i => plural(weeks[i].sets, 'set')) },
+            scales: {
+              y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: t.grid }, title: axisTitle('Sets') },
+              x: { grid: { display: false }, ticks: { maxRotation: 0 }, title: axisTitle('Week starting') }
+            } }
+        }
+      });
+    } else {
+      emptyState(document.getElementById('volumeBox'), 'Finish a workout in the ', 'training_tool.html', 'Training Tool', ' to see weekly sets.');
+    }
+  }
+
+  window.addEventListener('DOMContentLoaded', initAnalytics);
+</script>
+<script src="../assets/js/mos-nav.js"></script>
+</body>
+</html>

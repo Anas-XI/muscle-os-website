@@ -1,0 +1,69 @@
+name: Deploy Website to GitHub Pages (midnight only)
+
+# Daily midnight deploy (00:00 Morocco = 23:00 UTC). Live site only updates
+# at midnight — NO realtime deployments. Day-to-day work lands on `main`;
+# this scheduled run publishes the repo root (site lives at root) and
+# snapshots `main` onto `master`.
+on:
+  schedule:
+    - cron: '0 23 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  sync-master:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Merge main into master
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout master
+          git merge origin/main --no-edit || git merge --abort
+          git push origin master
+
+  deploy:
+    needs: sync-master
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: Stage clean _site directory
+        run: |
+          rm -rf _site
+          mkdir -p _site
+          rsync -a \
+            --exclude='_site/' \
+            --exclude='worker/' \
+            --exclude='scripts/' \
+            --exclude='muscle-os-alpha/' \
+            --exclude='.git*' \
+            --exclude='node_modules/' \
+            --exclude='*.py' \
+            ./ _site/
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

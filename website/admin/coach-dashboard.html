@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client https://accounts.google.com https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style https://www.gstatic.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: https://*.googleusercontent.com https://accounts.google.com https://www.gstatic.com https://ssl.gstatic.com; frame-src 'self' https://accounts.google.com/gsi/ https://accounts.google.com; connect-src 'self' https://muscleos-access-control.muscleos.workers.dev https://accounts.google.com/gsi/ https://accounts.google.com; frame-ancestors 'self'; base-uri 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Muscle OS — Coach Analytics Command Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="admin-tokens.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :focus-visible { outline: 2px solid var(--mos-accent); outline-offset: 2px; }
+  body {
+    font-family: var(--mos-font-body, 'Inter', -apple-system, sans-serif);
+    background: radial-gradient(circle at top right, #141720 0%, var(--mos-bg) 60%);
+    background-color: var(--mos-bg);
+    color: var(--mos-text);
+    padding: 28px 20px 60px;
+    min-height: 100vh;
+    line-height: 1.5;
+  }
+  .container { max-width: 1180px; margin: 0 auto; }
+
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 14px; margin-bottom: 20px;
+    padding-bottom: 16px; border-bottom: 1px solid var(--mos-border);
+  }
+  .brand-wrap h1 {
+    font-family: var(--mos-font-display, 'Oswald', sans-serif); font-size: 1.8rem; text-transform: uppercase;
+    letter-spacing: 0.6px; color: var(--mos-accent); line-height: 1.1;
+  }
+  .brand-wrap p { color: var(--mos-text-muted); font-size: 0.85rem; margin-top: 4px; }
+  .top-links { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .top-link {
+    padding: 10px 16px; min-height: 44px; display: inline-flex; align-items: center;
+    background: var(--mos-surface); border: 1px solid var(--mos-border); border-radius: 10px;
+    color: var(--mos-text); text-decoration: none; font-size: 0.82rem; font-weight: 600;
+    cursor: pointer; transition: border-color 0.2s, background 0.2s;
+  }
+  .top-link:hover { border-color: var(--mos-accent); background: var(--mos-card-elevated); }
+
+  .cmd-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; border-bottom: 1px solid var(--mos-border); padding-bottom: 10px; }
+  .cmd-tab {
+    padding: 10px 16px; min-height: 44px; border-radius: 10px; border: 1px solid transparent;
+    background: transparent; color: var(--mos-text-muted); font-family: 'Oswald', sans-serif;
+    font-size: 0.86rem; text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer;
+  }
+  .cmd-tab.active { background: var(--mos-accent-dim); border-color: rgba(226,232,240,0.28); color: var(--mos-accent); }
+
+  .layout-split { display: grid; grid-template-columns: 310px 1fr; gap: 18px; align-items: start; }
+  .roster-panel {
+    background: var(--mos-surface); border: 1px solid var(--mos-border); border-radius: 14px;
+    padding: 16px; position: sticky; top: 20px; max-height: calc(100vh - 40px); overflow-y: auto;
+  }
+  .roster-search {
+    width: 100%; min-height: 42px; padding: 8px 12px; border-radius: 8px;
+    border: 1px solid var(--mos-border); background: rgba(8, 9, 12, 0.7); color: var(--mos-text);
+    font-size: 0.82rem; margin: 10px 0 12px; outline: none;
+  }
+  .roster-item {
+    background: var(--mos-card); border: 1px solid var(--mos-border); border-radius: 10px;
+    padding: 10px 12px; margin-bottom: 8px; cursor: pointer; transition: border-color 0.2s;
+  }
+  .roster-item:hover, .roster-item.active { border-color: var(--mos-accent); background: var(--mos-card-elevated); }
+  .roster-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-weight: 700; font-size: 0.84rem; font-family: 'JetBrains Mono', monospace; }
+  .roster-sub { font-size: 0.76rem; color: var(--mos-text-secondary); margin-top: 3px; display: flex; justify-content: space-between; }
+
+  .search-panel { background: var(--mos-surface); border: 1px solid var(--mos-border); border-radius: 14px; padding: 16px; margin-bottom: 16px; }
+  .search-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .search-row input {
+    flex: 1; min-width: 190px; min-height: 46px; padding: 10px 14px; border-radius: 10px;
+    border: 1.5px solid var(--mos-border); background: rgba(8, 9, 12, 0.7); color: var(--mos-text);
+    font-family: 'JetBrains Mono', monospace; font-size: 0.86rem; outline: none;
+  }
+  .search-row input:focus { border-color: var(--mos-accent); }
+  .btn-primary {
+    min-height: 46px; padding: 10px 20px; border-radius: 10px; border: none;
+    background: linear-gradient(135deg, #FFFFFF, #CBD5E1); color: var(--mos-bg);
+    font-family: 'Oswald', sans-serif; font-size: 0.92rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.8px; cursor: pointer;
+  }
+  .btn-secondary {
+    min-height: 44px; padding: 9px 14px; border-radius: 8px; border: 1px solid var(--mos-border);
+    background: var(--mos-card); color: var(--mos-text); font-size: 0.78rem; font-weight: 600; cursor: pointer;
+  }
+  .btn-secondary:hover { border-color: var(--mos-accent); }
+
+  .status-banner { display: none; margin-bottom: 14px; padding: 12px 16px; border-radius: 10px; font-size: 0.86rem; font-weight: 600; }
+  .status-banner.show { display: block; }
+  .status-banner.error { background: var(--mos-danger-dim); border: 1px solid rgba(239, 68, 68, 0.4); color: #FCA5A5; }
+  .status-banner.info { background: var(--mos-surface); border: 1px solid var(--mos-border); color: var(--mos-text-secondary); }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .kpi-card { background: var(--mos-surface); border: 1px solid var(--mos-border); border-radius: 14px; padding: 16px; }
+  .kpi-label { font-size: 0.74rem; color: var(--mos-text-muted); text-transform: uppercase; letter-spacing: 0.8px; font-weight: 700; }
+  .kpi-val { font-size: 1.55rem; font-weight: 800; color: var(--mos-text); margin-top: 6px; line-height: 1.15; }
+  .kpi-sub { font-size: 0.76rem; color: var(--mos-text-secondary); margin-top: 4px; }
+
+  .badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; }
+  .badge-danger { background: var(--mos-danger-dim); color: #FCA5A5; border: 1px solid rgba(239, 68, 68, 0.35); }
+  .badge-warn { background: var(--mos-amber-dim); color: #FCD34D; border: 1px solid rgba(245, 158, 11, 0.35); }
+  .badge-ok { background: var(--mos-emerald-dim); color: #6EE7B7; border: 1px solid rgba(16, 185, 129, 0.35); }
+  .badge-silver { background: var(--mos-accent-dim); color: var(--mos-accent); border: 1px solid rgba(226, 232, 240, 0.25); }
+
+  .detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
+  .panel { background: var(--mos-surface); border: 1px solid var(--mos-border); border-radius: 14px; padding: 18px; }
+  .panel-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--mos-border); }
+  .panel-title { font-family: 'Oswald', sans-serif; font-size: 1.02rem; text-transform: uppercase; color: var(--mos-accent); letter-spacing: 0.5px; }
+
+  .item-row { background: var(--mos-card); border: 1px solid var(--mos-border); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; }
+  .item-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .item-title { font-weight: 700; font-size: 0.88rem; color: var(--mos-text); }
+  .item-meta { font-size: 0.8rem; color: var(--mos-text-secondary); margin-top: 6px; line-height: 1.45; }
+  .cq-actions { display: flex; gap: 8px; margin-top: 10px; }
+  .cq-btn { padding: 6px 12px; min-height: 36px; border-radius: 8px; border: 1px solid var(--mos-border); background: var(--mos-surface); color: var(--mos-text); font-size: 0.76rem; font-weight: 700; cursor: pointer; }
+  .cq-btn.resolve { border-color: rgba(16,185,129,0.45); color: #6EE7B7; }
+  .cq-btn.dismiss { border-color: rgba(239,68,68,0.4); color: #FCA5A5; }
+
+  details.raw-panel { background: var(--mos-surface); border: 1px solid var(--mos-border); border-radius: 14px; padding: 16px 20px; }
+  details.raw-panel summary { cursor: pointer; font-family: 'Oswald', sans-serif; font-size: 0.96rem; text-transform: uppercase; color: var(--mos-text-secondary); list-style: none; display: flex; justify-content: space-between; align-items: center; }
+  pre { background: #06070A; border: 1px solid var(--mos-border); padding: 14px; border-radius: 10px; overflow-x: auto; font-size: 0.78rem; font-family: 'JetBrains Mono', monospace; color: var(--mos-text-secondary); max-height: 400px; margin-top: 12px; }
+  .empty-hero { background: var(--mos-surface); border: 1px dashed var(--mos-border); border-radius: 16px; padding: 44px 24px; text-align: center; }
+  .empty-hero h2 { font-family: 'Oswald', sans-serif; font-size: 1.3rem; text-transform: uppercase; color: var(--mos-accent); margin-bottom: 8px; }
+  .empty-hero p { color: var(--mos-text-muted); font-size: 0.88rem; max-width: 480px; margin: 0 auto; }
+
+  @media (max-width: 920px) {
+    .layout-split { grid-template-columns: 1fr; }
+    .roster-panel { position: static; max-height: none; }
+    .detail-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="topbar">
+    <div class="brand-wrap">
+      <h1>Muscle OS // Coach Command Center</h1>
+      <p>Live athlete roster, cloud-synced pain alerts, CQ resolution, and telemetry analytics.</p>
+    </div>
+    <nav class="top-links">
+      <a href="../tools/analytics.html" class="top-link">Telemetry Lab &rarr;</a>
+      <a href="orders.html" class="top-link">Order Approvals &rarr;</a>
+    </nav>
+  </header>
+
+  <div class="cmd-tabs" role="tablist" id="cmdTabBar">
+    <button type="button" class="cmd-tab active" data-cmd-tab="clients">Client Roster &amp; Telemetry</button>
+    <button type="button" class="cmd-tab" data-cmd-tab="analytics">Aggregate Cohort Analytics</button>
+  </div>
+
+  <div id="view-clients">
+    <div class="layout-split">
+      <aside class="roster-panel">
+        <div class="panel-header" style="margin-bottom:4px;">
+          <h2 class="panel-title">Synced Athletes</h2>
+          <button type="button" class="btn-secondary" id="syncRosterBtn" style="min-height:34px;padding:4px 10px;">Sync Roster</button>
+        </div>
+        <input type="password" id="adminKeyInput" class="roster-search" placeholder="Admin key (X-Admin-Key)..." autocomplete="off" style="margin-bottom:6px;" />
+        <input type="search" id="rosterFilter" class="roster-search" placeholder="Filter by key, goal, split..." />
+        <div id="rosterList"><div class="empty-copy" style="font-size:0.8rem;color:var(--mos-text-muted);">Enter admin key above to load auto-indexed athletes, or inspect any sync key directly on the right.</div></div>
+      </aside>
+
+      <div>
+        <section class="search-panel">
+          <div class="search-row">
+            <input type="text" id="syncKeyInput" placeholder="Client sync key (e.g. MOS-XXXX-XXXX)" aria-label="Client Sync Key" autocomplete="off" />
+            <input type="password" id="syncPassphraseInput" placeholder="Sync passphrase (optional)" aria-label="Optional Sync Passphrase" autocomplete="off" style="max-width:230px;" />
+            <button type="button" class="btn-primary" id="inspectClientBtn">Inspect Client</button>
+            <button type="button" class="btn-secondary" id="refreshBtn" style="display:none;">Refresh</button>
+          </div>
+          <div id="recentChips" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;"></div>
+        </section>
+
+        <div class="status-banner" id="statusBanner" role="status" aria-live="polite"></div>
+
+        <div id="emptyHero" class="empty-hero">
+          <h2>Select an Athlete or Enter Sync Key</h2>
+          <p>Choose an athlete from the live server roster on the left or inspect a client sync key (with optional passphrase) directly to view mesocycle state and resolve coach queue actions.</p>
+        </div>
+
+        <div id="clientDashboard" style="display:none;">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Active Client Key</div>
+              <div class="kpi-val" id="valClientKey" style="font-size:1.15rem;font-family:'JetBrains Mono',monospace;">&mdash;</div>
+              <div class="kpi-sub">Synced KV Record</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Last Cloud Sync</div>
+              <div class="kpi-val" id="valLastSync">&mdash;</div>
+              <div class="kpi-sub" id="valSyncAgo">No timestamp</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Active Training Goal</div>
+              <div class="kpi-val" id="valGoal">&mdash;</div>
+              <div class="kpi-sub" id="valSplitSub">Program active</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Recovery &amp; Alerts</div>
+              <div class="kpi-val" id="valHealthBadge">&mdash;</div>
+              <div class="kpi-sub" id="valPainSummary">Checking telemetry</div>
+            </div>
+          </div>
+
+          <div class="detail-grid">
+            <section class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Deload &amp; Pain Telemetry</h2>
+                <span class="badge badge-silver" id="deloadStatePill">Normal</span>
+              </div>
+              <div id="deloadPainBody"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Coach Approval Queue</h2>
+                <span class="badge badge-silver" id="queueCountPill">0 Items</span>
+              </div>
+              <div id="queueList"></div>
+            </section>
+          </div>
+
+          <details class="raw-panel">
+            <summary>
+              <span>Inspect Sanitized Sync JSON Payload (Telemetry EV Redacted)</span>
+              <span class="badge badge-silver">Toggle JSON</span>
+            </summary>
+            <pre id="rawJson"></pre>
+          </details>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="view-analytics" style="display:none;">
+    <div class="kpi-grid" id="cohortKpis"></div>
+    <div class="panel">
+      <div class="panel-header">
+        <h2 class="panel-title">Priority Client Queue (Pain Flags &amp; Pending CQ)</h2>
+        <button type="button" class="btn-secondary" id="refreshCohortBtn">Refresh Cohort</button>
+      </div>
+      <div id="priorityCohortList"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var WORKER_API = 'https://muscleos-access-control.muscleos.workers.dev';
+  var RECENT_KEY = 'mos_recent_clients';
+  var ADMIN_SESSION_KEY = 'mos_admin_key';
+  var activeSyncKey = '';
+  var rosterData = [];
+
+  function escHtml(val) {
+    return String(val == null ? '' : val).replace(/[&<>"']/g, function (c) {
+      return '&#' + c.charCodeAt(0) + ';';
+    });
+  }
+
+  function escAttr(val) {
+    return String(val == null ? '' : val)
+      .replace(/&/g, '&amp;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
+  function formatRelative(ts) {
+    if (!ts) return 'Unknown time';
+    var diff = Date.now() - new Date(ts).getTime();
+    if (isNaN(diff) || diff < 0) return 'Just now';
+    var mins = Math.floor(diff / 60000);
+    if (mins < 1) return 'Just now';
+    if (mins < 60) return mins + 'm ago';
+    var hrs = Math.floor(mins / 60);
+    if (hrs < 24) return hrs + 'h ago';
+    return Math.floor(hrs / 24) + 'd ago';
+  }
+
+  function getAdminKey() {
+    return sessionStorage.getItem(ADMIN_SESSION_KEY) || (document.getElementById('adminKeyInput').value || '').trim();
+  }
+
+  function saveAdminKey(val) {
+    var k = (val || '').trim();
+    if (k) {
+      sessionStorage.setItem(ADMIN_SESSION_KEY, k);
+      loadServerRoster();
+    }
+  }
+
+  function setStatus(msg, type) {
+    var el = document.getElementById('statusBanner');
+    if (!msg) { el.className = 'status-banner'; el.textContent = ''; return; }
+    el.className = 'status-banner show ' + (type || '');
+    el.textContent = msg;
+  }
+
+  function switchCmdTab(tab) {
+    document.querySelectorAll('[data-cmd-tab]').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-cmd-tab') === tab);
+    });
+    document.getElementById('view-clients').style.display = tab === 'clients' ? 'block' : 'none';
+    document.getElementById('view-analytics').style.display = tab === 'analytics' ? 'block' : 'none';
+    if (tab === 'analytics') renderAnalyticsView();
+  }
+
+  async function loadServerRoster() {
+    var admKey = getAdminKey();
+    if (!admKey) return;
+    try {
+      var res = await fetch(WORKER_API + '/api/coach/clients', {
+        headers: { 'X-Admin-Key': admKey }
+      });
+      if (res.status === 401) {
+        setStatus('Invalid Admin Key (401 Unauthorized).', 'error');
+        return;
+      }
+      if (!res.ok) return;
+      var data = await res.json();
+      rosterData = Array.isArray(data.clients) ? data.clients : [];
+      renderRosterList();
+      renderAnalyticsView();
+    } catch (e) {}
+  }
+
+  function renderRosterList() {
+    var host = document.getElementById('rosterList');
+    var q = (document.getElementById('rosterFilter').value || '').trim().toLowerCase();
+    var filtered = rosterData.filter(function (c) {
+      return !q || (c.key + ' ' + c.goal + ' ' + c.split).toLowerCase().indexOf(q) !== -1;
+    });
+    if (!filtered.length) {
+      host.innerHTML = '<div style="font-size:0.8rem;color:var(--mos-text-muted);">No matching synced athletes found.</div>';
+      return;
+    }
+    host.innerHTML = filtered.map(function (c) {
+      var isAct = c.key === activeSyncKey;
+      var alertBadge = c.pendingCqCount > 0
+        ? '<span class="badge badge-warn">' + escHtml(c.pendingCqCount) + ' CQ</span>'
+        : (c.painCount > 0 ? '<span class="badge badge-danger">' + escHtml(c.painCount) + ' Pain</span>' : '<span class="badge badge-ok">Ready</span>');
+      return '<div class="roster-item' + (isAct ? ' active' : '') + '" data-sync-key="' + escAttr(c.key) + '" role="button" tabindex="0">' +
+        '<div class="roster-top"><span>' + escHtml(c.key) + '</span>' + alertBadge + '</div>' +
+        '<div class="roster-sub"><span>' + escHtml(c.goal) + ' &middot; ' + escHtml(c.split) + '</span><span>' + escHtml(formatRelative(c.ts)) + '</span></div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function renderAnalyticsView() {
+    var kpis = document.getElementById('cohortKpis');
+    var list = document.getElementById('priorityCohortList');
+    if (!kpis || !list) return;
+    var total = rosterData.length;
+    var withPain = rosterData.filter(function (c) { return c.painCount > 0; }).length;
+    var pendingCq = rosterData.reduce(function (sum, c) { return sum + (c.pendingCqCount || 0); }, 0);
+    var deloading = rosterData.filter(function (c) { return c.hasDeload; }).length;
+
+    kpis.innerHTML =
+      '<div class="kpi-card"><div class="kpi-label">Indexed Athletes</div><div class="kpi-val">' + total + '</div><div class="kpi-sub">Active cloud sync keys</div></div>' +
+      '<div class="kpi-card"><div class="kpi-label">Pending CQ Actions</div><div class="kpi-val" style="color:var(--mos-amber)">' + pendingCq + '</div><div class="kpi-sub">Coach review queue</div></div>' +
+      '<div class="kpi-card"><div class="kpi-label">Active Pain Flags</div><div class="kpi-val" style="color:var(--mos-danger)">' + withPain + '</div><div class="kpi-sub">Athletes flagging discomfort</div></div>' +
+      '<div class="kpi-card"><div class="kpi-label">Deload Signals</div><div class="kpi-val" style="color:var(--mos-cyan)">' + deloading + '</div><div class="kpi-sub">Tracked deload state</div></div>';
+
+    var flagged = rosterData.filter(function (c) { return c.pendingCqCount > 0 || c.painCount > 0 || c.hasDeload; });
+    if (!flagged.length) {
+      list.innerHTML = '<div style="font-size:0.86rem;color:var(--mos-text-muted);padding:12px 0;">All indexed athletes are clear — no urgent flags or queued actions.</div>';
+      return;
+    }
+    list.innerHTML = flagged.map(function (c) {
+      return '<div class="item-row">' +
+        '<div class="item-top"><span class="item-title">' + escHtml(c.key) + ' (' + escHtml(c.goal) + ')</span>' +
+        '<button type="button" class="cq-btn" data-open-client="' + escAttr(c.key) + '">Open Client &rarr;</button></div>' +
+        '<div class="item-meta">Pending CQ: ' + escHtml(c.pendingCqCount) + ' &middot; Pain Flags: ' + escHtml(c.painCount) + ' &middot; Last sync ' + escHtml(formatRelative(c.ts)) + '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function renderRecentChips() {
+    var host = document.getElementById('recentChips');
+    var list = [];
+    try { list = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]'); } catch (e) {}
+    if (!list.length) { host.innerHTML = ''; return; }
+    host.innerHTML = list.map(function (c) {
+      return '<button type="button" class="btn-secondary" style="min-height:34px;padding:4px 10px;" data-sync-key="' + escAttr(c.key) + '">' +
+        escHtml(c.key) + ' (' + escHtml(c.goal || 'Active') + ')</button>';
+    }).join('');
+  }
+
+  function inspectRecent(key) {
+    document.getElementById('syncKeyInput').value = key;
+    loadClientSync();
+  }
+
+  function refreshCurrentClient() {
+    if (activeSyncKey) {
+      document.getElementById('syncKeyInput').value = activeSyncKey;
+      loadClientSync();
+    }
+  }
+
+  async function resolveCqItem(idx, status) {
+    var admKey = getAdminKey();
+    if (!admKey) { setStatus('Enter admin key in left roster panel to resolve coach queue items.', 'error'); return; }
+    try {
+      var res = await fetch(WORKER_API + '/api/coach/resolve-cq', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Admin-Key': admKey },
+        body: JSON.stringify({ syncKey: activeSyncKey, index: Number(idx), status: status })
+      });
+      if (!res.ok) throw new Error('Unable to update CQ status');
+      await loadClientSync();
+      loadServerRoster();
+    } catch (e) {
+      setStatus(e.message || 'CQ resolve failed.', 'error');
+    }
+  }
+
+  async function loadClientSync() {
+    var syncKey = (document.getElementById('syncKeyInput').value || '').trim();
+    var syncPw = (document.getElementById('syncPassphraseInput').value || '').trim();
+    var admKey = getAdminKey();
+    if (!syncKey) { setStatus('Please enter a valid client sync key first.', 'error'); return; }
+    activeSyncKey = syncKey;
+    setStatus('Loading cloud-synced telemetry for ' + syncKey + '...', 'info');
+
+    var headers = {};
+    if (syncPw) headers['X-Sync-Passphrase'] = syncPw;
+    if (admKey) headers['X-Admin-Key'] = admKey;
+
+    try {
+      var res = await fetch(WORKER_API + '/api/sync/' + encodeURIComponent(syncKey), { headers: headers });
+      if (res.status === 401) {
+        throw new Error('This sync key is passphrase-protected. Enter the client sync passphrase above.');
+      }
+      if (!res.ok) throw new Error('Sync key not found or expired.');
+      var data = await res.json();
+      var payload = data && (data.data || data.payload);
+      if (!payload) {
+        setStatus('Client key found, but no payload uploaded yet.', 'error');
+        return;
+      }
+      setStatus('', '');
+      document.getElementById('emptyHero').style.display = 'none';
+      document.getElementById('clientDashboard').style.display = 'block';
+      document.getElementById('refreshBtn').style.display = 'inline-flex';
+      renderClientData(syncKey, payload, data.ts);
+      renderRosterList();
+    } catch (e) {
+      setStatus(e.message || 'Unable to load client sync record.', 'error');
+    }
+  }
+
+  function renderClientData(syncKey, payload, ts) {
+    var goal = (payload.PG && payload.PG.goal) || (payload.TR && payload.TR.goal) || 'Active';
+    try {
+      var items = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]').filter(function (c) { return c.key !== syncKey; });
+      items.unshift({ key: syncKey, goal: goal, ts: ts || new Date().toISOString() });
+      localStorage.setItem(RECENT_KEY, JSON.stringify(items.slice(0, 8)));
+      renderRecentChips();
+    } catch (e) {}
+
+    document.getElementById('valClientKey').textContent = syncKey;
+    document.getElementById('valLastSync').textContent = ts ? new Date(ts).toLocaleDateString() : '—';
+    document.getElementById('valSyncAgo').textContent = ts ? formatRelative(ts) : 'Timestamp missing';
+    document.getElementById('valGoal').textContent = goal;
+    var splitName = (payload.PG && payload.PG.split) || (payload.TR && payload.TR.split) || 'Custom Meso';
+    document.getElementById('valSplitSub').textContent = 'Split: ' + splitName;
+
+    var pfEntries = (payload.PF && typeof payload.PF === 'object') ? Object.keys(payload.PF) : [];
+    var hasDeload = Boolean(payload.DT && (typeof payload.DT === 'object' ? Object.keys(payload.DT).length > 0 : payload.DT));
+    var healthBadge = document.getElementById('valHealthBadge');
+    var painSub = document.getElementById('valPainSummary');
+    var deloadPill = document.getElementById('deloadStatePill');
+
+    if (pfEntries.length > 0) {
+      healthBadge.innerHTML = '<span class="badge badge-danger">' + pfEntries.length + ' Pain Flag' + (pfEntries.length > 1 ? 's' : '') + '</span>';
+      painSub.textContent = 'Requires exercise / volume review';
+    } else if (hasDeload) {
+      healthBadge.innerHTML = '<span class="badge badge-warn">Deload Signal</span>';
+      painSub.textContent = 'Check fatigue / deload parameters';
+    } else {
+      healthBadge.innerHTML = '<span class="badge badge-ok">Clear · Ready</span>';
+      painSub.textContent = 'No pain or deload flags active';
+    }
+
+    deloadPill.className = 'badge ' + (hasDeload ? 'badge-warn' : 'badge-ok');
+    deloadPill.textContent = hasDeload ? 'Deload / Watch' : 'Normal Load';
+
+    document.getElementById('deloadPainBody').innerHTML =
+      '<div class="item-row"><div class="item-top"><span class="item-title">Deload Tracker (DT)</span><span class="badge ' + (hasDeload ? 'badge-warn' : 'badge-ok') + '">' + (hasDeload ? 'Active' : 'Nominal') + '</span></div></div>' +
+      '<div class="item-row"><div class="item-top"><span class="item-title">Joint / Pain Flags (PF)</span><span class="badge ' + (pfEntries.length ? 'badge-danger' : 'badge-ok') + '">' + (pfEntries.length ? pfEntries.length + ' Flagged' : 'None') + '</span></div>' +
+      '<div class="item-meta">' + (pfEntries.length ? pfEntries.map(function (ex) {
+        var val = payload.PF[ex];
+        var txt = (val && typeof val === 'object') ? (val.level || val.note || val.severity || JSON.stringify(val)) : String(val);
+        return '<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.05);"><strong>' + escHtml(ex) + '</strong><span>' + escHtml(txt) + '</span></div>';
+      }).join('') : 'No movement pain reported across logged lifts.') + '</div></div>';
+
+    var queueList = Array.isArray(payload.CQ) ? payload.CQ : [];
+    var qPill = document.getElementById('queueCountPill');
+    qPill.textContent = queueList.length + ' Item' + (queueList.length === 1 ? '' : 's');
+    qPill.className = 'badge ' + (queueList.length ? 'badge-warn' : 'badge-ok');
+
+    var queueArea = document.getElementById('queueList');
+    if (queueList.length > 0) {
+      queueArea.innerHTML = queueList.map(function (q, idx) {
+        var title = (q && (q.title || q.type || q.action || q.exercise)) || ('Suggestion #' + (idx + 1));
+        var desc = (q && (q.reason || q.message || q.note || q.detail)) || (typeof q === 'string' ? q : JSON.stringify(q));
+        var st = (q && q.status) ? q.status : 'pending';
+        var stBadge = st === 'resolved' ? 'badge-ok' : (st === 'dismissed' ? 'badge-danger' : 'badge-silver');
+        return '<div class="item-row">' +
+          '<div class="item-top"><span class="item-title">' + escHtml(title) + '</span><span class="badge ' + stBadge + '">' + escHtml(st) + '</span></div>' +
+          '<div class="item-meta">' + escHtml(desc) + '</div>' +
+          (st === 'pending'
+            ? '<div class="cq-actions">' +
+                '<button type="button" class="cq-btn resolve" data-cq-idx="' + idx + '" data-cq-status="resolved">Approve / Resolve</button>' +
+                '<button type="button" class="cq-btn dismiss" data-cq-idx="' + idx + '" data-cq-status="dismissed">Dismiss</button>' +
+              '</div>'
+            : '') +
+        '</div>';
+      }).join('');
+    } else {
+      queueArea.innerHTML = '<div style="font-size:0.86rem;color:var(--mos-text-muted);">No queued coaching suggestions for this athlete.</div>';
+    }
+
+    var sanitized = Object.assign({}, payload);
+    delete sanitized.EV;
+    document.getElementById('rawJson').textContent = JSON.stringify(sanitized, null, 2);
+  }
+
+  // Delegated Event Listeners (zero inline onclick attribute interpolation)
+  document.getElementById('cmdTabBar').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-cmd-tab]');
+    if (btn) switchCmdTab(btn.getAttribute('data-cmd-tab'));
+  });
+
+  document.getElementById('syncRosterBtn').addEventListener('click', loadServerRoster);
+  document.getElementById('refreshCohortBtn').addEventListener('click', loadServerRoster);
+  document.getElementById('inspectClientBtn').addEventListener('click', loadClientSync);
+  document.getElementById('refreshBtn').addEventListener('click', refreshCurrentClient);
+
+  document.getElementById('adminKeyInput').addEventListener('change', function (e) {
+    saveAdminKey(e.target.value);
+  });
+  document.getElementById('rosterFilter').addEventListener('input', renderRosterList);
+
+  document.getElementById('rosterList').addEventListener('click', function (e) {
+    var item = e.target.closest('[data-sync-key]');
+    if (item) inspectRecent(item.getAttribute('data-sync-key'));
+  });
+  document.getElementById('rosterList').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') {
+      var item = e.target.closest('[data-sync-key]');
+      if (item) { e.preventDefault(); inspectRecent(item.getAttribute('data-sync-key')); }
+    }
+  });
+
+  document.getElementById('recentChips').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-sync-key]');
+    if (btn) inspectRecent(btn.getAttribute('data-sync-key'));
+  });
+
+  document.getElementById('priorityCohortList').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-open-client]');
+    if (btn) {
+      switchCmdTab('clients');
+      inspectRecent(btn.getAttribute('data-open-client'));
+    }
+  });
+
+  document.getElementById('queueList').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-cq-idx]');
+    if (btn) {
+      resolveCqItem(Number(btn.getAttribute('data-cq-idx')), btn.getAttribute('data-cq-status'));
+    }
+  });
+
+  document.getElementById('syncKeyInput').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') loadClientSync();
+  });
+  document.getElementById('syncPassphraseInput').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') loadClientSync();
+  });
+
+  var storedAdm = sessionStorage.getItem(ADMIN_SESSION_KEY);
+  if (storedAdm) {
+    document.getElementById('adminKeyInput').value = storedAdm;
+    loadServerRoster();
+  }
+  renderRecentChips();
+  var params = new URLSearchParams(window.location.search);
+  var qKey = params.get('key');
+  var qPw = params.get('pw');
+  if (qPw) document.getElementById('syncPassphraseInput').value = qPw;
+  if (qKey) {
+    document.getElementById('syncKeyInput').value = qKey;
+    loadClientSync();
+  }
+})();
+</script>
+</body>
+</html>

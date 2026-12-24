@@ -1,0 +1,102 @@
+/*
+ * Muscle OS shared table style.
+ *
+ *   <div class="mos-table-wrap" tabindex="0" role="region" aria-label="...">
+ *     <table class="mos-table" data-num="2 3">
+ *
+ * data-num lists the numeric columns (1-based): right-aligned, tabular figures.
+ * Dark by default. Add .mos-table--paper on pages with a light background.
+ */
+.mos-table-wrap {
+  max-width: 100%;
+  margin: 16px 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.mos-table {
+  --table-ink: var(--mos-text, #F8FAFC);
+  --table-body: var(--mos-text-secondary, #94A3B8);
+  --table-line: var(--mos-viz-grid, #303646);
+  --table-rule: var(--mos-viz-axis, #4A5266);
+  --table-hover: rgba(226, 232, 240, 0.04);
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-family: var(--mos-font-body, 'Inter', system-ui, sans-serif);
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: left;
+  color: var(--table-body);
+}
+
+.mos-table--paper {
+  --table-ink: #14151A;
+  --table-body: #334155;
+  --table-line: #DDE1E7;
+  --table-rule: #64748B;
+  --table-hover: rgba(15, 23, 42, 0.03);
+}
+
+.mos-table caption { padding: 0 0 8px; text-align: left; font-weight: 600; color: var(--table-ink); }
+
+.mos-table :is(thead, tbody) tr { background: none; border: 0; }
+
+.mos-table :is(th, td) {
+  padding: 10px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--table-line);
+  font-family: inherit;
+  font-size: inherit;
+  text-align: left;
+  vertical-align: top;
+  background: none;
+  color: inherit;
+}
+
+.mos-table thead th {
+  border-bottom: 1px solid var(--table-rule);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  vertical-align: bottom;
+  color: var(--table-ink);
+}
+
+.mos-table tbody :is(th, td:first-child) { font-weight: 500; color: var(--table-ink); }
+.mos-table tbody tr:last-child > * { border-bottom: 0; }
+
+.mos-table[data-num~="1"] tr > :nth-child(1),
+.mos-table[data-num~="2"] tr > :nth-child(2),
+.mos-table[data-num~="3"] tr > :nth-child(3),
+.mos-table[data-num~="4"] tr > :nth-child(4),
+.mos-table[data-num~="5"] tr > :nth-child(5),
+.mos-table[data-num~="6"] tr > :nth-child(6) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (hover: hover) {
+  .mos-table tbody tr:hover { background: var(--table-hover); }
+}
+
+@media (max-width: 600px) {
+  .mos-table { font-size: 13px; }
+  .mos-table :is(th, td) { padding: 9px 8px; }
+  /* Wide tables keep readable columns and scroll inside their wrapper. */
+  .mos-table--wide { min-width: 620px; }
+}
+
+@media print {
+  .mos-table-wrap { overflow: visible; }
+  .mos-table {
+    --table-ink: #000;
+    --table-body: #000;
+    --table-line: #BBB;
+    --table-rule: #000;
+    min-width: 0;
+  }
+  .mos-table thead { display: table-header-group; }
+  .mos-table tr { break-inside: avoid; }
+}

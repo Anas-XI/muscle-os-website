@@ -1,0 +1,57 @@
+# Environment
+.env
+
+# Vault (497MB — too large for git, deploy separately)
+Muscle Operating System/
+
+# Node
+node_modules/
+
+# Frontend app (separate project)
+# Separate projects (pushed to own repos)
+muscle-os-alpha/
+mos-mobile/
+elitefit-master/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+*.log
+
+# Bot data
+mos_os/data/users/
+mos_os/data/checkins/
+mos_os/data/analytics/
+mos_os/data/feedback/
+mos_os/data/pdfs/
+mos_os/data/programs/
+mos_os/data/vault_index/
+
+# Wrangler local state
+.wrangler/
+
+# Generated files
+bot_err.txt
+bot_log.txt
+bot_output.log
+*.pdf
+!books/*.pdf
+test_e2e_pipeline.py
+
+# Auto-installed agent skills (reproducible via npx skills add)
+.agents/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+.claude/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Worker secrets (contains DB credentials — never commit)
+worker/src/migrate.js

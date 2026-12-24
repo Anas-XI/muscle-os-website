@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Purchase lifetime access to Muscle OS 6-Pillar Reference Books, Master Compendium, Mobile App PRO, and 1-on-1 Elite Coaching via InstaPay, Vodafone Cash, or Card.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client https://accounts.google.com https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style https://www.gstatic.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: https://*.googleusercontent.com https://accounts.google.com https://www.gstatic.com https://ssl.gstatic.com; frame-src 'self' https://accounts.google.com/gsi/ https://accounts.google.com; connect-src 'self' https://muscleos-access-control.muscleos.workers.dev https://accounts.google.com/gsi/ https://accounts.google.com; frame-ancestors 'self'; base-uri 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<title>Secure Order &amp; Checkout &mdash; Muscle OS by Coach Anas Mo'men</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/mos-consent.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{
+  font-family:var(--mos-font-body,'Inter',sans-serif);
+  background:radial-gradient(circle at top right,#171a26 0%,var(--mos-bg,#08090C) 60%);
+  background-color:var(--mos-bg,#08090C);
+  color:var(--mos-text,#F8FAFC);
+  line-height:1.55;
+  min-height:100vh;
+}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:740px;margin:0 auto;padding:0 20px}
+::selection{background:var(--mos-accent,#E2E8F0);color:#08090C}
+
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(8,9,12,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--mos-border,#232735)}
+.nav-inner{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-family:var(--mos-font-display,'Oswald',sans-serif);font-weight:700;font-size:17px;letter-spacing:.5px;text-transform:uppercase}
+.brand span{color:var(--mos-accent,#E2E8F0)}
+.nav-back{font-size:.82rem;color:var(--mos-text-secondary,#94A3B8);display:flex;align-items:center;gap:6px;font-weight:600;min-height:44px}
+.nav-back:hover{color:var(--mos-accent,#E2E8F0)}
+
+.hero{padding-top:96px;padding-bottom:24px;text-align:center}
+.eyebrow{font-family:var(--mos-font-mono,'JetBrains Mono',monospace);font-size:.73rem;font-weight:700;color:var(--mos-accent,#E2E8F0);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;display:inline-block}
+.hero h1{
+  font-family:var(--mos-font-display,'Oswald',sans-serif);font-size:clamp(28px,5vw,42px);font-weight:700;text-transform:uppercase;line-height:1.05;
+  background:linear-gradient(90deg,#FFFFFF,#94A3B8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero p{font-size:.92rem;color:var(--mos-text-secondary,#94A3B8);max-width:540px;margin:10px auto 0}
+
+.curr-row{display:flex;justify-content:center;gap:8px;margin:16px 0 22px}
+.curr-pill{
+  padding:7px 14px;border-radius:999px;border:1px solid var(--mos-border,#232735);
+  background:var(--mos-surface,#14151A);color:var(--mos-text-secondary,#94A3B8);
+  font-family:var(--mos-font-mono,'JetBrains Mono',monospace);font-size:.75rem;font-weight:700;cursor:pointer;
+}
+.curr-pill.active{border-color:var(--mos-accent,#E2E8F0);color:#08090C;background:var(--mos-accent,#E2E8F0)}
+
+.form-card{
+  background:var(--mos-surface,#14151A);border:1px solid var(--mos-border,#232735);border-radius:16px;padding:30px 26px;
+  margin-bottom:24px;box-shadow:0 16px 44px rgba(0,0,0,0.55);
+}
+.fc-title{font-family:var(--mos-font-display,'Oswald',sans-serif);font-size:1.08rem;font-weight:600;text-transform:uppercase;letter-spacing:.4px;color:var(--mos-accent,#E2E8F0);margin-bottom:4px}
+.fc-sub{font-size:.82rem;color:var(--mos-text-muted,#8B95A7);margin-bottom:16px}
+
+.cat-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.cat-tab{
+  padding:8px 14px;min-height:38px;border-radius:8px;border:1px solid var(--mos-border,#232735);
+  background:var(--mos-card,#16181F);color:var(--mos-text-secondary,#94A3B8);
+  font-family:var(--mos-font-display,'Oswald',sans-serif);font-size:.78rem;text-transform:uppercase;letter-spacing:.4px;cursor:pointer;
+}
+.cat-tab.active{border-color:var(--mos-accent,#E2E8F0);background:rgba(226,232,240,0.12);color:#fff}
+
+.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:10px;margin-bottom:24px}
+.prod-opt{
+  padding:14px 12px;background:var(--mos-card,#16181F);border:1.5px solid var(--mos-border,#232735);border-radius:12px;
+  cursor:pointer;transition:all .2s ease;text-align:left;user-select:none;
+}
+.prod-opt:hover{border-color:rgba(226,232,240,0.45);transform:translateY(-1px)}
+.prod-opt.selected{border-color:var(--mos-accent,#E2E8F0);background:rgba(226,232,240,0.11);box-shadow:0 0 16px rgba(226,232,240,0.12)}
+.prod-opt.wide{grid-column:1/-1}
+.po-top{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px}
+.po-tag{font-family:var(--mos-font-mono,'JetBrains Mono',monospace);font-size:.64rem;font-weight:700;text-transform:uppercase;padding:2px 6px;border-radius:4px;background:rgba(16,185,129,0.15);color:#10B981}
+.po-name{font-family:var(--mos-font-display,'Oswald',sans-serif);font-size:.9rem;font-weight:600;text-transform:uppercase;color:#fff}
+.po-price{font-size:.82rem;color:var(--mos-emerald,#10B981);font-family:var(--mos-font-mono,'JetBrains Mono',monospace);margin-top:4px;font-weight:700}
+.po-desc{font-size:.72rem;color:var(--mos-text-muted,#8B95A7);margin-top:3px;line-height:1.4}
+
+.pay-toggle{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+.pay-toggle-btn{
+  padding:14px 10px;background:var(--mos-card,#16181F);border:1.5px solid var(--mos-border,#232735);border-radius:12px;
+  cursor:pointer;text-align:center;transition:all .2s;color:var(--mos-text,#F8FAFC);min-height:48px;
+}
+.pay-toggle-btn:hover{border-color:rgba(226,232,240,0.4)}
+.pay-toggle-btn.selected{border-color:var(--mos-accent,#E2E8F0);background:rgba(226,232,240,0.12)}
+.pt-icon{display:block;font-size:1.35rem;margin-bottom:4px}
+.pt-label{display:block;font-family:var(--mos-font-display,'Oswald',sans-serif);font-size:.84rem;font-weight:600;text-transform:uppercase;letter-spacing:.3px}
+.pt-desc{display:block;font-size:.68rem;color:var(--mos-text-muted,#8B95A7);margin-top:2px}
+
+.payment-info{
+  background:linear-gradient(135deg,rgba(226,232,240,0.08),rgba(226,232,240,0.02));
+  border:1.5px solid rgba(226,232,240,0.25);border-radius:12px;padding:18px 20px;margin-bottom:22px;
+}
+.pi-title{font-family:var(--mos-font-display,'Oswald',sans-serif);font-size:.88rem;font-weight:600;text-transform:uppercase;color:var(--mos-accent,#E2E8F0);margin-bottom:10px}
+.pi-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid rgba(255,255,255,0.07);font-size:.84rem;gap:10px}
+.pi-row:last-child{border-bottom:none}
+.pi-label{color:var(--mos-text-secondary,#94A3B8)}
+.pi-value{font-family:var(--mos-font-mono,'JetBrains Mono',monospace);color:#fff;font-weight:700;display:flex;align-items:center;gap:8px}
+.copy-btn{
+  background:rgba(226,232,240,0.16);color:var(--mos-accent,#E2E8F0);border:1px solid rgba(226,232,240,0.32);
+  padding:5px 10px;border-radius:6px;font-size:11px;cursor:pointer;font-weight:700;min-height:32px;
+}
+.copy-btn:hover{background:#fff;color:#08090C}
+.pi-note{font-size:.75rem;color:var(--mos-text-muted,#8B95A7);margin-top:8px;line-height:1.45}
+
+.field-group{margin-bottom:14px}
+.field-group label{display:block;font-size:.72rem;font-weight:700;text-transform:uppercase;color:var(--mos-text-secondary,#94A3B8);margin-bottom:6px;font-family:var(--mos-font-mono,'JetBrains Mono',monospace);letter-spacing:.6px}
+.req{color:#EF4444;margin-left:2px}
+.field-input{
+  width:100%;padding:12px 14px;min-height:46px;background:rgba(8,9,12,0.75);border:1.5px solid var(--mos-border,#232735);
+  border-radius:10px;color:#fff;font-size:16px;font-family:var(--mos-font-body,'Inter',sans-serif);outline:none;transition:border-color .2s;
+}
+.field-input:focus{border-color:var(--mos-accent,#E2E8F0)}
+.hint{font-size:.72rem;color:var(--mos-text-muted,#8B95A7);margin-top:4px}
+
+.form-error{display:none;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.35);border-radius:10px;padding:12px 14px;font-size:.82rem;color:#FCA5A5;margin-bottom:14px}
+.form-error.show{display:block}
+
+.btn-submit{
+  width:100%;padding:15px;min-height:52px;background:linear-gradient(135deg,#FFFFFF,#CBD5E1);color:#08090C;
+  border:none;border-radius:10px;font-family:var(--mos-font-display,'Oswald',sans-serif);font-size:1rem;
+  font-weight:700;text-transform:uppercase;letter-spacing:.8px;cursor:pointer;transition:all .2s;
+  box-shadow:0 6px 20px rgba(226,232,240,0.24);
+}
+.btn-submit:hover{background:#fff;transform:translateY(-1px)}
+.btn-submit:disabled{opacity:.45;cursor:not-allowed;transform:none}
+
+.confirm-screen{display:none;background:var(--mos-surface,#14151A);border:1px solid rgba(16,185,129,0.35);border-radius:16px;padding:36px 24px;text-align:center;margin-bottom:24px}
+.confirm-screen.show{display:block}
+.confirm-screen h2{font-family:var(--mos-font-display,'Oswald',sans-serif);font-size:1.5rem;text-transform:uppercase;color:#10B981;margin:8px 0}
+.confirm-screen p{font-size:.9rem;color:var(--mos-text-secondary,#94A3B8);max-width:460px;margin:0 auto 10px}
+.confirm-actions{display:flex;flex-direction:column;gap:10px;max-width:380px;margin:18px auto 0}
+.btn-wa{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 20px;background:#25D366;color:#08090C;font-weight:700;border-radius:10px;font-size:.88rem}
+.btn-status{display:flex;align-items:center;justify-content:center;min-height:46px;padding:11px 20px;background:rgba(226,232,240,0.1);border:1px solid rgba(226,232,240,0.28);color:#fff;font-weight:600;border-radius:10px;font-size:.85rem}
+
+footer{margin-top:48px;padding:28px 20px;border-top:1px solid var(--mos-border,#232735);text-align:center;font-size:.78rem;color:var(--mos-text-muted,#8B95A7)}
+@media(max-width:600px){
+  .pay-toggle{grid-template-columns:1fr}
+  .form-card{padding:22px 16px}
+}
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand">ANAS MO'MEN <span>COACHING</span></a>
+    <a href="index.html" class="nav-back">&larr; Back to Home</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="hero">
+    <span class="eyebrow">Secure Digital Storefront</span>
+    <h1>Order Access Code &amp; Coaching</h1>
+    <p>Select your Reference Book, Compendium Bundle, Mobile App PRO plan, or 1-on-1 Coaching tier. Pay via InstaPay, Vodafone Cash, or Card.</p>
+    <div class="curr-row" role="group" aria-label="Display Currency">
+      <button type="button" class="curr-pill active" id="btnCurrEgp" data-curr="egp">🇪🇬 EGP</button>
+      <button type="button" class="curr-pill" id="btnCurrUsd" data-curr="usd">🌍 USD Equivalent</button>
+    </div>
+  </div>
+
+  <div class="form-card" id="orderFormCard">
+    <div class="fc-title">1. Choose Volume, Bundle, App PRO, or Coaching</div>
+    <div class="fc-sub">Books &amp; bundles grant one-time lifetime web reader + PDF access.</div>
+
+    <div class="cat-tabs" role="tablist" aria-label="Product Categories">
+      <button type="button" class="cat-tab active" data-cat-filter="all">All Packages</button>
+      <button type="button" class="cat-tab" data-cat-filter="books">6-Pillar Books</button>
+      <button type="button" class="cat-tab" data-cat-filter="bundles">Bundles</button>
+      <button type="button" class="cat-tab" data-cat-filter="mobile">Mobile App PRO</button>
+      <button type="button" class="cat-tab" data-cat-filter="coaching">1-on-1 Coaching</button>
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+
+    <div class="fc-title">2. Select Payment Method</div>
+    <div class="fc-sub">Instant online card checkout via Paymob, or fast local transfer via InstaPay / Vodafone Cash.</div>
+
+    <div class="pay-toggle" role="radiogroup" aria-label="Payment Method">
+      <button type="button" class="pay-toggle-btn selected" data-pay="instapay">
+        <span class="pt-icon">&#9889;</span>
+        <span class="pt-label">InstaPay</span>
+        <span class="pt-desc">Instant Bank / IPA Transfer</span>
+      </button>
+      <button type="button" class="pay-toggle-btn" data-pay="vodafone_cash">
+        <span class="pt-icon">&#128241;</span>
+        <span class="pt-label">Vodafone Cash</span>
+        <span class="pt-desc">Mobile Wallet Transfer</span>
+      </button>
+      <button type="button" class="pay-toggle-btn" data-pay="card">
+        <span class="pt-icon">&#128179;</span>
+        <span class="pt-label">Card / Online</span>
+        <span class="pt-desc">Paymob Auto-Delivery</span>
+      </button>
+    </div>
+
+    <div class="payment-info" id="paymentInfoBox">
+      <div class="pi-title" id="piTitle">InstaPay Transfer Details</div>
+      <div class="pi-row">
+        <span class="pi-label">Selected Package:</span>
+        <span class="pi-value" id="piPkgName">—</span>
+      </div>
+      <div class="pi-row">
+        <span class="pi-label">Amount Due:</span>
+        <span class="pi-value" id="piAmount" style="color:#10B981;">—</span>
+      </div>
+      <div class="pi-row" id="piTargetRow">
+        <span class="pi-label" id="piTargetLabel">InstaPay / Phone:</span>
+        <span class="pi-value">
+          <span id="piTargetValue">01040796017</span>
+          <button type="button" class="copy-btn" id="copyNumBtn">COPY</button>
+        </span>
+      </div>
+      <div class="pi-row">
+        <span class="pi-label">Recipient:</span>
+        <span class="pi-value">Coach Anas Mo'men</span>
+      </div>
+      <div class="pi-note" id="piNote">Send the exact EGP amount via InstaPay to 01040796017, then enter your transaction reference below so we can issue your access code.</div>
+    </div>
+
+    <div class="fc-title">3. Delivery &amp; Verification Details</div>
+    <div class="fc-sub">Your unlock code is delivered to your WhatsApp and verified against your email.</div>
+
+    <div id="submitError" class="form-error" role="alert"></div>
+
+    <form id="orderForm" novalidate>
+      <div class="field-group">
+        <label for="customerName">Full Name <span class="req">*</span></label>
+        <input type="text" id="customerName" class="field-input" placeholder="e.g. Ahmed Hassan" autocomplete="name" required>
+      </div>
+
+      <div class="field-group">
+        <label for="whatsappNumber">WhatsApp Number (with country code) <span class="req">*</span></label>
+        <input type="tel" id="whatsappNumber" class="field-input" placeholder="e.g. +201012345678" autocomplete="tel" required>
+        <div class="hint">Include country code (e.g. +20 for Egypt) so your unlock code arrives immediately on WhatsApp.</div>
+      </div>
+
+      <div class="field-group">
+        <label for="email">Email Address (Recommended for Account Sync)</label>
+        <input type="email" id="email" class="field-input" placeholder="ahmed@example.com" autocomplete="email">
+      </div>
+
+      <div class="field-group" id="paymentRefGroup">
+        <label for="paymentRef">Transfer Reference / Sender Handle <span class="req">*</span></label>
+        <input type="text" id="paymentRef" class="field-input" placeholder="e.g. InstaPay ref # or sender wallet digits" autocomplete="off">
+        <div class="hint" id="paymentRefHint">Paste the reference ID or sender number from your InstaPay receipt.</div>
+      </div>
+
+      <div class="field-group" style="margin-top:18px;background:rgba(255,255,255,0.03);border:1px solid var(--mos-border,#232735);border-radius:10px;padding:14px;">
+        <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-family:var(--mos-font-body,'Inter',sans-serif);font-size:.82rem;text-transform:none;color:var(--mos-text,#F8FAFC);font-weight:500;line-height:1.45;margin:0;">
+          <input type="checkbox" id="ageConsent" required style="accent-color:#E2E8F0;width:17px;height:17px;margin-top:2px;flex-shrink:0;">
+          <span><strong>Age &amp; Terms Confirmation:</strong> I confirm I am at least 18 years old (or 16–17 with guardian consent) and agree to the <a href="terms.html" style="color:#E2E8F0;text-decoration:underline;">Terms</a>, <a href="privacy.html" style="color:#E2E8F0;text-decoration:underline;">Privacy Policy</a>, and <a href="refund.html" style="color:#E2E8F0;text-decoration:underline;">Refund Policy</a>.</span>
+        </label>
+      </div>
+
+      <button type="submit" id="submitBtn" class="btn-submit">SUBMIT ORDER &amp; REQUEST CODE &rarr;</button>
+    </form>
+  </div>
+
+  <div class="confirm-screen" id="confirmScreen" aria-live="polite">
+    <div style="font-size:2.8rem;">&#9989;</div>
+    <h2>Order Logged Successfully</h2>
+    <p>Your transfer details have been recorded. Coach Anas verifies InstaPay &amp; Vodafone Cash transfers promptly and sends your unlock code directly via WhatsApp.</p>
+    <p id="orderIdDisplay" style="font-family:var(--mos-font-mono,'JetBrains Mono',monospace);font-size:.78rem;color:#E2E8F0;"></p>
+    <div class="confirm-actions">
+      <a id="statusPageBtn" href="order-success.html" class="btn-status">Track Live Order Status &rarr;</a>
+      <a id="confirmWaBtn" href="https://wa.me/201040796017" target="_blank" rel="noopener noreferrer" class="btn-wa">Fast-Track Verification on WhatsApp</a>
+      <button type="button" id="resetOrderBtn" style="background:none;border:none;color:#94A3B8;font-size:.8rem;cursor:pointer;margin-top:6px;text-decoration:underline;">Place Another Order</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:16px;margin-bottom:12px;">
+    <a href="index.html">Home</a>
+    <a href="app.html">Mobile App</a>
+    <a href="books/index.html">Books</a>
+    <a href="terms.html">Terms</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="refund.html">Refunds</a>
+    <a href="security.html">Security</a>
+  </div>
+  <p>&copy; 2026 Coach Anas Mo'men &mdash; Muscle OS. Card payments processed via Paymob; zero card numbers stored on Muscle OS servers.</p>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var API = 'https://muscleos-access-control.muscleos.workers.dev';
+
+  var CATALOG = [
+    { id: 'master_book', cat: 'bundles', wide: true, tag: 'BEST VALUE · ALL 6 BOOKS', name: 'Complete 6-Pillar Master Book', egp: 2000, usd: 40, desc: 'All 6 Reference Books (P1–P6 · 158 Chapters) · Lifetime Web + PDF (Save 1,000 EGP)' },
+    { id: 'both_books', cat: 'bundles', tag: 'SAVE 200 EGP', name: 'Foundations Dual Books (P1 + P2)', egp: 800, usd: 16, desc: 'Diet & Nutrition (33 Ch.) + Training & Programming (27 Ch.) · Lifetime' },
+    { id: 'training_bundle', cat: 'bundles', tag: 'BOOK + APP', name: 'Training Stack Bundle', egp: 650, usd: 13, desc: 'P2 Training Book (Lifetime) + 1-Month PRO Training Access' },
+    { id: 'nutrition_bundle', cat: 'bundles', tag: 'BOOK + APP', name: 'Nutrition Stack Bundle', egp: 650, usd: 13, desc: 'P1 Nutrition Book (Lifetime) + 1-Month PRO TDEE Access' },
+    { id: 'training_book', cat: 'books', tag: 'PILLAR 2', name: 'Training & Programming Book', egp: 500, usd: 10, desc: '27 Chapters · Volume Landmarks, Biomechanics & Periodization' },
+    { id: 'nutrition_book', cat: 'books', tag: 'PILLAR 1', name: 'Diet & Nutrition Book', egp: 500, usd: 10, desc: '33 Chapters · Energy Balance, Macros, Leucine & Recomp' },
+    { id: 'strength_book', cat: 'books', tag: 'PILLAR 3', name: 'Strength Maxing Book', egp: 500, usd: 10, desc: '24 Chapters · SBD Programming, Force Production & Meet Peaking' },
+    { id: 'recovery_book', cat: 'books', tag: 'PILLAR 4', name: 'Recovery & Fatigue Book', egp: 500, usd: 10, desc: '24 Chapters · ANS Physiology, HRV Diagnostics & Deloads' },
+    { id: 'sleep_book', cat: 'books', tag: 'PILLAR 5', name: 'Sleep Optimization Book', egp: 500, usd: 10, desc: '25 Chapters · Circadian Biology, Architecture & Chrononutrition' },
+    { id: 'hormonal_book', cat: 'books', tag: 'PILLAR 6', name: 'Hormonal Optimization Book', egp: 500, usd: 10, desc: '25 Chapters · Endocrine Physiology, Biomarkers & Lab Reference' },
+    { id: 'mobile_pro_monthly', cat: 'mobile', tag: 'MOBILE PRO', name: 'Muscle OS Mobile PRO (Monthly)', egp: 300, usd: 6, desc: '30-Day Full Native iOS & Android PRO (Logger, 3D Anatomy, EMA TDEE)' },
+    { id: 'mobile_pro_annual', cat: 'mobile', tag: '2 MONTHS FREE', name: 'Muscle OS Mobile PRO (Annual)', egp: 3000, usd: 60, desc: '365-Day Full Native iOS & Android PRO Access (Save 600 EGP)' },
+    { id: 'coaching_1on1', cat: 'coaching', wide: true, tag: 'LIMITED SPOTS · VIP', name: '1-on-1 Elite Coaching with Coach Anas (Monthly)', egp: 3500, usd: 70, desc: 'Bespoke Hypertrophy/Powerlifting Programming, Weekly Video Check-Ins, Macro Periodization & Full Ecosystem Access' }
+  ];
+
+  // Legacy query-param aliases -> valid Worker PRODUCT_CONFIG IDs
+  var LEGACY_ALIASES = {
+    omni_hub: { id: 'omni_hub', cat: 'mobile', tag: 'PRO SUITE', name: 'Muscle OS Omni Hub PRO (Monthly)', egp: 400, usd: 8, desc: '30-Day Unified Training + Nutrition PRO Access' },
+    training_tool: { id: 'training_tool', cat: 'mobile', tag: 'PRO', name: 'Training PRO Access (Monthly)', egp: 300, usd: 6, desc: '30-Day HyperKinetix / Mobile Training PRO Access' },
+    tdee_adaptive_engine: { id: 'tdee_adaptive_engine', cat: 'mobile', tag: 'PRO', name: 'Adaptive TDEE PRO Access (Monthly)', egp: 200, usd: 4, desc: '30-Day Metabolix / Mobile TDEE PRO Access' },
+    both_tools: { id: 'both_tools', cat: 'mobile', tag: 'PRO', name: 'Dual Tools PRO Access (Monthly)', egp: 400, usd: 8, desc: '30-Day Training + Adaptive TDEE PRO Access' },
+    all_access: { id: 'all_access', cat: 'bundles', wide: true, tag: 'MASTER PASS', name: 'Muscle OS All-Access Pass', egp: 2500, usd: 50, desc: 'Master Ecosystem Access across Books & PRO Suite' }
+  };
+
+  var currency = 'egp';
+  var activeCat = 'all';
+  var selectedItem = CATALOG[0];
+  var selectedPay = 'instapay'; // 'instapay' | 'vodafone_cash' | 'card'
+
+  function detectCurrency() {
+    var saved = localStorage.getItem('mos_currency');
+    if (saved === 'egp' || saved === 'usd') return saved;
+    try {
+      var tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      if (tz && (tz.indexOf('Africa/Cairo') !== -1 || tz.indexOf('Asia/Riyadh') !== -1 || tz.indexOf('Asia/Dubai') !== -1)) {
+        return 'egp';
+      }
+    } catch (e) {}
+    return 'egp';
+  }
+
+  function formatPrice(item) {
+    if (currency === 'usd') {
+      return '$' + item.usd + ' USD (' + item.egp.toLocaleString() + ' EGP)';
+    }
+    return item.egp.toLocaleString() + ' EGP (~$' + item.usd + ')';
+  }
+
+  function renderGrid() {
+    var grid = document.getElementById('productGrid');
+    grid.innerHTML = '';
+    var list = CATALOG.slice();
+    if (LEGACY_ALIASES[selectedItem.id] && !list.some(function (x) { return x.id === selectedItem.id; })) {
+      list.unshift(selectedItem);
+    }
+    list.forEach(function (item) {
+      if (activeCat !== 'all' && item.cat !== activeCat && item.id !== selectedItem.id) return;
+      var card = document.createElement('div');
+      card.className = 'prod-opt' + (item.wide ? ' wide' : '') + (item.id === selectedItem.id ? ' selected' : '');
+      card.setAttribute('role', 'button');
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('data-id', item.id);
+
+      var top = document.createElement('div');
+      top.className = 'po-top';
+      var nm = document.createElement('div');
+      nm.className = 'po-name';
+      nm.textContent = item.name;
+      var tg = document.createElement('span');
+      tg.className = 'po-tag';
+      tg.textContent = item.tag;
+      top.appendChild(nm);
+      top.appendChild(tg);
+
+      var pr = document.createElement('div');
+      pr.className = 'po-price';
+      pr.textContent = formatPrice(item);
+
+      var ds = document.createElement('div');
+      ds.className = 'po-desc';
+      ds.textContent = item.desc;
+
+      card.appendChild(top);
+      card.appendChild(pr);
+      card.appendChild(ds);
+
+      function pick() {
+        selectedItem = item;
+        renderGrid();
+        updatePaymentBox();
+      }
+      card.addEventListener('click', pick);
+      card.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); }
+      });
+      grid.appendChild(card);
+    });
+  }
+
+  function updatePaymentBox() {
+    document.getElementById('piPkgName').textContent = selectedItem.name;
+    document.getElementById('piAmount').textContent = selectedItem.egp.toLocaleString() + ' EGP ($' + selectedItem.usd + ' USD)';
+    var targetRow = document.getElementById('piTargetRow');
+    var refGroup = document.getElementById('paymentRefGroup');
+    var submitBtn = document.getElementById('submitBtn');
+
+    if (selectedPay === 'instapay') {
+      document.getElementById('piTitle').textContent = 'InstaPay Instant Transfer';
+      document.getElementById('piTargetLabel').textContent = 'InstaPay Number:';
+      document.getElementById('piTargetValue').textContent = '01040796017';
+      document.getElementById('piNote').textContent = 'Transfer ' + selectedItem.egp.toLocaleString() + ' EGP via InstaPay to 01040796017, then enter your transaction reference ID below.';
+      document.getElementById('paymentRefHint').textContent = 'Paste the reference number or sender IPA from your InstaPay receipt.';
+      targetRow.style.display = 'flex';
+      refGroup.style.display = 'block';
+      submitBtn.textContent = 'SUBMIT INSTAPAY ORDER (' + selectedItem.egp.toLocaleString() + ' EGP) →';
+    } else if (selectedPay === 'vodafone_cash') {
+      document.getElementById('piTitle').textContent = 'Vodafone Cash Wallet Transfer';
+      document.getElementById('piTargetLabel').textContent = 'Vodafone Cash Wallet:';
+      document.getElementById('piTargetValue').textContent = '01040796017';
+      document.getElementById('piNote').textContent = 'Send ' + selectedItem.egp.toLocaleString() + ' EGP to Vodafone Cash wallet 01040796017, then enter your transaction/sender reference below.';
+      document.getElementById('paymentRefHint').textContent = 'Enter the Vodafone Cash transaction ID or the wallet number you sent from.';
+      targetRow.style.display = 'flex';
+      refGroup.style.display = 'block';
+      submitBtn.textContent = 'SUBMIT VODAFONE CASH ORDER (' + selectedItem.egp.toLocaleString() + ' EGP) →';
+    } else {
+      document.getElementById('piTitle').textContent = 'Card / Online Checkout (Paymob)';
+      document.getElementById('piNote').textContent = 'You will be redirected to Paymob PCI-DSS Level 1 secure card checkout (' + selectedItem.egp.toLocaleString() + ' EGP). Your access code is issued automatically upon payment confirmation.';
+      targetRow.style.display = 'none';
+      refGroup.style.display = 'none';
+      submitBtn.textContent = 'CONTINUE TO CARD PAYMENT (' + selectedItem.egp.toLocaleString() + ' EGP) →';
+    }
+  }
+
+  function showError(msg) {
+    var el = document.getElementById('submitError');
+    el.textContent = msg;
+    el.classList.add('show');
+  }
+
+  function hideError() {
+    document.getElementById('submitError').classList.remove('show');
+  }
+
+  function validatePhone(phone) {
+    return /^\+?\d{7,15}$/.test(phone.replace(/[-\s()]/g, ''));
+  }
+
+  function validateEmail(email) {
+    if (!email) return true;
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  }
+
+  document.querySelectorAll('.curr-pill').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      currency = btn.getAttribute('data-curr');
+      localStorage.setItem('mos_currency', currency);
+      document.querySelectorAll('.curr-pill').forEach(function (b) { b.classList.toggle('active', b === btn); });
+      renderGrid();
+      updatePaymentBox();
+    });
+  });
+
+  document.querySelectorAll('[data-cat-filter]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      activeCat = btn.getAttribute('data-cat-filter');
+      document.querySelectorAll('[data-cat-filter]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+      renderGrid();
+    });
+  });
+
+  document.querySelectorAll('[data-pay]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      selectedPay = btn.getAttribute('data-pay');
+      document.querySelectorAll('[data-pay]').forEach(function (b) { b.classList.toggle('selected', b === btn); });
+      hideError();
+      updatePaymentBox();
+    });
+  });
+
+  document.getElementById('copyNumBtn').addEventListener('click', function () {
+    var num = document.getElementById('piTargetValue').textContent;
+    var btn = document.getElementById('copyNumBtn');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(num).then(function () {
+        btn.textContent = 'COPIED!';
+        setTimeout(function () { btn.textContent = 'COPY'; }, 2000);
+      });
+    }
+  });
+
+  document.getElementById('orderForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    hideError();
+
+    var name = document.getElementById('customerName').value.trim();
+    var phone = document.getElementById('whatsappNumber').value.trim();
+    var email = document.getElementById('email').value.trim();
+    var ageOk = document.getElementById('ageConsent').checked;
+
+    if (!name) { showError('Please enter your full name.'); document.getElementById('customerName').focus(); return; }
+    if (!phone || !validatePhone(phone)) { showError('Please enter a valid WhatsApp phone number (e.g. +201012345678).'); document.getElementById('whatsappNumber').focus(); return; }
+    if (email && !validateEmail(email)) { showError('Please enter a valid email address or leave it blank.'); document.getElementById('email').focus(); return; }
+    if (!ageOk) { showError('Please confirm age & terms agreement to proceed.'); return; }
+
+    var isCard = selectedPay === 'card';
+    var ref = isCard ? ('paymob-' + Date.now()) : document.getElementById('paymentRef').value.trim();
+    if (!isCard && !ref) {
+      showError('Please enter your InstaPay or Vodafone Cash transfer reference.');
+      document.getElementById('paymentRef').focus();
+      return;
+    }
+
+    // Worker /api/create-order accepts strictly: 'instapay' | 'vodafone_cash' | 'other'
+    var workerPayMethod = isCard ? 'other' : selectedPay;
+    var btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.textContent = isCard ? 'CREATING SECURE CHECKOUT...' : 'SUBMITTING ORDER...';
+
+    var payload = {
+      product: selectedItem.id,
+      customerName: name,
+      whatsappNumber: phone.replace(/[-\s()]/g, ''),
+      email: email || null,
+      paymentMethod: workerPayMethod,
+      paymentRef: ref,
+      lang: 'en'
+    };
+
+    fetch(API + '/api/create-order', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function (r) {
+      return r.json().then(function (d) {
+        if (!r.ok) throw new Error((d && d.error) || 'Unable to create order.');
+        return d;
+      });
+    }).then(function (data) {
+      var orderId = data.orderId;
+      try { localStorage.setItem('mos_pending_order_id', orderId); } catch (err) {}
+
+      if (window.mosTrackEvent) {
+        window.mosTrackEvent('order_submitted', selectedItem.id, { order_id: orderId, method: workerPayMethod });
+      }
+
+      if (!isCard) {
+        document.getElementById('orderFormCard').style.display = 'none';
+        document.getElementById('confirmScreen').classList.add('show');
+        document.getElementById('orderIdDisplay').textContent = 'Order ID: ' + orderId;
+        document.getElementById('statusPageBtn').href = 'order-success.html?orderId=' + encodeURIComponent(orderId);
+        var waText = 'Hi Coach Anas! I just submitted my order on Muscle OS:\n' +
+          '• Package: ' + selectedItem.name + ' (' + selectedItem.egp + ' EGP)\n' +
+          '• Method: ' + (selectedPay === 'instapay' ? 'InstaPay' : 'Vodafone Cash') + '\n' +
+          '• Ref: ' + ref + '\n' +
+          '• Order ID: ' + orderId;
+        document.getElementById('confirmWaBtn').href = 'https://wa.me/201040796017?text=' + encodeURIComponent(waText);
+        return;
+      }
+
+      btn.textContent = 'REDIRECTING TO PAYMOB...';
+      return fetch(API + '/api/create-payment-link', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ orderId: orderId })
+      }).then(function (r2) {
+        return r2.json().then(function (payData) {
+          if (!r2.ok) {
+            if (payData && payData.error === 'payment_provider_not_configured') {
+              throw new Error('Online card checkout is temporarily unavailable. Please select InstaPay or Vodafone Cash above for rapid code issuance.');
+            }
+            throw new Error((payData && payData.error) || 'Failed to initialize card payment link.');
+          }
+          window.location.href = payData.paymentUrl;
+        });
+      });
+    }).catch(function (err) {
+      showError(err.message || 'Network error while submitting order. Please retry or message Coach Anas on WhatsApp.');
+      btn.disabled = false;
+      updatePaymentBox();
+    });
+  });
+
+  document.getElementById('resetOrderBtn').addEventListener('click', function () {
+    document.getElementById('confirmScreen').classList.remove('show');
+    document.getElementById('orderFormCard').style.display = 'block';
+    document.getElementById('paymentRef').value = '';
+    document.getElementById('submitBtn').disabled = false;
+    updatePaymentBox();
+  });
+
+  // Init from URL query parameters (?product=...&method=...)
+  currency = detectCurrency();
+  document.getElementById('btnCurrEgp').classList.toggle('active', currency === 'egp');
+  document.getElementById('btnCurrUsd').classList.toggle('active', currency === 'usd');
+
+  var params = new URLSearchParams(window.location.search);
+  var qProd = params.get('product');
+  if (qProd) {
+    var found = CATALOG.find(function (x) { return x.id === qProd; }) || LEGACY_ALIASES[qProd];
+    if (found) selectedItem = found;
+  }
+  var qMethod = params.get('method');
+  if (qMethod === 'instapay' || qMethod === 'vodafone_cash' || qMethod === 'card') {
+    selectedPay = qMethod;
+    document.querySelectorAll('[data-pay]').forEach(function (b) {
+      b.classList.toggle('selected', b.getAttribute('data-pay') === selectedPay);
+    });
+  }
+
+  renderGrid();
+  updatePaymentBox();
+})();
+</script>
+<script src="assets/js/mos-crypto.js"></script>
+<script src="assets/js/mos-consent.js"></script>
+<script src="assets/tracking.js"></script>
+</body>
+</html>

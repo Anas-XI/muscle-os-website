@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client https://accounts.google.com https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style https://www.gstatic.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: https://*.googleusercontent.com https://accounts.google.com https://www.gstatic.com https://ssl.gstatic.com; frame-src 'self' https://accounts.google.com/gsi/ https://accounts.google.com; connect-src 'self' https://muscleos-access-control.muscleos.workers.dev https://accounts.google.com/gsi/ https://accounts.google.com; worker-src 'self'; base-uri 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Book Reader — Muscle OS by Coach Anas Mo'men</title>
+ <meta name="description" content="Secure PDF viewer for Muscle OS training programs, nutrition guides, and reference books by Coach Anas Mo'men.">
+ <meta property="og:title" content="PDF Viewer — Muscle OS by Coach Anas Mo'men">
+ <meta property="og:description" content="Secure PDF viewer for Muscle OS training programs, nutrition guides, and reference books by Coach Anas Mo'men.">
+ <meta property="og:image" content="https://muscleos.is-a.dev/assets/img/coach.jpg">
+ <meta property="og:image:width" content="1200">
+ <meta property="og:image:height" content="1200">
+ <meta property="og:type" content="website">
+ <meta property="og:url" content="https://muscleos.is-a.dev/pdf/viewer.html">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:title" content="PDF Viewer — Muscle OS by Coach Anas Mo'men">
+ <meta name="twitter:description" content="Secure PDF viewer for Muscle OS training programs, nutrition guides, and reference books by Coach Anas Mo'men.">
+ <meta name="twitter:image" content="https://muscleos.is-a.dev/assets/img/coach.jpg">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--mos-font-body, 'Inter',sans-serif);background:var(--mos-bg, #08090C);color:var(--mos-text, #FAFAF8);min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.mos-nav{position:sticky;top:0;z-index:999;background:rgba(8,9,12,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--mos-border, #232735);transition:transform .3s ease}
+.mos-nav-inner{max-width:1180px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between}
+.mos-brand{font-family:var(--mos-font-display, 'Oswald',sans-serif);font-size:16px;font-weight:700;color:var(--mos-accent, #E2E8F0);text-decoration:none;letter-spacing:1px;text-transform:uppercase}
+.mos-brand span{font-weight:400;color:var(--mos-text-muted, #8B95A7)}
+.mos-nav-links{display:flex;gap:20px;font-size:12px;font-weight:600;letter-spacing:.3px;text-transform:uppercase}
+.mos-nav-links a{color:var(--mos-text-secondary, #94A3B8);text-decoration:none;transition:color .2s;min-height:44px;display:inline-flex;align-items:center}
+.mos-nav-links a:hover{color:var(--mos-accent, #E2E8F0)}
+@media(max-width:600px){.mos-nav-links{gap:12px;font-size:12px}.mos-nav-inner{padding:8px 16px}.mos-brand{font-size:14px}}
+.toolbar{display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 16px;background:var(--mos-card, #16181F);border-bottom:1px solid var(--mos-border, #232735);flex-wrap:wrap;position:sticky;top:49px;z-index:99}
+.toolbar button{background:transparent;border:1px solid var(--mos-border, #232735);color:var(--mos-text, #F8FAFC);min-height:44px;min-width:44px;padding:10px 16px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;font-family:var(--mos-font-body, 'Inter',sans-serif);transition:all .2s;display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.toolbar button:hover{background:linear-gradient(135deg, #FFFFFF, #CBD5E1);color:#08090C;border-color:#E2E8F0}
+.toolbar button:disabled{opacity:.3;cursor:default;background:transparent;border-color:#454854;color:#FAFAF8}
+.toolbar .page-info{font-size:13px;color:#C7C9D0;font-family:'Inter',sans-serif;min-width:100px;text-align:center}
+.toolbar .zoom-info{font-size:12px;color:var(--mos-text-muted, #8B95A7);min-width:50px;text-align:center;font-family:'Inter',sans-serif}
+.toolbar .sep{width:1px;height:20px;background:#2C2E37}
+.toolbar .filename{font-size:12px;color:var(--mos-text-muted, #8B95A7);max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-right:auto}
+#viewerContainer{flex:1;overflow:auto;background:#0E0F13;display:flex;flex-direction:column;align-items:center;padding:20px 0;position:relative;-webkit-overflow-scrolling:touch}
+#viewer{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
+#viewer .page{position:relative;background:#fff;box-shadow:0 4px 24px rgba(0,0,0,.6);margin-bottom:8px;display:flex;align-items:flex-start;justify-content:center;overflow:hidden}
+#viewer .page canvas{display:block;width:100%;height:100%}
+.loading{display:flex;align-items:center;justify-content:center;flex:1;flex-direction:column;gap:12px;color:var(--mos-text-muted, #8B95A7)}
+.loading .spinner{width:32px;height:32px;border:3px solid #2C2E37;border-top-color:#E2E8F0;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading p{font-size:13px}
+.error-state{display:flex;align-items:center;justify-content:center;flex:1;flex-direction:column;gap:16px;padding:40px;text-align:center}
+.error-state .icon{font-size:48px;opacity:.5}
+.error-state h2{font-size:18px;color:#FAFAF8}
+.error-state p{font-size:13px;color:var(--mos-text-muted, #8B95A7);max-width:440px;line-height:1.6}
+.error-state a{color:#E2E8F0}
+.mos-footer{border-top:1px solid #2C2E37;padding:20px 24px;text-align:center;font-size:11px;color:var(--mos-text-muted, #8B95A7)}
+.mos-footer a{color:rgba(250,250,248,.5);text-decoration:none}
+.mos-footer a:hover{color:#E2E8F0}
+@media(max-width:600px){.mos-nav{position:static}.toolbar{top:0}.toolbar .filename{display:none}.toolbar{gap:6px;padding:8px 10px}.toolbar button{min-height:44px;min-width:44px;padding:8px 12px;font-size:12px}.toolbar .sep{display:none}.toolbar .page-info{min-width:52px;font-size:12px}#viewerContainer{padding:12px 0}}
+.library{flex:1;padding:48px 24px 64px}
+.lib-wrap{max-width:760px;margin:0 auto}
+.lib-title{font-family:var(--mos-font-display, 'Oswald',sans-serif);font-size:28px;font-weight:700;text-transform:uppercase;text-align:center;margin-bottom:6px}
+.lib-sub{text-align:center;color:var(--mos-text-secondary, #94A3B8);font-size:14px;margin-bottom:40px;line-height:1.5}
+.lib-section{margin-bottom:36px}
+.lib-section-title{font-family:var(--mos-font-display, 'Oswald',sans-serif);font-size:18px;font-weight:600;text-transform:uppercase;color:var(--mos-accent, #E2E8F0);margin-bottom:14px;padding-bottom:4px;border-bottom:1px solid var(--mos-border, #232735)}
+.lib-price{font-size:12px;color:var(--mos-emerald, #10B981);font-family:var(--mos-font-mono, 'JetBrains Mono',monospace);margin-left:8px;font-weight:600}
+.lib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.lib-card{background:var(--mos-card, #16181F);border:1px solid var(--mos-border, #232735);border-radius:10px;padding:18px;text-decoration:none;display:flex;flex-direction:column;gap:6px;transition:border-color .2s,transform .2s}
+.lib-card:hover{border-color:var(--mos-accent, #E2E8F0);transform:translateY(-2px)}
+.lib-prod{border-color:rgba(226,232,240,.18);background:linear-gradient(135deg,var(--mos-card-elevated, #1E212B),rgba(226,232,240,.03))}
+.lib-prod:hover{border-color:var(--mos-accent, #E2E8F0)}
+.lib-badge{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;padding:3px 8px;border-radius:4px;display:inline-block;width:fit-content}
+.badge-g{background:var(--mos-emerald-dim, rgba(16,185,129,.14));color:var(--mos-emerald, #10B981)}
+.badge-b{background:var(--mos-accent-dim, rgba(226,232,240,.12));color:var(--mos-accent, #E2E8F0);border:1px solid rgba(226,232,240,.22)}
+.lib-name{font-family:var(--mos-font-display, 'Oswald',sans-serif);font-size:15px;font-weight:600;color:var(--mos-text, #F8FAFC);text-transform:uppercase;letter-spacing:.3px}
+.lib-desc{font-size:13px;color:var(--mos-text-secondary, #94A3B8);line-height:1.5}
+.toolbar{display:none}
+body.reading{height:100vh;height:100dvh;overflow:hidden}
+body.reading .toolbar{display:flex}
+body.reading .mos-footer{display:none}
+body.reading .mos-nav{position:static;transform:none}
+body.reading #viewerContainer{min-height:0}
+#viewer{position:relative}
+.library,.unlock{width:100%}
+.toolbar .dl{background:var(--mos-accent, #E2E8F0);color:#08090C;border-color:var(--mos-accent, #E2E8F0)}
+.toolbar button:focus-visible,.unlock button:focus-visible,.unlock input:focus-visible,.unlock a:focus-visible,.lib-card:focus-visible{outline:2px solid var(--mos-emerald, #10B981);outline-offset:2px}
+.unlock{padding:48px 20px 64px}
+.unlock-card{max-width:460px;margin:0 auto;background:var(--mos-card, #16181F);border:1px solid var(--mos-border, #232735);border-radius:14px;padding:28px}
+.unlock-card h1{font-family:var(--mos-font-display, 'Oswald',sans-serif);font-size:24px;font-weight:700;text-transform:uppercase;line-height:1.25;margin-bottom:8px}
+.unlock-card p{font-size:14px;line-height:1.6;color:var(--mos-text-secondary, #94A3B8)}
+.unlock-card label{display:block;margin:22px 0 8px;font-size:13px;font-weight:600}
+.unlock-row{display:flex;gap:10px}
+.unlock-row input{flex:1;min-width:0;min-height:48px;padding:10px 14px;background:var(--mos-bg, #08090C);color:var(--mos-text, #FAFAF8);border:1px solid #454854;border-radius:8px;font-size:16px;letter-spacing:1px;text-transform:uppercase}
+.unlock-row input::placeholder{color:#8B95A7;letter-spacing:0;text-transform:none}
+.unlock-row button{min-height:48px;padding:10px 22px;border:0;border-radius:8px;background:var(--mos-accent, #E2E8F0);color:#08090C;font-size:15px;font-weight:700;cursor:pointer}
+.unlock-row button:disabled{opacity:.6;cursor:default}
+.unlock-card .unlock-error{color:#FCA5A5;margin-top:12px}
+.unlock-links{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:20px;padding-top:12px;border-top:1px solid var(--mos-border, #232735)}
+.unlock-links a{color:var(--mos-accent, #E2E8F0);font-size:14px;min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:600px){body.reading .toolbar .page-btn{display:none}}
+.mos-nav.nav-hidden{transform:translateY(-100%)}
+body{opacity:0;transition:opacity .4s ease}
+body.loaded{opacity:1}
+
+</style>
+</head>
+<body>
+
+<nav class="mos-nav"><div class="mos-nav-inner"><a href="../index.html" class="mos-brand">ANAS MO'MEN <span>COACHING</span></a><div class="mos-nav-links"><a href="../index.html">Home</a><a href="../tools/">Tools</a><a href="../knowledge-hub/">Knowledge Hub</a><a href="../index.html#packages">Coaching</a></div></div></nav>
+
+<div class="toolbar">
+ <span class="filename" id="filename"></span>
+ <button class="page-btn" id="prevPage" disabled>&larr; Prev</button>
+ <span class="page-info" id="pageInfo">- / -</span>
+ <button class="page-btn" id="nextPage" disabled>Next &rarr;</button>
+ <div class="sep"></div>
+ <button id="zoomOut" aria-label="Zoom out">A-</button>
+ <span class="zoom-info" id="zoomInfo">100%</span>
+ <button id="zoomIn" aria-label="Zoom in">A+</button>
+ <button class="dl" id="download">Download PDF</button>
+</div>
+
+<div id="viewerContainer">
+ <div class="loading" id="loading" role="status">
+ <div class="spinner"></div>
+ <p id="loadingMsg">Opening your book...</p>
+ </div>
+ <div id="viewer" style="display:none"></div>
+ <div class="error-state" id="error" style="display:none">
+ <div class="icon">&#128196;</div>
+ <h2>Could not open this book</h2>
+ <p id="errorMsg" role="alert">The file was not found or could not be opened.</p>
+ <a href="viewer.html">All books and guides</a>
+ </div>
+ <section class="unlock" id="unlock" style="display:none" aria-labelledby="unlockTitle">
+ <form class="unlock-card" id="unlockForm">
+ <h1 id="unlockTitle"></h1>
+ <p id="unlockText">Enter your access code to read this book online and download the PDF.</p>
+ <label for="unlockCode">Access code</label>
+ <div class="unlock-row"><input id="unlockCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Your code"><button id="unlockBtn" type="submit">Unlock</button></div>
+ <p class="unlock-error" id="unlockError" role="alert" style="display:none"></p>
+ <div class="unlock-links"><a id="unlockBuy" href="../order.html">Buy this book</a><a id="unlockSample" href="../samples/index.html">Read a free sample</a><a href="viewer.html">All books</a></div>
+ </form>
+ </section>
+ <div class="library" id="library">
+ <div class="lib-wrap">
+ <h1 class="lib-title">Book Library</h1>
+ <p class="lib-sub">Guides are free. Books open with the access code from your order.</p>
+ <div class="lib-section">
+ <h2 class="lib-section-title">Free Guides</h2>
+ <div class="lib-grid">
+ <a class="lib-card" href="../guides/consistency_workbook.html"><span class="lib-badge badge-g">Workbook</span><span class="lib-name">Consistency Workbook</span><span class="lib-desc">6-week guided workbook for building training &amp; nutrition habits.</span></a>
+ <a class="lib-card" href="../guides/train_maxing_quick_start.html"><span class="lib-badge badge-g">Quick-Start</span><span class="lib-name">Train Maxing Quick Start</span><span class="lib-desc">Five steps to a structured, progressive programme.</span></a>
+ <a class="lib-card" href="../guides/diet_maxing_quick_start.html"><span class="lib-badge badge-g">Quick-Start</span><span class="lib-name">Diet Maxing Quick Start</span><span class="lib-desc">Set calories, macros, and meal structure.</span></a>
+ <a class="lib-card" href="../guides/deload_decision_tree.html"><span class="lib-badge badge-g">Decision Aid</span><span class="lib-name">Deload Decision Tree</span><span class="lib-desc">Visual flowchart for when and how to deload.</span></a>
+ <a class="lib-card" href="../guides/plateau_decision_tree.html"><span class="lib-badge badge-g">Decision Aid</span><span class="lib-name">Plateau Decision Tree</span><span class="lib-desc">Diagnose stalled progress bottlenecks.</span></a>
+ <a class="lib-card" href="../guides/recomp_protocol_cheat_sheet.html"><span class="lib-badge badge-g">Cheat Sheet</span><span class="lib-name">Recomp Protocol Cheat Sheet</span><span class="lib-desc">Quick reference for body recomposition.</span></a>
+ </div>
+ </div>
+ <div class="lib-section">
+ <h2 class="lib-section-title">Reference Books <span class="lib-price" style="color:var(--mos-accent, #E2E8F0);">Access code required</span></h2>
+ <div class="lib-grid">
+ <a class="lib-card lib-prod" href="?product=master-book"><span class="lib-badge badge-b">P1&ndash;P6 &middot; Book</span><span class="lib-name">Complete 6-Pillar Master Book</span><span class="lib-desc">All six pillars in one volume.</span></a>
+ <a class="lib-card lib-prod" href="?product=nutrition-book"><span class="lib-badge badge-b">P1 &middot; Book</span><span class="lib-name">Diet &amp; Nutrition Book</span><span class="lib-desc">33 chapters — energy balance, macros, leucine &amp; meal timing.</span></a>
+ <a class="lib-card lib-prod" href="?product=training-book"><span class="lib-badge badge-b">P2 &middot; Book</span><span class="lib-name">Training &amp; Programming Book</span><span class="lib-desc">27 chapters — biomechanics, periodisation, MEV/MAV/MRV.</span></a>
+ <a class="lib-card lib-prod" href="?product=strength-book"><span class="lib-badge badge-b">P3 &middot; Book</span><span class="lib-name">Strength Maxing Book</span><span class="lib-desc">24 chapters — SBD mechanics, peaking &amp; plateau diagnosis.</span></a>
+ <a class="lib-card lib-prod" href="?product=recovery-book"><span class="lib-badge badge-b">P4 &middot; Book</span><span class="lib-name">Recovery &amp; Fatigue Book</span><span class="lib-desc">24 chapters — ANS readiness, HRV &amp; reactive deloads.</span></a>
+ <a class="lib-card lib-prod" href="?product=sleep-book"><span class="lib-badge badge-b">P5 &middot; Book</span><span class="lib-name">Sleep Optimization Book</span><span class="lib-desc">25 chapters — circadian biology, SWS/REM &amp; light hygiene.</span></a>
+ <a class="lib-card lib-prod" href="?product=hormonal-book"><span class="lib-badge badge-b">P6 &middot; Book</span><span class="lib-name">Hormonal Optimization Book</span><span class="lib-desc">25 chapters — endocrine physiology, thyroid &amp; biomarkers.</span></a>
+ </div>
+ </div>
+ </div>
+ </div>
+</div>
+
+<footer class="mos-footer"><a href="https://muscleos.coach">muscleos.coach</a> — Coach Anas Mo'men</footer>
+
+<script src="../assets/vendor/pdfjs/pdf.min.js"></script>
+<script src="../assets/js/access-control.js"></script>
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc = '../assets/vendor/pdfjs/pdf.worker.min.js';
+
+var API_BASE = MosAccess.config.apiBase;
+var BOOKS = {
+  'training-book': 'training_book',
+  'nutrition-book': 'nutrition_book',
+  'strength-book': 'strength_book',
+  'recovery-book': 'recovery_book',
+  'sleep-book': 'sleep_book',
+  'hormonal-book': 'hormonal_book',
+  'master-book': 'master_book'
+};
+var CACHE_FRESH_MS = 7 * 24 * 60 * 60 * 1000; // older copies are fetched again, so buyers get new editions
+var MAX_PAGE_WIDTH = 900;
+
+function $(id) { return document.getElementById(id); }
+var params = new URLSearchParams(location.search);
+var book = params.get('product') || params.get('file') || '';
+var productId = Object.prototype.hasOwnProperty.call(BOOKS, book) ? BOOKS[book] : null;
+var label = productId ? MosAccess.config.products[productId].label : '';
+
+var box = $('viewerContainer'), viewer = $('viewer');
+var pdfDoc = null, pdfBlob = null, pageNum = 1, scale = 1, baseW = 595, baseH = 842, generation = 0;
+var DPR = Math.min(window.devicePixelRatio || 1, 2);
+var pages = [], drawn = {}, observer = null, resizeTimer = null;
+
+function show(name) {
+  ['loading', 'error', 'unlock', 'library', 'viewer'].forEach(function (id) {
+    $(id).style.display = id === name ? (id === 'unlock' || id === 'library' ? 'block' : 'flex') : 'none';
+  });
+  document.body.classList.toggle('reading', name === 'viewer');
+}
+function fail(message) { $('errorMsg').textContent = message; show('error'); }
+
+// ── Copy kept on this device for offline reading. Never opened before the access check. ──
+function store(mode, action) {
+  return new Promise(function (resolve, reject) {
+    var open = indexedDB.open('MuscleOS_PDF_Cache', 1);
+    open.onupgradeneeded = function () { open.result.createObjectStore('pdfs', { keyPath: 'id' }); };
+    open.onerror = function () { reject(open.error); };
+    open.onsuccess = function () {
+      var tx = open.result.transaction('pdfs', mode);
+      var req = action(tx.objectStore('pdfs'));
+      tx.oncomplete = function () { open.result.close(); resolve(req.result); };
+      tx.onerror = tx.onabort = function () { open.result.close(); reject(tx.error); };
+    };
+  }).catch(function () { return null; });
+}
+function readCopy() { return store('readonly', function (s) { return s.get(book); }); }
+function saveCopy(data) { return store('readwrite', function (s) { return s.put({ id: book, data: data, ts: Date.now() }); }); }
+function deleteCopy() { return store('readwrite', function (s) { return s.delete(book); }); }
+
+// A device can hold several codes. A refused one is removed by checkAccess, so try the next.
+function findAccess() {
+  return MosAccess.checkAccess(productId).then(function (access) {
+    if (access) return access;
+    return navigator.onLine !== false && MosAccess.getAccess(productId) && ++findAccess.tries < 4 ? findAccess() : null;
+  });
+}
+findAccess.tries = 0;
+
+function askForCode(message) {
+  $('unlockTitle').textContent = label;
+  $('unlockBuy').href = '../order.html?product=' + productId;
+  $('unlockSample').href = '../books/' + MosAccess.config.products[productId].sample;
+  $('unlockError').textContent = message || '';
+  $('unlockError').style.display = message ? 'block' : 'none';
+  show('unlock');
+}
+
+function start() {
+  if (!book) { show('library'); return; }
+  if (!productId) { fail('We do not have a book with this name.'); return; }
+  document.title = label + ' — Muscle OS';
+  $('filename').textContent = label;
+  show('loading');
+  findAccess().then(function (access) {
+    if (access) return openBook(access.token);
+    var held = MosAccess.getAccess(productId);
+    askForCode(held ? 'Connect to the internet to confirm your access, then reload this page.' : '');
+  });
+}
+
+function openBook(token) {
+  show('loading');
+  return readCopy().then(function (copy) {
+    if (copy && copy.data && Date.now() - copy.ts < CACHE_FRESH_MS) return display(copy.data);
+    return fetch(API_BASE + '/api/pdf/' + book, { headers: { Authorization: 'Bearer ' + token } }).then(function (res) {
+      if (res.status === 401 || res.status === 403) {
+        return deleteCopy().then(function () { askForCode('This code does not open this book. Check the code, or enter another one.'); });
+      }
+      if (!res.ok) throw new Error('status ' + res.status);
+      return res.arrayBuffer().then(function (data) { saveCopy(data); return display(data); });
+    }).catch(function () {
+      if (copy && copy.data) return display(copy.data);
+      fail('The book did not load. Check your internet connection and reload this page.');
+    });
+  });
+}
+
+$('unlockForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var code = $('unlockCode').value.trim(), btn = $('unlockBtn');
+  if (!code) { askForCode('Enter your access code.'); $('unlockCode').focus(); return; }
+  btn.disabled = true;
+  btn.textContent = 'Checking...';
+  $('unlockError').style.display = 'none';
+  MosAccess.verifyCode(code, productId).then(function (result) {
+    btn.disabled = false;
+    btn.textContent = 'Unlock';
+    if (result.valid) return openBook(result.token);
+    askForCode(result.message);
+    $('unlockCode').focus();
+  });
+});
+
+$('download').addEventListener('click', function () {
+  if (!pdfBlob) return;
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(pdfBlob);
+  a.download = 'Muscle OS - ' + label.replace(/[^\w &-]/g, '') + '.pdf';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000);
+});
+
+function display(data) {
+  pdfBlob = new Blob([data], { type: 'application/pdf' }); // pdf.js takes the buffer over, so copy it first
+  return pdfjsLib.getDocument({ data: data.slice(0), isEvalSupported: false }).promise.then(function (pdf) {
+    pdfDoc = pdf;
+    return pdf.getPage(1);
+  }).then(function (first) {
+    var size = first.getViewport({ scale: 1 });
+    baseW = size.width;
+    baseH = size.height;
+    show('viewer');
+    viewer.innerHTML = '';
+    pages = [];
+    for (var n = 1; n <= pdfDoc.numPages; n++) {
+      var div = document.createElement('div');
+      div.className = 'page';
+      div.dataset.page = n;
+      div.setAttribute('role', 'img');
+      div.setAttribute('aria-label', 'Page ' + n);
+      viewer.appendChild(div);
+      pages.push(div);
+    }
+    layout();
+    setPage(1);
+    observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var n = Number(e.target.dataset.page);
+        if (e.isIntersecting) draw(n); else clearPage(n);
+      });
+    }, { root: box, rootMargin: '1200px 0px' });
+    pages.forEach(function (p) { observer.observe(p); });
+    box.addEventListener('scroll', onScroll, { passive: true });
+    return goToChapter();
+  }).catch(function (err) {
+    console.error(err);
+    deleteCopy();
+    fail('The book file could not be opened. Reload this page to try again.');
+  });
+}
+
+// Old links such as muscle_os_training_book.html#ch13 still open the right chapter.
+function goToChapter() {
+  var id = location.hash.slice(1);
+  if (!id || !pdfDoc) return;
+  return pdfDoc.getDestination(id).then(function (dest) {
+    return dest && pdfDoc.getPageIndex(dest[0]).then(function (i) { goTo(i + 1); });
+  }).catch(function () {});
+}
+window.addEventListener('hashchange', goToChapter);
+
+function pageWidth() { return Math.min(box.clientWidth, MAX_PAGE_WIDTH) * scale; }
+
+function layout() {
+  var w = Math.round(pageWidth());
+  generation++;
+  drawn = {};
+  pages.forEach(function (p) {
+    p.innerHTML = '';
+    p.style.width = w + 'px';
+    p.style.height = Math.round(w * baseH / baseW) + 'px';
+    p.style.flex = 'none';
+  });
+  viewer.style.width = w > box.clientWidth ? w + 'px' : '100%';
+  viewer.style.alignSelf = w > box.clientWidth ? 'flex-start' : '';
+  $('zoomInfo').textContent = Math.round(scale * 100) + '%';
+}
+
+function relayout() {
+  if (!pdfDoc) return;
+  var keep = pageNum;
+  layout();
+  goTo(keep);
+  pages.forEach(function (p) { observer.unobserve(p); observer.observe(p); });
+}
+
+function draw(n) {
+  if (drawn[n]) return;
+  drawn[n] = true;
+  var gen = generation;
+  pdfDoc.getPage(n).then(function (page) {
+    if (gen !== generation || !drawn[n]) return;
+    var size = page.getViewport({ scale: 1 });
+    var vp = page.getViewport({ scale: Math.min(pageWidth() * DPR, 2600) / size.width });
+    var canvas = document.createElement('canvas');
+    canvas.width = Math.floor(vp.width);
+    canvas.height = Math.floor(vp.height);
+    return page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise.then(function () {
+      if (gen === generation && drawn[n]) pages[n - 1].replaceChildren(canvas);
+    });
+  }).catch(function () { if (gen === generation) delete drawn[n]; });
+}
+
+// Pages far from the screen are cleared, or a 500-page book would fill a phone's memory.
+function clearPage(n) {
+  if (!drawn[n]) return;
+  delete drawn[n];
+  pages[n - 1].innerHTML = '';
+}
+
+function setPage(n) {
+  pageNum = n;
+  $('pageInfo').textContent = n + ' / ' + pdfDoc.numPages;
+  $('prevPage').disabled = n <= 1;
+  $('nextPage').disabled = n >= pdfDoc.numPages;
+}
+
+function goTo(n) {
+  n = Math.max(1, Math.min(n, pdfDoc.numPages));
+  box.scrollTop = pages[n - 1].offsetTop + viewer.offsetTop - 8;
+  setPage(n);
+}
+
+function onScroll() {
+  var step = pages.length > 1 ? pages[1].offsetTop - pages[0].offsetTop : 1;
+  var n = Math.floor((box.scrollTop + box.clientHeight / 2 - viewer.offsetTop) / step) + 1;
+  n = Math.max(1, Math.min(n, pages.length));
+  if (n !== pageNum) setPage(n);
+}
+
+function zoom(by) {
+  if (!pdfDoc) return;
+  scale = Math.max(0.4, Math.min(3, +(scale + by).toFixed(2)));
+  relayout();
+}
+
+$('prevPage').addEventListener('click', function () { goTo(pageNum - 1); });
+$('nextPage').addEventListener('click', function () { goTo(pageNum + 1); });
+$('zoomOut').addEventListener('click', function () { zoom(-0.2); });
+$('zoomIn').addEventListener('click', function () { zoom(0.2); });
+
+var lastWidth = window.innerWidth;
+window.addEventListener('resize', function () {
+  if (window.innerWidth === lastWidth) return; // a phone's address bar only changes the height
+  lastWidth = window.innerWidth;
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(relayout, 250);
+});
+
+document.addEventListener('keydown', function (e) {
+  if (!pdfDoc || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+  if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); goTo(pageNum - 1); }
+  else if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); goTo(pageNum + 1); }
+  else if (e.key === '+' || e.key === '=') zoom(0.2);
+  else if (e.key === '-') zoom(-0.2);
+});
+
+start();
+</script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

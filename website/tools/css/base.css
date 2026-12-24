@@ -1,0 +1,66 @@
+/* Muscle OS — Base Design Tokens, Typography, Resets & Safe Area */
+:root {
+  --bg: #08090C;
+  --bg-deep: #020304;
+  --surface: #12141A;
+  --surface-2: #161822;
+  --card: #161822;
+  --card2: #222532;
+  --text: #FAFAF8;
+  --text-soft: #CBD5E1;
+  --text-dim: #94A3B8;
+  --text-muted: #64748B;
+  --text-faint: rgba(250, 250, 248, 0.3);
+  --line: #262936;
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --fill: rgba(250, 250, 248, 0.04);
+  --input-bg: rgba(18, 20, 26, 0.85);
+  --input-line: #262936;
+  --accent: #E2E8F0;
+  --accent-pure: #FFFFFF;
+  --accent-soft: rgba(226, 232, 240, 0.12);
+  --accent-soft2: rgba(226, 232, 240, 0.25);
+  --green: #10B981;
+  --green-soft: rgba(16, 185, 129, 0.15);
+  --red: #EF4444;
+  --red-soft: rgba(239, 68, 68, 0.15);
+  --blue: #38BDF8;
+  --blue-soft: rgba(56, 189, 248, 0.15);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  height: 100%;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Mobile touch target minimums and iOS Safari auto-zoom prevention */
+@media (max-width: 768px) {
+  input:not([type="checkbox"]):not([type="radio"]), select, textarea {
+    font-size: 16px !important;
+    min-height: 44px;
+  }
+  button, .btn {
+    min-height: 44px;
+  }
+}
