@@ -6649,7 +6649,6 @@ document.getElementById('trendRange').addEventListener('change',renderTrendHisto
  <div class="tw-item">
  <div class="tw-lbl">Mesocycle Overload Status</div>
  <div class="tw-val" style="color:#4CAF50">Week ${mesoWeek} Periodized</div>
- <div class="tw-subval">CNS Readiness: 98% Optimal</div>
  </div>
  `;
  }

@@ -125,7 +125,7 @@
       <p><strong>Muscle OS does NOT collect, capture, purchase, obtain, scan, or process biometric identifiers or biometric information</strong> (including retina or iris scans, fingerprints, voiceprints, or scans of hand or face geometry / FaceID) as defined under the Illinois Biometric Information Privacy Act (BIPA 740 ILCS 14/), Texas CUBI, Washington RCW 19.375, and GDPR Article 9.</p>
       <ul>
       <li><strong>Athlete Photo Upload Policy:</strong> Athletes utilizing physique check-in tools are strictly instructed to <strong>crop, blur, or conceal their faces</strong> in all physique progress photos.</li>
-      <li><strong>Zero Facial Recognition:</strong> Uploaded physique photos are stored locally in your browser sandbox or encrypted coach vault strictly for muscle silhouette progress comparison. No automated facial identification, geometric facial extraction, or biometric templates are ever generated.</li>
+      <li><strong>Zero Facial Recognition:</strong> Uploaded physique photos are kept on your device, or with Coach Anas if you send them to him, and are used only to compare your progress. No automated facial identification, geometric facial extraction, or biometric templates are ever generated.</li>
       <li><strong>Data Deletion:</strong> Any uploaded check-in photo can be deleted immediately by the athlete at any time.</li>
       </ul>
 
@@ -148,7 +148,8 @@
       <li><strong>Cloudflare:</strong> Runs our server and stores data (Cloudflare Privacy Policy)</li>
       <li><strong>Supabase:</strong> Stores account and app data, encrypted (Supabase Privacy Policy)</li>
       <li><strong>Paymob &amp; Vodafone Cash:</strong> Payment processing (PCI-DSS compliant)</li>
-      <li><strong>Groq &amp; Google Gemini:</strong> Enterprise AI processing governed by zero-retention terms (user health data is <strong>never</strong> used to train public foundation models; see our <a href="ai-policy.html">AI Policy</a>)</li>
+      <li><strong>Groq:</strong> Writes the answers in the app's AI chat. It receives your messages and a short training summary, which can include recent pain reports.</li>
+      <li><strong>Google Gemini:</strong> Can be used in Coach Anas's own planning tools. What each AI service may keep is in our <a href="ai-policy.html#s4">AI policy</a>.</li>
       <li><strong>WhatsApp / Meta:</strong> Direct coaching communication (Meta Privacy Policy)</li>
       </ul>
 
@@ -161,11 +162,11 @@
       </ul>
 
       <h2 id="s9">9. Security and data encryption (GDPR Art. 32)</h2>
-      <p>Muscle OS implements state-of-the-art cryptographic safeguards detailed in our <a href="security.html">Security Architecture</a>:</p>
+      <p>This is how your data is protected. There is more on our <a href="security.html">security page</a>:</p>
       <ul>
-      <li><strong>In Transit:</strong> Mandatory TLS 1.3 encryption across all web traffic with 1-year HSTS enforcement.</li>
-      <li><strong>At Rest:</strong> Cloud databases and KV stores are encrypted using AES-256 block ciphers.</li>
-      <li><strong>Client-Side:</strong> Sensitive local intake drafts and health notes are obfuscated and salted via client-side cryptography.</li>
+      <li><strong>On the way:</strong> data sent between your device and our servers is encrypted (HTTPS).</li>
+      <li><strong>On our servers:</strong> Cloudflare and Supabase encrypt the data they store for us.</li>
+      <li><strong>In your browser:</strong> what you save on this website is not encrypted. Intake form drafts are lightly scrambled so they are not readable at a glance.</li>
       </ul>
 
       <h2 id="s10">10. Data retention</h2>
