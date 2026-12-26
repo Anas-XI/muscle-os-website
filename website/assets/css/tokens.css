@@ -33,10 +33,14 @@
   --mos-border-subtle: rgba(255, 255, 255, 0.08);
   --mos-border-active: #E2E8F0;
 
-  --mos-radius-sm: 10px;
-  --mos-radius-md: 10px;
-  --mos-radius-card: 14px;
-  --mos-radius-lg: 24px;
+  /* Corners, the same as the app: cards 24, buttons and fields 14, chips round, large panels 28.
+     Something sitting inside uses the outer corner minus the gap, never under 4. */
+  --mos-radius-control: 14px;
+  --mos-radius-panel: 28px;
+  --mos-radius-sm: var(--mos-radius-control);
+  --mos-radius-md: var(--mos-radius-control);
+  --mos-radius-card: 24px;
+  --mos-radius-lg: var(--mos-radius-panel);
   --mos-radius-pill: 999px;
 
   --mos-font-display: 'Archivo', system-ui, sans-serif;

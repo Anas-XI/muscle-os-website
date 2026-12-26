@@ -18,6 +18,12 @@
   --cyan: #38BDF8;
   --amber: #F59E0B;
   --red: #F87171;
+  /* Corners, the same as the app: cards 24, buttons and fields 14, chips round, large panels 28.
+     Something sitting inside uses the outer corner minus the gap, never under 4. */
+  --mos-radius-control: 14px;
+  --mos-radius-card: 24px;
+  --mos-radius-panel: 28px;
+  --mos-radius-pill: 999px;
   --pad: clamp(20px, 5vw, 56px);
   --gap-band: clamp(64px, 9vw, 120px);
 }
@@ -67,7 +73,7 @@ html:has(body.site) { scroll-behavior: smooth; scroll-padding-top: 88px; backgro
 /* Buttons. Silver is the one main action on a page. */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: .32em;
-  min-height: 48px; padding: 12px 22px; border: 1px solid transparent; border-radius: 10px;
+  min-height: 48px; padding: 12px 22px; border: 1px solid transparent; border-radius: var(--mos-radius-control);
   font-weight: 700; font-size: 1rem; line-height: 1.2; text-align: center; text-decoration: none !important;
   cursor: pointer; background: none; color: inherit; transition: background-color .15s, border-color .15s;
 }
@@ -91,7 +97,7 @@ html:has(body.site) { scroll-behavior: smooth; scroll-padding-top: 88px; backgro
 .site-nav a, .site-head .login { text-decoration: none; font-weight: 500; font-size: 1rem; padding: 10px 0; border-bottom: 3px solid transparent; }
 .site-nav a:hover, .site-head .login:hover { border-color: var(--line); }
 .site-nav a[aria-current] { border-color: var(--silver); }
-.menu-btn { display: none; margin-left: auto; min-height: 44px; padding: 8px 14px; border: 2px solid var(--line); border-radius: 6px; background: none; color: inherit; font-weight: 700; cursor: pointer; }
+.menu-btn { display: none; margin-left: auto; min-height: 44px; padding: 8px 14px; border: 2px solid var(--line); border-radius: var(--mos-radius-control); background: none; color: inherit; font-weight: 700; cursor: pointer; }
 .site-menu { display: none; }
 @media (max-width: 940px) {
   .site-nav, .site-head .login, .site-head .btn { display: none; }
@@ -137,7 +143,7 @@ html:has(body.site) { scroll-behavior: smooth; scroll-padding-top: 88px; backgro
 }
 
 /* Panel: only for something you act on (a price box, a form) */
-.panel { background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 14px; padding: clamp(22px, 3vw, 36px); }
+.panel { background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: var(--mos-radius-card); padding: clamp(22px, 3vw, 36px); }
 .panel-line { border-color: var(--silver); }
 
 /* Tick list, steps, facts */
@@ -154,7 +160,7 @@ html:has(body.site) { scroll-behavior: smooth; scroll-padding-top: 88px; backgro
 .band-iron .facts dd, .hero-plain .facts dd { color: var(--text-2); }
 
 /* Currency switch */
-.curr { display: inline-flex; border: 1px solid var(--edge); border-radius: 10px; overflow: hidden; }
+.curr { display: inline-flex; border: 1px solid var(--edge); border-radius: var(--mos-radius-control); overflow: hidden; }
 .curr button { min-height: 44px; min-width: 62px; padding: 6px 14px; border: 0; background: none; color: inherit; font-weight: 700; cursor: pointer; }
 .curr button[aria-pressed="true"], .curr button.active { background: var(--silver); color: var(--on-silver); }
 
@@ -182,12 +188,12 @@ html:has(body.site) { scroll-behavior: smooth; scroll-padding-top: 88px; backgro
 .field .hint { display: block; color: var(--text-2); font-size: .92rem; margin-top: 6px; }
 .site .field input:not([type=checkbox]):not([type=radio]), .site .field select, .site .field textarea {
   width: 100%; min-height: 50px; padding: 11px 14px; background: var(--card); color: var(--text);
-  border: 1px solid var(--edge); border-radius: 10px; font-size: 1rem;
+  border: 1px solid var(--edge); border-radius: var(--mos-radius-control); font-size: 1rem;
 }
 .site .field textarea { min-height: 120px; }
 .site .field input:focus, .site .field select:focus, .site .field textarea:focus { border-color: var(--silver); }
 .error { color: var(--red); font-weight: 600; }
-.notice { background: var(--card-2); border-radius: 10px; padding: 16px 18px; }
+.notice { background: var(--card-2); border-radius: var(--mos-radius-control); padding: 16px 18px; }
 
 /* Long reading */
 .prose { max-width: 70ch; font-size: 1.08rem; line-height: 1.7; }

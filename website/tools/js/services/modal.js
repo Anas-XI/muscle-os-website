@@ -71,7 +71,7 @@
           <div class="mos-modal-title">⚡ Quick Add Macros</div>
           <button id="closeMacroSheet" style="background:none;border:none;color:var(--text-muted);font-size:1.2rem;cursor:pointer;">✕</button>
         </div>
-        <p class="mos-modal-desc">Directly log custom food or restaurant meal without database lookup.</p>
+        <p class="mos-modal-desc">Directly log custom food or restaurant meal without searching the food list.</p>
         <div style="display:flex;flex-direction:column;gap:8px;">
           <input type="text" id="qaMealName" class="quick-input" placeholder="Meal Name (e.g. Steak Dinner)" style="width:100%;">
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
@@ -137,7 +137,7 @@
 
         <!-- Step 1: Goal Selection -->
         <div class="onboard-step active" id="obStep1">
-          <p class="mos-modal-desc">Select your primary athletic adaptation goal to auto-configure your training and metabolic engine.</p>
+          <p class="mos-modal-desc">Select your primary athletic adaptation goal to auto-set up your training and food targets.</p>
           <div class="onboard-options">
             <div class="onboard-card selected" data-goal="hypertrophy" onclick="selectOnboardCard(this)">
               <div style="font-size:1.5rem;margin-bottom:4px;">💪</div>

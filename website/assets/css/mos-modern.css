@@ -53,8 +53,8 @@
   --mos-text-muted: #94A3B8;
   --mos-text-dim: #64748B;
 
-  --mos-radius: 12px;
-  --mos-radius-sm: 8px;
+  --mos-radius: var(--mos-radius-control);
+  --mos-radius-sm: var(--mos-radius-control);
   --mos-radius-full: 9999px;
 
   /* Haikei Procedural Topographic & Mesh Patterns */
@@ -240,7 +240,7 @@
   border: 1px solid var(--mos-border);
   color: var(--mos-text-muted);
   padding: 3px 8px;
-  border-radius: 4px;
+  border-radius: var(--mos-radius-control);
   cursor: pointer;
   transition: all 0.15s ease;
 }
@@ -292,7 +292,7 @@
   background: rgba(226, 232, 240, 0.12);
   border: 1px solid rgba(226, 232, 240, 0.25);
   padding: 2px 8px;
-  border-radius: 4px;
+  border-radius: var(--mos-radius-pill);
 }
 
 .bklit-tooltip {
@@ -351,7 +351,7 @@
   gap: 3px;
   background: transparent;
   border: 1px solid transparent;
-  border-radius: 12px;
+  border-radius: var(--mos-radius-control);
   padding: 6px 12px;
   color: var(--mos-text-muted);
   font-family: var(--font-display);
@@ -397,7 +397,7 @@
   width: 14px;
   height: 2px;
   background: #E2E8F0;
-  border-radius: 2px;
+  border-radius: 4px;
   box-shadow: 0 0 8px #FFFFFF;
   animation: mosSpringDot 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -447,7 +447,7 @@
   height: 90px;
   background: rgba(0, 0, 0, 0.35);
   border: 1px solid var(--mos-border);
-  border-radius: 8px;
+  border-radius: var(--mos-radius-control);
   margin: 16px 0;
   padding: 0 16px;
   overflow-x: auto;
@@ -495,7 +495,7 @@
   gap: 8px;
   background: rgba(8, 9, 12, 0.7);
   border: 1px solid rgba(226, 232, 240, 0.25);
-  border-radius: 8px;
+  border-radius: var(--mos-radius-control);
   padding: 4px 12px;
 }
 
@@ -521,7 +521,7 @@
 .mos-plate-step-btn {
   background: rgba(226, 232, 240, 0.06);
   border: 1px solid rgba(226, 232, 240, 0.18);
-  border-radius: 6px;
+  border-radius: var(--mos-radius-control);
   color: #E2E8F0;
   font-family: var(--font-mono);
   font-size: 0.75rem;
@@ -573,7 +573,7 @@
   justify-content: space-between;
   background: rgba(226, 232, 240, 0.05);
   border: 1px solid rgba(226, 232, 240, 0.15);
-  border-radius: 8px;
+  border-radius: var(--mos-radius-pill);
   padding: 8px 12px;
   font-size: 0.78rem;
   color: #E2E8F0;
@@ -606,7 +606,7 @@
   background: var(--mos-yellow);
   color: var(--mos-bg);
   padding: 4px 10px;
-  border-radius: 6px;
+  border-radius: var(--mos-radius-pill);
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
@@ -623,7 +623,7 @@
 /* Sonner-Style Stacked Toasts */
 .mos-toast-container {
   position: fixed;
-  bottom: 80px;
+  bottom: calc(var(--mos-dock-space, 0px) + 20px);
   right: 20px;
   z-index: 9999999;
   display: flex;
@@ -672,7 +672,7 @@
   .mos-toast-container {
     left: 20px;
     right: 20px;
-    bottom: 84px;
+    bottom: calc(var(--mos-dock-space, 0px) + 20px);
   }
 }
 
@@ -720,7 +720,7 @@
   padding: 6px 14px;
   background: var(--mos-surface);
   border: 1px solid var(--mos-border);
-  border-radius: 20px;
+  border-radius: var(--mos-radius-pill);
   color: var(--mos-text-muted);
   font-family: var(--font-display);
   font-size: 0.75rem;
@@ -748,7 +748,7 @@
 .ex-screen-pill .pill-badge {
   background: rgba(255, 255, 255, 0.1);
   padding: 1px 6px;
-  border-radius: 10px;
+  border-radius: var(--mos-radius-pill);
   font-family: var(--font-mono);
   font-size: 0.65rem;
 }
@@ -855,7 +855,7 @@
   padding: 5px 12px;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid var(--mos-border);
-  border-radius: 16px;
+  border-radius: var(--mos-radius-pill);
   color: var(--mos-text-muted);
   font-size: 0.7rem;
   font-weight: 500;
@@ -883,7 +883,7 @@
   align-items: center;
   gap: 5px;
   padding: 3px 8px;
-  border-radius: 4px;
+  border-radius: var(--mos-radius-pill);
   font-family: var(--font-display);
   font-size: 0.65rem;
   font-weight: 700;

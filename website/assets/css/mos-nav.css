@@ -12,7 +12,14 @@
   --mos-nav-silver-glow: transparent;
   --mos-nav-text: #FFFFFF;
   --mos-nav-muted: #94A3B8;
-  --mos-nav-dock-height: 60px;
+  --mos-nav-dock-height: 64px;
+  /* Shared corner sizes, same values as site.css. A nested corner is the outer one minus the gap, never under 4px. */
+  --mos-radius-control: 14px;
+  --mos-radius-card: 24px;
+  --mos-radius-panel: 28px;
+  --mos-radius-pill: 999px;
+  /* Room the floating phone bar takes at the bottom of the screen; 0 where there is no bar. */
+  --mos-dock-space: 0px;
 }
 
 .mos-nav, .mos-bottom-dock, .mos-drawer { font-family: 'Archivo', system-ui, sans-serif; letter-spacing: normal; text-transform: none; }
@@ -23,15 +30,15 @@
 .mos-context-badge { font-size: 16px; color: var(--mos-nav-muted); white-space: nowrap; }
 
 .mos-switcher-wrap { position: relative; }
-.mos-switcher-btn, .mos-hamburger-btn, .mos-drawer-close { min-height: 44px; padding: 8px 16px; border: 2px solid var(--mos-nav-border); border-radius: 10px; background: none; color: var(--mos-nav-text); font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+.mos-switcher-btn, .mos-hamburger-btn, .mos-drawer-close { min-height: 44px; padding: 8px 16px; border: 2px solid var(--mos-nav-border); border-radius: var(--mos-radius-control); background: none; color: var(--mos-nav-text); font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
 .mos-switcher-btn:hover, .mos-switcher-btn.active, .mos-hamburger-btn:hover, .mos-drawer-close:hover { border-color: var(--mos-nav-gold); }
 .mos-nav :focus-visible, .mos-bottom-dock :focus-visible, .mos-drawer :focus-visible { outline: 3px solid var(--mos-nav-gold); outline-offset: 2px; }
 
-.mos-switcher-menu { position: absolute; top: calc(100% + 8px); left: 0; z-index: 10010; display: none; width: 460px; max-width: calc(100vw - 28px); max-height: calc(100vh - 90px); overflow-y: auto; padding: 16px; background: var(--mos-nav-surface); border: 2px solid var(--mos-nav-border); border-radius: 8px; }
+.mos-switcher-menu { position: absolute; top: calc(100% + 8px); left: 0; z-index: 10010; display: none; width: 460px; max-width: calc(100vw - 28px); max-height: calc(100vh - 90px); overflow-y: auto; padding: 16px; background: var(--mos-nav-surface); border: 2px solid var(--mos-nav-border); border-radius: var(--mos-radius-card); }
 .mos-switcher-menu.open { display: block; }
 .mos-menu-sec-title, .mos-drawer-sec-lbl { margin: 8px 10px 6px; font-size: 16px; font-weight: 700; color: var(--mos-nav-muted); }
 .mos-menu-grid { display: grid; margin-bottom: 12px; }
-.mos-menu-item { display: block; padding: 10px; border-radius: 10px; color: var(--mos-nav-text); text-decoration: none; }
+.mos-menu-item { display: block; padding: 10px; border-radius: calc(var(--mos-radius-card) - 16px); color: var(--mos-nav-text); text-decoration: none; }
 .mos-menu-item:hover, .mos-menu-item.is-current { background: var(--mos-nav-card); }
 .mos-item-header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 .mos-item-name { font-size: 16px; font-weight: 700; }
@@ -46,9 +53,9 @@
 .mos-nav .mos-nav-links a:hover, .mos-nav .mos-nav-links a.active { color: var(--mos-nav-text); text-decoration: underline; text-decoration-color: var(--mos-nav-gold); text-decoration-thickness: 3px; text-underline-offset: 8px; }
 .mos-hamburger-btn { display: none; }
 
-.mos-bottom-dock { position: fixed; inset: auto 0 0; z-index: 9998; display: none; min-height: var(--mos-nav-dock-height); padding: 4px 4px max(4px, env(safe-area-inset-bottom)); justify-content: space-around; align-items: stretch; background: var(--mos-nav-bg); border-top: 1px solid var(--mos-nav-border); }
-.mos-dock-item { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 2px; border: 0; border-top: 3px solid transparent; background: none; color: var(--mos-nav-muted); font: inherit; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; }
-.mos-dock-item.active { color: var(--mos-nav-text); border-top-color: var(--mos-nav-gold); }
+.mos-bottom-dock { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 9998; display: none; box-sizing: border-box; max-width: 560px; margin-inline: auto; min-height: var(--mos-nav-dock-height); padding: 6px; justify-content: space-around; align-items: stretch; background: var(--mos-nav-surface); border: 1px solid var(--mos-nav-border); border-radius: var(--mos-radius-panel); box-shadow: 0 10px 30px rgba(0, 0, 0, .5); }
+.mos-dock-item { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 2px; border: 0; border-radius: calc(var(--mos-radius-panel) - 6px); white-space: nowrap; background: none; color: var(--mos-nav-muted); font: inherit; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; }
+.mos-dock-item.active { color: var(--mos-nav-text); background: #2A2F40; }
 
 .mos-drawer-scrim { position: fixed; inset: 0; z-index: 10020; background: rgba(8, 18, 23, .75); opacity: 0; pointer-events: none; transition: opacity .2s; }
 .mos-drawer-scrim.open { opacity: 1; pointer-events: auto; }
@@ -58,7 +65,7 @@
 .mos-drawer-title { font-size: 20px; font-weight: 800; color: var(--mos-nav-text); }
 .mos-drawer-body { flex: 1; overflow-y: auto; padding: 12px; }
 .mos-drawer-sec { margin-bottom: 20px; }
-.mos-drawer-link { display: flex; align-items: center; min-height: 48px; padding: 8px 10px; border-radius: 10px; color: var(--mos-nav-text); font-size: 17px; font-weight: 600; text-decoration: none; }
+.mos-drawer-link { display: flex; align-items: center; min-height: 48px; padding: 8px 10px; border-radius: var(--mos-radius-control); color: var(--mos-nav-text); font-size: 17px; font-weight: 600; text-decoration: none; }
 .mos-drawer-link:hover, .mos-drawer-link.active { background: var(--mos-nav-card); }
 .mos-drawer-link.active { border-left: 4px solid var(--mos-nav-gold); }
 
@@ -68,7 +75,7 @@
   .mos-bottom-dock { display: flex; }
   .mos-nav-inner { padding: 8px 12px; }
   /* Keep the end of the page above the bottom bar */
-  body.has-mos-dock { padding-bottom: calc(var(--mos-nav-dock-height) + 16px) !important; }
+  body.has-mos-dock { --mos-dock-space: calc(var(--mos-nav-dock-height) + 24px + env(safe-area-inset-bottom, 0px)); padding-bottom: var(--mos-dock-space) !important; }
 }
 @media (max-width: 480px) {
   .mos-switcher-wrap { position: static; }
@@ -82,3 +89,13 @@ body.has-mos-dock { padding-top: 0 !important; padding-left: 0 !important; paddi
 body.has-mos-dock > .container { padding-left: 16px; padding-right: 16px; margin-top: 24px; }
 
 @media print { .mos-nav, .mos-bottom-dock, .mos-drawer, .mos-drawer-scrim { display: none !important; } }
+
+/* The training tool has its own quick bar. It floats just above the phone bar, never on top of it. */
+@media (max-width: 768px) {
+  body.has-mos-dock .originkit-bottom-dock { left: 12px; right: 12px; bottom: var(--mos-dock-space); max-width: 560px; margin-inline: auto; padding-bottom: 8px; border: 1px solid var(--mos-nav-border); border-radius: var(--mos-radius-panel); }
+  body.has-mos-dock:has(.originkit-bottom-dock) { padding-bottom: calc(var(--mos-dock-space) + 84px) !important; }
+  body.has-mos-dock:has(.originkit-bottom-dock) :is(#coachFab, #mobileCtaBar, #shareToast) { bottom: calc(var(--mos-dock-space) + 84px) !important; }
+}
+
+/* Wider screens: keep the coach button above that quick bar too. */
+@media (min-width: 769px) { body:has(.originkit-bottom-dock) :is(#coachFab, #shareToast) { bottom: 88px !important; } }

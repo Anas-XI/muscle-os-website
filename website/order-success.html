@@ -30,7 +30,7 @@
   .section > p + .btn { margin-top: 22px; }
   .section .btn + p { margin-top: 18px; }
   .order-chip, #errorDesc { overflow-wrap: anywhere; }
-  .code-box { margin: 22px 0; padding: 20px; background: var(--bg); color: var(--text); border-radius: 10px; }
+  .code-box { margin: 22px 0; padding: 20px; background: var(--bg); color: var(--text); border-radius: var(--mos-radius-control); }
   .code-box #accessCode { margin: 6px 0 10px; font-size: clamp(1.3rem, 5vw, 1.8rem); font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; user-select: all; }
   .code-box #codeNote { color: var(--text-2); }
 </style>
@@ -226,6 +226,13 @@
     destEl.textContent = dest.label;
 
     try { localStorage.removeItem('mos_pending_order_id'); } catch (e) {}
+
+    // Once per order, so coming back to this page does not show it again.
+    try {
+      if (sessionStorage.getItem('mos_success_seen') === orderId) return;
+      sessionStorage.setItem('mos_success_seen', orderId);
+    } catch (e) {}
+    window.mosSuccess({ title: 'Payment confirmed', line: 'Your order is ready to use.', label: dest.label, href: dest.href });
   }
 
   function checkStatus() {
@@ -311,6 +318,7 @@
   }
 })();
 </script>
+<script src="assets/js/mos-success.js"></script>
 <script src="assets/js/shell.js"></script>
 <script src="assets/js/mos-consent.js"></script>
 <script src="assets/tracking.js"></script>

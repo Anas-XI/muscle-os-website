@@ -39,7 +39,7 @@
   .summary .price small { display: block; margin-top: 6px; }
   .summary > * + * { margin-top: 14px; }
   .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 20px; }
-  .filters button { min-height: 44px; padding: 8px 14px; border: 1px solid var(--edge); border-radius: 10px; background: none; color: inherit; font-weight: 600; cursor: pointer; }
+  .filters button { min-height: 44px; padding: 8px 14px; border: 1px solid var(--edge); border-radius: var(--mos-radius-control); background: none; color: inherit; font-weight: 600; cursor: pointer; }
   .filters button[aria-pressed="true"] { border-color: var(--silver); background: var(--silver); color: var(--on-silver); }
   .prod-opt { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 2px 20px; align-items: center; width: 100%; padding: 16px 12px; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; text-align: left; cursor: pointer; }
   .prod-opt:hover, .prod-opt.selected { background: var(--bg-2); }
@@ -54,7 +54,7 @@
   .pay-steps h2 { position: relative; min-height: 38px; padding: 5px 0 0 52px; margin-bottom: 18px; }
   .pay-steps h2::before { content: counter(p); position: absolute; left: 0; top: 0; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--card-2); border: 1px solid var(--edge); font-size: 1.05rem; letter-spacing: 0; }
   .pays { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; }
-  .pays button { min-height: 72px; padding: 12px 14px; border: 1px solid var(--edge); border-radius: 10px; background: none; color: inherit; text-align: left; cursor: pointer; }
+  .pays button { min-height: 72px; padding: 12px 14px; border: 1px solid var(--edge); border-radius: var(--mos-radius-control); background: none; color: inherit; text-align: left; cursor: pointer; }
   .pays b, .pays span { display: block; line-height: 1.35; }
   .pays span { color: var(--text-2); font-size: .92rem; }
   .pays button.selected { border-color: var(--silver); background: var(--silver); color: var(--on-silver); }
@@ -68,7 +68,7 @@
   .site .field input[aria-invalid="true"] { border-color: var(--red); }
   .site .field > .consent { margin: 0; font-weight: 400; display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; cursor: pointer; }
   .consent input { flex: none; width: 26px; height: 26px; margin: 0; accent-color: var(--silver); }
-  .form-error { display: none; margin-top: 18px; padding: 14px 16px; border: 2px solid var(--red); border-radius: 10px; color: var(--red); font-weight: 600; }
+  .form-error { display: none; margin-top: 18px; padding: 14px 16px; border: 2px solid var(--red); border-radius: var(--mos-radius-control); color: var(--red); font-weight: 600; }
   .form-error.show { display: block; }
   #submitBtn { margin-top: 18px; }
   .after { margin-top: 14px; }
@@ -616,6 +616,7 @@
         $('pageTitle').textContent = 'We have your order';
         window.scrollTo(0, 0);
         $('pageTitle').focus({ preventScroll: true });
+        window.mosSuccess({ title: 'Order sent', line: 'Anas will check your transfer and send your unlock code on WhatsApp.', label: 'Check my order status', href: $('statusPageBtn').href });
         return;
       }
 
@@ -661,6 +662,7 @@
   setCurrency(detectCurrency());
 })();
 </script>
+<script src="assets/js/mos-success.js"></script>
 <script src="assets/js/shell.js"></script>
 <script src="assets/js/mos-consent.js"></script>
 <script src="assets/tracking.js"></script>

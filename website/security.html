@@ -6,7 +6,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Security and data architecture | Muscle OS</title>
+<title>Security and your data | Muscle OS</title>
 <meta name="description" content="How Muscle OS protects data: HTTPS in transit, Cloudflare and Supabase storage, signed licences and local storage.">
 <link rel="canonical" href="https://anas-xi.github.io/muscle-os-website/security.html">
 <meta name="theme-color" content="#08090C">
@@ -72,8 +72,8 @@
 <main id="main">
 <section class="hero-plain">
   <div class="wrap">
-    <h1>Security and data architecture</h1>
-    <p class="lead">Updated: November 2026. Transparent Infrastructure &amp; Storage Disclosure.</p>
+    <h1>Security and your data</h1>
+    <p class="lead">Updated: November 2026. Who handles your data and how it is protected.</p>
   </div>
 </section>
 <section class="band band-tight">
@@ -84,7 +84,7 @@
         <li><a href="#s1">1. Transport layer security (in transit)</a></li>
         <li><a href="#s2">2. Cloud and edge storage (at rest)</a></li>
         <li><a href="#s3">3. Authentication and license verification</a></li>
-        <li><a href="#s4">4. Local storage encapsulation</a></li>
+        <li><a href="#s4">4. What stays on your device</a></li>
         <li><a href="#s5">5. Content security policy (CSP) and responsible disclosure</a></li>
       </ul>
     </details>
@@ -92,9 +92,9 @@
       <article class="prose">
       <ul>
       <li>HTTPS / TLS 1.3 In Transit</li>
-      <li>Cloudflare Durable Objects</li>
-      <li>Supabase Row-Level Security</li>
-      <li>HS256 Signed JWT Licensing</li>
+      <li>Cloudflare Storage</li>
+      <li>Supabase Private Accounts</li>
+      <li>Signed Access Codes</li>
       </ul>
 
       <p>Muscle OS is engineered on a clear separation of trust boundaries: cryptographic verification, licensing, and payment webhooks execute strictly on server-side edge infrastructure, while free web calculators keep inputs locally inside your browser's origin sandbox.</p>
@@ -108,8 +108,8 @@
 
       <h2 id="s2">2. Cloud and edge storage (at rest)</h2>
       <ul>
-      <li><strong>Cloudflare Durable Objects &amp; KV:</strong> Access-code activation counters (<code>CodeCounter</code>) and order approval locks (<code>OrderManager</code>) use strongly consistent Cloudflare Durable Objects and Cloudflare KV storage managed with provider-level encryption at rest.</li>
-      <li><strong>Supabase PostgreSQL &amp; Row-Level Security (RLS):</strong> Cloud-synced mobile athlete profiles, workout logs, and bodyweight history are stored in managed PostgreSQL protected by strict per-user Row-Level Security policies and disk encryption at rest.</li>
+      <li><strong>Cloudflare:</strong> Stores how often each access code was used and the state of each order. Cloudflare encrypts this stored data.</li>
+      <li><strong>Supabase:</strong> Stores your synced app profile, workout logs, and bodyweight history. Strict rules let each account reach only its own records, and the storage disk is encrypted.</li>
       <li><strong>Payment Isolation:</strong> Muscle OS servers never process or store raw credit or debit card numbers. Card payments are processed directly by Paymob Iframe checkout and verified server-side via HMAC-SHA512 signatures.</li>
       </ul>
 
@@ -119,10 +119,10 @@
       <li><strong>Google OAuth 2.0:</strong> Optional account sign-in verifies Google ID tokens server-side against Google's official JWKS endpoint; Muscle OS never collects or stores user passwords.</li>
       </ul>
 
-      <h2 id="s4">4. Local storage encapsulation</h2>
+      <h2 id="s4">4. What stays on your device</h2>
       <div class="panel">
-      <h3>Browser and mobile local storage scope</h3>
-      <p>On the Muscle OS Mobile App, workout and nutrition logs reside locally in on-device SQLite protected by iOS and Android application sandboxing. On the website, free calculator preferences reside in same-origin browser <code>localStorage</code> / <code>IndexedDB</code>. Our helper utility (<code>mos-crypto.js</code>) provides lightweight synchronous Base64/XOR encapsulation to avoid casual plaintext clutter in local storage. It is not cryptographic encryption and is never used to store secrets or enforce licensing.</p>
+      <h3>In your browser and on your phone</h3>
+      <p>On the Muscle OS Mobile App, workout and food logs are stored on your phone, protected by iOS and Android application sandboxing. On the website, free calculator settings are kept in your own browser, readable only by this website. Some saved answers are lightly scrambled so they are not readable at a glance. It is not cryptographic encryption and is never used to store secrets or enforce licensing.</p>
       </div>
 
       <h2 id="s5">5. Content security policy (CSP) and responsible disclosure</h2>

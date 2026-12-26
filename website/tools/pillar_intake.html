@@ -386,6 +386,7 @@ async function generateProgram() {
     const bp = synthesizeLocalBlueprint(payload);
     try {
       localStorage.setItem('mos_pillar_blueprint', JSON.stringify({ ...bp, payload, ts: new Date().toISOString() }));
+      window.mosSuccess({ title: 'Plan saved', line: 'Your split and focus areas are saved on this device.', label: 'See my plan', onAction: () => resultBox.scrollIntoView({ block: 'start' }) });
     } catch (e) {}
     document.getElementById('resultTitle').textContent = 'What to work on first';
     document.getElementById('resultDetail').innerHTML = `A split that fits your days: <strong>${SPLIT_LABELS[payload.training_days] || bp.split}</strong>. These need the most work, in order:`;
@@ -442,6 +443,7 @@ loadIntakeDraft();
 document.getElementById('app').addEventListener('input', saveIntakeDraft);
 document.getElementById('app').addEventListener('change', saveIntakeDraft);
 </script>
+<script src="../assets/js/mos-success.js"></script>
 <script src="../assets/js/mos-consent.js"></script>
 <script src="../assets/tracking.js"></script>
 </body>

@@ -601,7 +601,7 @@
     var weight = contextData.weight || '--';
     var reps = contextData.reps || '--';
 
-    var msg = 'Hi Coach Anas! I am using Muscle OS and would like a personalized 1-on-1 form audit & split calibration:%0A%0A' +
+    var msg = 'Hi Coach Anas! I am using Muscle OS and would like a personalized 1-on-1 form check & split review:%0A%0A' +
               '🏋️ *Exercise:* ' + exercise + '%0A' +
               '📊 *Working Weight:* ' + weight + ' kg x ' + reps + ' reps%0A' +
               '🎯 *Goal:* Elite Periodization & Direct Coaching%0A%0A' +
