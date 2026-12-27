@@ -26,12 +26,16 @@
 <link rel="manifest" href="manifest.json">
 <style>
   .also { margin-top: 32px; max-width: 65ch; }
+  .jump { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 40px; }
+  .group + .group { margin-top: 48px; }
+  .site .group-title { margin-bottom: 14px; font-size: 1.5rem; }
+  .row h4 { font-size: 1.2rem; }
 </style>
 </head>
 <body class="site">
 <a class="skip" href="#main">Skip to content</a>
 
-<!-- SITE HEADER: same on every page, only the ../ depth and aria-current change -->
+<!-- site:header (written by checks/build_menu.py) -->
 <header class="site-head">
   <div class="wrap">
     <a class="brand" href="../index.html">Anas Mo'men</a>
@@ -43,9 +47,17 @@
     </nav>
     <a class="login" href="../portal.html">Log in</a>
     <a class="btn btn-line btn-sm" href="https://wa.me/201040796017?text=Hi%20Coach%20Anas%2C%20I%20want%20to%20apply%20for%201-on-1%20coaching." target="_blank" rel="noopener noreferrer">Apply for coaching</a>
-    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteMenu">Menu</button>
   </div>
-  <div class="site-menu" id="siteMenu">
+</header>
+<nav class="phone-bar" aria-label="Sections">
+  <a href="../index.html#coaching">Coaching</a>
+  <a href="../app.html">App</a>
+  <a href="../books/index.html">Books</a>
+  <a href="../tools/index.html" aria-current="page">Free tools</a>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteMenu" hidden>Menu</button>
+</nav>
+<div class="site-menu" id="siteMenu">
+  <nav class="sheet" aria-label="Menu">
     <a href="../index.html#coaching">Coaching</a>
     <a href="../app.html">App</a>
     <a href="../books/index.html">Books</a>
@@ -53,8 +65,9 @@
     <a href="../guides/index.html">Free guides</a>
     <a href="../portal.html">Log in</a>
     <a class="btn btn-primary btn-lg" href="https://wa.me/201040796017?text=Hi%20Coach%20Anas%2C%20I%20want%20to%20apply%20for%201-on-1%20coaching." target="_blank" rel="noopener noreferrer">Apply for coaching</a>
-  </div>
-</header>
+  </nav>
+</div>
+<!-- /site:header -->
 
 <main id="main">
 <section class="hero-plain"><div class="wrap">
@@ -63,13 +76,52 @@
   <p class="actions"><a class="btn btn-primary btn-lg" href="tdee_macro_calculator.html" data-main-cta>Work out my calories</a></p>
 </div></section>
 <section class="band band-white" id="calculators"><div class="wrap">
-  <div class="band-head"><h2>Pick a question</h2></div>
-  <div class="rows">
-    <a class="row" href="tdee_macro_calculator.html"><h3>How much should I eat?</h3><p>Your calories, protein, carbs and fat for cutting, maintaining or gaining.</p><span class="link">Calculate</span></a>
-    <a class="row" href="volume_set_calculator.html"><h3>How many sets should I do?</h3><p>Weekly sets for each muscle, based on your experience and which muscles you want to focus on.</p><span class="link">Calculate</span></a>
-    <a class="row" href="rpe_load_calculator.html"><h3>What weight goes on the bar?</h3><p>Pick your split, log your sets, and get the next weight for each exercise.</p><span class="link">Calculate</span></a>
-    <a class="row" href="split_selector_quiz.html"><h3>Which split fits my week?</h3><p>Five questions about your schedule, goal and recovery.</p><span class="link">Take the quiz</span></a>
-  </div>
+  <div class="band-head"><h2>What do you want to do?</h2></div>
+  <nav class="jump" aria-label="Groups on this page"><a class="btn btn-line btn-sm" href="#plan">Plan my training</a><a class="btn btn-line btn-sm" href="#gym">At the gym</a><a class="btn btn-line btn-sm" href="#eat">Eat right</a><a class="btn btn-line btn-sm" href="#track">Track my progress</a><a class="btn btn-line btn-sm" href="#fix">Fix a problem</a><a class="btn btn-line btn-sm" href="#learn">Learn and get help</a></nav>
+  <section class="group" id="plan" aria-labelledby="h-plan">
+    <h3 id="h-plan" class="group-title">Plan my training</h3>
+    <div class="rows">
+    <a class="row" href="split_selector_quiz.html"><h4>How to split my week</h4><p>Five questions about your schedule, goal and recovery.</p><span class="link">Take the quiz</span></a>
+    <a class="row" href="volume_set_calculator.html"><h4>Sets per muscle</h4><p>Weekly sets for each muscle, based on your experience and which muscles you want to focus on.</p><span class="link">Calculate</span></a>
+    <a class="row" href="../guides/train_maxing_quick_start.html"><h4>Training quick start</h4><p>Five steps to a program: pick your split, set your sets, track your lifts, deload.</p><span class="link">Open the guide</span></a>
+    </div>
+  </section>
+  <section class="group" id="gym" aria-labelledby="h-gym">
+    <h3 id="h-gym" class="group-title">At the gym</h3>
+    <div class="rows">
+    <a class="row" href="rpe_load_calculator.html"><h4>What weight goes on the bar?</h4><p>Pick your split, log your sets, and get the next weight for each exercise.</p><span class="link">Calculate</span></a>
+    </div>
+  </section>
+  <section class="group" id="eat" aria-labelledby="h-eat">
+    <h3 id="h-eat" class="group-title">Eat right</h3>
+    <div class="rows">
+    <a class="row" href="tdee_macro_calculator.html"><h4>My daily calories</h4><p>Your calories, protein, carbs and fat for cutting, maintaining or gaining.</p><span class="link">Calculate</span></a>
+    <a class="row" href="../guides/diet_maxing_quick_start.html"><h4>Diet quick start</h4><p>Calories, macros and meals for fat loss, maintenance or muscle gain.</p><span class="link">Open the guide</span></a>
+    <a class="row" href="../guides/recomp_protocol_cheat_sheet.html"><h4>Lose fat, build muscle</h4><p>Recomp cheat sheet. Who it works for, the numbers to follow and when to stop.</p><span class="link">Open the guide</span></a>
+    </div>
+  </section>
+  <section class="group" id="track" aria-labelledby="h-track">
+    <h3 id="h-track" class="group-title">Track my progress</h3>
+    <div class="rows">
+    <a class="row" href="analytics.html"><h4>My training summary</h4><p>Charts of the sets and weigh-ins saved in this browser.</p><span class="link">See my charts</span></a>
+    <a class="row" href="../guides/consistency_workbook.html"><h4>Build the habit</h4><p>Consistency workbook. Six weeks, one small habit added each week.</p><span class="link">Open the guide</span></a>
+    </div>
+  </section>
+  <section class="group" id="fix" aria-labelledby="h-fix">
+    <h3 id="h-fix" class="group-title">Fix a problem</h3>
+    <div class="rows">
+    <a class="row" href="../guides/plateau_decision_tree.html"><h4>Why am I stuck?</h4><p>Fat loss plateau check. Work out why your weight loss stopped and what to change first.</p><span class="link">Open the guide</span></a>
+    <a class="row" href="../guides/deload_decision_tree.html"><h4>Do I need an easier week?</h4><p>Deload check. Three questions that tell you to keep training, ease off a little or take a full deload.</p><span class="link">Open the guide</span></a>
+    <a class="row" href="pillar_intake.html"><h4>What is holding me back?</h4><p>A short check of what to work on first.</p><span class="link">Start the check</span></a>
+    </div>
+  </section>
+  <section class="group" id="learn" aria-labelledby="h-learn">
+    <h3 id="h-learn" class="group-title">Learn and get help</h3>
+    <div class="rows">
+    <a class="row" href="../knowledge-hub/index.html"><h4>Guides and books</h4><p>Short answers to the questions people ask most, then the guides, tools and books behind them.</p><span class="link">Open</span></a>
+    <a class="row" href="../quiz/index.html"><h4>Which book first?</h4><p>Answer three questions and I'll point you to one.</p><span class="link">Take the quiz</span></a>
+    </div>
+  </section>
 </div></section>
 <section class="band band-iron"><div class="wrap split">
   <div class="stack"><h2>Want it all in one place?</h2><p class="lead">The Muscle OS app logs your workouts, tracks your food with 5,000+ foods and shows 98 muscles in 3D. In English and Arabic, with a 7-day trial.</p></div>
@@ -83,10 +135,11 @@
     <a class="row" href="../products/tdee-engine.html"><h3>Calorie tool</h3><p>Works out what you really burn from your weigh-ins and meals.</p><span class="row-end"><span><strong data-egp="200 EGP" data-usd="$4">200 EGP</strong> for 30 days</span></span></a>
     <a class="row" href="../products/omni-hub.html"><h3>Both tools</h3><p>The training tool and the calorie tool on one code.</p><span class="row-end"><span><strong data-egp="400 EGP" data-usd="$8">400 EGP</strong> for 30 days</span></span></a>
   </div>
-  <p class="also">Two more free pages: <a href="pillar_intake.html">a short check of what to work on first</a> and <a href="analytics.html">charts of the sets and weigh-ins saved in this browser</a>.</p>
+  <p class="also">Looking for the old training tool or calorie page? <a href="training_tool.html">The training tool</a> and <a href="muscle_os_app.html">training and food</a> are now in the app.</p>
 </div></section>
 </main>
 
+<!-- site:footer (written by checks/build_menu.py) -->
 <footer class="site-foot">
   <div class="wrap">
     <div class="cols">
@@ -109,6 +162,7 @@
     </div>
   </div>
 </footer>
+<!-- /site:footer -->
 
 <script src="../assets/js/shell.js"></script>
 

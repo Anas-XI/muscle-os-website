@@ -20,7 +20,10 @@ ALLOWED_TYPES = {
     '.html', '.css', '.js', '.json', '.svg', '.png', '.jpg', '.jpeg', '.webp', '.ico',
     '.txt', '.xml', '.woff', '.woff2', '.yml', '.pdf',
 }
-ALLOWED_OTHER = {'README.md', '.gitignore', 'checks/check_public.py', 'website/assets/vendor/pdfjs/LICENSE'}
+ALLOWED_OTHER = {
+    'README.md', '.gitignore', 'checks/check_public.py', 'checks/build_menu.py', 'checks/check_site.py',
+    'docs/site-map.md', 'website/assets/vendor/pdfjs/LICENSE',
+}
 # Client records are data files, so a new data file is blocked until it is added here.
 DATA_FILES = {
     'checks/fingerprints.json', 'website/assets/data/decision_rules.json', 'website/assets/data/exercises-master.json',

@@ -26,7 +26,7 @@
 <body class="site">
 <a class="skip" href="#main">Skip to content</a>
 
-<!-- SITE HEADER: same on every page, only the ../ depth and aria-current change -->
+<!-- site:header (written by checks/build_menu.py) -->
 <header class="site-head">
   <div class="wrap">
     <a class="brand" href="index.html">Anas Mo'men</a>
@@ -38,9 +38,17 @@
     </nav>
     <a class="login" href="portal.html">Log in</a>
     <a class="btn btn-line btn-sm" href="https://wa.me/201040796017?text=Hi%20Coach%20Anas%2C%20I%20want%20to%20apply%20for%201-on-1%20coaching." target="_blank" rel="noopener noreferrer">Apply for coaching</a>
-    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteMenu">Menu</button>
   </div>
-  <div class="site-menu" id="siteMenu">
+</header>
+<nav class="phone-bar" aria-label="Sections">
+  <a href="index.html#coaching">Coaching</a>
+  <a href="app.html">App</a>
+  <a href="books/index.html">Books</a>
+  <a href="tools/index.html">Free tools</a>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteMenu" hidden>Menu</button>
+</nav>
+<div class="site-menu" id="siteMenu">
+  <nav class="sheet" aria-label="Menu">
     <a href="index.html#coaching">Coaching</a>
     <a href="app.html">App</a>
     <a href="books/index.html">Books</a>
@@ -48,8 +56,9 @@
     <a href="guides/index.html">Free guides</a>
     <a href="portal.html">Log in</a>
     <a class="btn btn-primary btn-lg" href="https://wa.me/201040796017?text=Hi%20Coach%20Anas%2C%20I%20want%20to%20apply%20for%201-on-1%20coaching." target="_blank" rel="noopener noreferrer">Apply for coaching</a>
-  </div>
-</header>
+  </nav>
+</div>
+<!-- /site:header -->
 
 <main id="main">
 <section class="hero-plain">
@@ -63,6 +72,7 @@
   <div class="wrap">
     <h2 class="gap">Or go straight to</h2>
     <div class="rows">
+      <a class="row" href="index.html#coaching"><h3>Coaching</h3><p>Training, food and weekly video checks with Coach Anas.</p><span class="link">See coaching</span></a>
       <a class="row" href="app.html"><h3>The Muscle OS app</h3><p>Workouts, recovery and food in one place. 7 days free.</p><span class="link">See the app</span></a>
       <a class="row" href="books/index.html"><h3>The books</h3><p>Six books on training and nutrition. The first chapter of each is free.</p><span class="link">See the books</span></a>
       <a class="row" href="tools/index.html"><h3>Free calculators</h3><p>Calories, weekly sets, bar weight and your training split.</p><span class="link">See the calculators</span></a>
@@ -72,7 +82,7 @@
 </section>
 </main>
 
-<!-- SITE FOOTER: same on every page -->
+<!-- site:footer (written by checks/build_menu.py) -->
 <footer class="site-foot">
   <div class="wrap">
     <div class="cols">
@@ -95,6 +105,7 @@
     </div>
   </div>
 </footer>
+<!-- /site:footer -->
 
 <script>
   // With a base set, "#main" would open the home page. Point the skip link at this page instead.

@@ -1,101 +1,38 @@
-/* Header, phone bar and menu for the older dark tool pages. Built by mos-nav.js. */
+/* The small header on the old bundle copies: the name, and a way back to the bundle.
+   The header itself is written by checks/build_menu.py. */
 :root {
   --mos-nav-bg: #08090C;
-  --mos-nav-surface: #14151A;
-  --mos-nav-card: #16181F;
   --mos-nav-border: #2A2F40;
-  --mos-nav-border-gold: #E2E8F0;
-  --mos-nav-border-silver: #2A2F40;
   --mos-nav-gold: #E2E8F0;
-  --mos-nav-silver: #94A3B8;
-  --mos-nav-gold-glow: transparent;
-  --mos-nav-silver-glow: transparent;
   --mos-nav-text: #FFFFFF;
-  --mos-nav-muted: #94A3B8;
-  --mos-nav-dock-height: 64px;
   /* Shared corner sizes, same values as site.css. A nested corner is the outer one minus the gap, never under 4px. */
   --mos-radius-control: 14px;
   --mos-radius-card: 24px;
   --mos-radius-panel: 28px;
   --mos-radius-pill: 999px;
-  /* Room the floating phone bar takes at the bottom of the screen; 0 where there is no bar. */
+  /* Room a floating phone bar takes at the bottom of the screen. These pages have none. */
   --mos-dock-space: 0px;
 }
 
-.mos-nav, .mos-bottom-dock, .mos-drawer { font-family: 'Archivo', system-ui, sans-serif; letter-spacing: normal; text-transform: none; }
-.mos-nav { position: sticky; top: 0; z-index: 9999; width: 100%; background: var(--mos-nav-bg); border-bottom: 1px solid var(--mos-nav-border); }
-.mos-nav-inner { max-width: 1200px; margin: 0 auto; padding: 8px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.mos-nav-left, .mos-nav-right { display: flex; align-items: center; gap: 16px; }
-.mos-nav .mos-brand { display: flex; align-items: center; min-height: 44px; font-weight: 800; font-size: 18px; letter-spacing: normal; text-transform: none; color: var(--mos-nav-text); text-decoration: none; white-space: nowrap; }
-.mos-context-badge { font-size: 16px; color: var(--mos-nav-muted); white-space: nowrap; }
-
-.mos-switcher-wrap { position: relative; }
-.mos-switcher-btn, .mos-hamburger-btn, .mos-drawer-close { min-height: 44px; padding: 8px 16px; border: 2px solid var(--mos-nav-border); border-radius: var(--mos-radius-control); background: none; color: var(--mos-nav-text); font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
-.mos-switcher-btn:hover, .mos-switcher-btn.active, .mos-hamburger-btn:hover, .mos-drawer-close:hover { border-color: var(--mos-nav-gold); }
-.mos-nav :focus-visible, .mos-bottom-dock :focus-visible, .mos-drawer :focus-visible { outline: 3px solid var(--mos-nav-gold); outline-offset: 2px; }
-
-.mos-switcher-menu { position: absolute; top: calc(100% + 8px); left: 0; z-index: 10010; display: none; width: 460px; max-width: calc(100vw - 28px); max-height: calc(100vh - 90px); overflow-y: auto; padding: 16px; background: var(--mos-nav-surface); border: 2px solid var(--mos-nav-border); border-radius: var(--mos-radius-card); }
-.mos-switcher-menu.open { display: block; }
-.mos-menu-sec-title, .mos-drawer-sec-lbl { margin: 8px 10px 6px; font-size: 16px; font-weight: 700; color: var(--mos-nav-muted); }
-.mos-menu-grid { display: grid; margin-bottom: 12px; }
-.mos-menu-item { display: block; padding: 10px; border-radius: calc(var(--mos-radius-card) - 16px); color: var(--mos-nav-text); text-decoration: none; }
-.mos-menu-item:hover, .mos-menu-item.is-current { background: var(--mos-nav-card); }
-.mos-item-header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-.mos-item-name { font-size: 16px; font-weight: 700; }
-.mos-item-badge { font-size: 14px; color: var(--mos-nav-muted); white-space: nowrap; }
-.mos-badge-active { color: var(--mos-nav-gold); }
-.mos-item-desc { margin-top: 2px; font-size: 15px; line-height: 1.4; color: var(--mos-nav-muted); }
-.mos-menu-footer { display: flex; justify-content: space-between; border-top: 1px solid var(--mos-nav-border); padding-top: 6px; }
-.mos-menu-hub-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; font-size: 16px; font-weight: 600; color: var(--mos-nav-text); }
-
-.mos-nav .mos-nav-links { display: flex; align-items: center; gap: 20px; font-size: 16px; font-weight: 500; letter-spacing: normal; text-transform: none; }
-.mos-nav .mos-nav-links a { display: flex; align-items: center; min-height: 44px; color: var(--mos-nav-muted); text-decoration: none; }
-.mos-nav .mos-nav-links a:hover, .mos-nav .mos-nav-links a.active { color: var(--mos-nav-text); text-decoration: underline; text-decoration-color: var(--mos-nav-gold); text-decoration-thickness: 3px; text-underline-offset: 8px; }
-.mos-hamburger-btn { display: none; }
-
-.mos-bottom-dock { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 9998; display: none; box-sizing: border-box; max-width: 560px; margin-inline: auto; min-height: var(--mos-nav-dock-height); padding: 6px; justify-content: space-around; align-items: stretch; background: var(--mos-nav-surface); border: 1px solid var(--mos-nav-border); border-radius: var(--mos-radius-panel); box-shadow: 0 10px 30px rgba(0, 0, 0, .5); }
-.mos-dock-item { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 2px; border: 0; border-radius: calc(var(--mos-radius-panel) - 6px); white-space: nowrap; background: none; color: var(--mos-nav-muted); font: inherit; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; }
-.mos-dock-item.active { color: var(--mos-nav-text); background: #2A2F40; }
-
-.mos-drawer-scrim { position: fixed; inset: 0; z-index: 10020; background: rgba(8, 18, 23, .75); opacity: 0; pointer-events: none; transition: opacity .2s; }
-.mos-drawer-scrim.open { opacity: 1; pointer-events: auto; }
-.mos-drawer { position: fixed; inset: 0 0 0 auto; z-index: 10021; display: flex; flex-direction: column; width: 340px; max-width: 88vw; background: var(--mos-nav-surface); border-left: 1px solid var(--mos-nav-border); transform: translateX(100%); visibility: hidden; transition: transform .2s, visibility 0s .2s; }
-.mos-drawer.open { transform: none; visibility: visible; transition: transform .2s; }
-.mos-drawer-header { display: flex; align-items: center; justify-content: space-between; padding: 12px 18px; border-bottom: 1px solid var(--mos-nav-border); }
-.mos-drawer-title { font-size: 20px; font-weight: 800; color: var(--mos-nav-text); }
-.mos-drawer-body { flex: 1; overflow-y: auto; padding: 12px; }
-.mos-drawer-sec { margin-bottom: 20px; }
-.mos-drawer-link { display: flex; align-items: center; min-height: 48px; padding: 8px 10px; border-radius: var(--mos-radius-control); color: var(--mos-nav-text); font-size: 17px; font-weight: 600; text-decoration: none; }
-.mos-drawer-link:hover, .mos-drawer-link.active { background: var(--mos-nav-card); }
-.mos-drawer-link.active { border-left: 4px solid var(--mos-nav-gold); }
-
-@media (max-width: 1080px) { .mos-context-badge { display: none; } }
-@media (max-width: 960px) { .mos-nav .mos-nav-links { display: none; } .mos-hamburger-btn { display: block; } }
-@media (max-width: 768px) {
-  .mos-bottom-dock { display: flex; }
-  .mos-nav-inner { padding: 8px 12px; }
-  /* Keep the end of the page above the bottom bar */
-  body.has-mos-dock { --mos-dock-space: calc(var(--mos-nav-dock-height) + 24px + env(safe-area-inset-bottom, 0px)); padding-bottom: var(--mos-dock-space) !important; }
-}
-@media (max-width: 480px) {
-  .mos-switcher-wrap { position: static; }
-  .mos-switcher-menu { left: 14px; }
-  .mos-switcher-btn, .mos-hamburger-btn { padding: 8px 12px; }
-}
-@media (prefers-reduced-motion: reduce) { .mos-drawer, .mos-drawer-scrim { transition: none; } }
+.mos-nav { position: sticky; top: 0; z-index: 9999; width: 100%; box-sizing: border-box; background: var(--mos-nav-bg); border-bottom: 1px solid var(--mos-nav-border); font-family: 'Archivo', system-ui, sans-serif; letter-spacing: normal; text-transform: none; }
+.mos-nav .mos-nav-inner { box-sizing: border-box; max-width: 1200px; margin: 0 auto; padding: 6px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px; }
+.mos-nav a { display: flex; align-items: center; min-height: 44px; color: var(--mos-nav-text); font-size: 16px; letter-spacing: normal; text-transform: none; white-space: nowrap; }
+.mos-nav .mos-brand { font-weight: 800; font-size: 18px; text-decoration: none; }
+.mos-nav .mos-back { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.mos-nav a:focus-visible { outline: 3px solid var(--mos-nav-gold); outline-offset: 2px; }
 
 html, body { overflow-x: clip; max-width: 100%; }
-body.has-mos-dock { padding-top: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }
-body.has-mos-dock > .container { padding-left: 16px; padding-right: 16px; margin-top: 24px; }
+body:has(> .mos-nav) { padding-top: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }
+body:has(> .mos-nav) > .container { padding-left: 16px; padding-right: 16px; margin-top: 24px; }
 
-@media print { .mos-nav, .mos-bottom-dock, .mos-drawer, .mos-drawer-scrim { display: none !important; } }
-
-/* The training tool has its own quick bar. It floats just above the phone bar, never on top of it. */
+/* The training tool has its own quick bar. On a phone it floats clear of the screen edge. */
 @media (max-width: 768px) {
-  body.has-mos-dock .originkit-bottom-dock { left: 12px; right: 12px; bottom: var(--mos-dock-space); max-width: 560px; margin-inline: auto; padding-bottom: 8px; border: 1px solid var(--mos-nav-border); border-radius: var(--mos-radius-panel); }
-  body.has-mos-dock:has(.originkit-bottom-dock) { padding-bottom: calc(var(--mos-dock-space) + 84px) !important; }
-  body.has-mos-dock:has(.originkit-bottom-dock) :is(#coachFab, #mobileCtaBar, #shareToast) { bottom: calc(var(--mos-dock-space) + 84px) !important; }
+  body .originkit-bottom-dock { left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); max-width: 560px; margin-inline: auto; padding-bottom: 8px; border: 1px solid var(--mos-nav-border); border-radius: var(--mos-radius-panel); }
+  body:has(.originkit-bottom-dock) { padding-bottom: 96px !important; }
+  body:has(.originkit-bottom-dock) :is(#coachFab, #mobileCtaBar, #shareToast) { bottom: 96px !important; }
 }
 
 /* Wider screens: keep the coach button above that quick bar too. */
 @media (min-width: 769px) { body:has(.originkit-bottom-dock) :is(#coachFab, #shareToast) { bottom: 88px !important; } }
+
+@media print { .mos-nav { display: none !important; } }

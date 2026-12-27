@@ -27,21 +27,33 @@
     });
   }
 
+  /* Phone menu: Menu opens it; Menu again, Escape or a tap outside closes it. */
   function startMenu() {
     var btn = document.getElementById('menuBtn');
     var menu = document.getElementById('siteMenu');
     if (!btn || !menu) return;
+    btn.hidden = false;
+    function isOpen() { return menu.classList.contains('is-open'); }
     function set(open) {
       menu.classList.toggle('is-open', open);
       btn.setAttribute('aria-expanded', String(open));
       btn.textContent = open ? 'Close' : 'Menu';
       document.body.style.overflow = open ? 'hidden' : '';
+      // While it is open, Tab stays in the menu and its button.
+      document.querySelectorAll('.site-head, .trail, main, .site-foot, .sticky-cta, .phone-bar a').forEach(function (el) { el.inert = open; });
     }
-    btn.addEventListener('click', function () { set(!menu.classList.contains('is-open')); });
-    menu.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && menu.classList.contains('is-open')) { set(false); btn.focus(); }
+    function close() { set(false); btn.focus(); }
+    btn.addEventListener('click', function () {
+      if (isOpen()) return close();
+      set(true);
+      var first = menu.querySelector('a');
+      if (first) first.focus();
     });
+    menu.addEventListener('click', function (e) {
+      if (e.target === menu) close();
+      else if (e.target.closest('a')) set(false);
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen()) close(); });
     window.matchMedia('(min-width: 941px)').addEventListener('change', function (m) { if (m.matches) set(false); });
   }
 

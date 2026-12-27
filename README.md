@@ -4,6 +4,12 @@ The public website of Coach Anas Mo'men: https://anas-xi.github.io/muscle-os-web
 
 Everything in `website/` is published every night. This repository is public: paid books, client files and server code never go here. The books are in the server's locked storage and open in `website/pdf/viewer.html` with an access code.
 
+## Menu, footer and trail
+
+They are written into every page from one list, `checks/build_menu.py`. Never edit them in a page. To add a page or change the menu, edit that file, then run `python checks/build_menu.py` and `python checks/check_site.py`. The second one fails on a broken link, a page without a menu or way back, or a page nobody links to. `docs/site-map.md` lists every page.
+
+## Publishing safety
+
 Before each publish, `checks/check_public.py` looks for paid books, client records and server code. If it finds one, nothing is published. Run it before uploading: `python checks/check_public.py`
 
 Copyright Anas Mo'men. All rights reserved.

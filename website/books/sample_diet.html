@@ -54,30 +54,46 @@
 <body class="site">
 <a class="skip" href="#main">Skip to content</a>
 
-<!-- SITE HEADER: same on every page, only the ../ depth and aria-current change -->
+<!-- site:header (written by checks/build_menu.py) -->
 <header class="site-head">
   <div class="wrap">
     <a class="brand" href="../index.html">Anas Mo'men</a>
     <nav class="site-nav" aria-label="Main">
       <a href="../index.html#coaching">Coaching</a>
       <a href="../app.html">App</a>
-      <a href="../books/index.html" aria-current="page">Books</a>
+      <a href="../books/index.html" aria-current="true">Books</a>
       <a href="../tools/index.html">Free tools</a>
     </nav>
     <a class="login" href="../portal.html">Log in</a>
     <a class="btn btn-line btn-sm" href="https://wa.me/201040796017?text=Hi%20Coach%20Anas%2C%20I%20want%20to%20apply%20for%201-on-1%20coaching." target="_blank" rel="noopener noreferrer">Apply for coaching</a>
-    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteMenu">Menu</button>
   </div>
-  <div class="site-menu" id="siteMenu">
+</header>
+<nav class="phone-bar" aria-label="Sections">
+  <a href="../index.html#coaching">Coaching</a>
+  <a href="../app.html">App</a>
+  <a href="../books/index.html" aria-current="true">Books</a>
+  <a href="../tools/index.html">Free tools</a>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteMenu" hidden>Menu</button>
+</nav>
+<div class="site-menu" id="siteMenu">
+  <nav class="sheet" aria-label="Menu">
     <a href="../index.html#coaching">Coaching</a>
     <a href="../app.html">App</a>
-    <a href="../books/index.html" aria-current="page">Books</a>
+    <a href="../books/index.html" aria-current="true">Books</a>
     <a href="../tools/index.html">Free tools</a>
     <a href="../guides/index.html">Free guides</a>
     <a href="../portal.html">Log in</a>
     <a class="btn btn-primary btn-lg" href="https://wa.me/201040796017?text=Hi%20Coach%20Anas%2C%20I%20want%20to%20apply%20for%201-on-1%20coaching." target="_blank" rel="noopener noreferrer">Apply for coaching</a>
-  </div>
-</header>
+  </nav>
+</div>
+<nav class="trail wrap" aria-label="You are here">
+  <ol>
+    <li><a href="../books/index.html">Books</a></li>
+    <li><a href="../samples/index.html">Free chapters</a></li>
+    <li aria-current="page">Diet and nutrition</li>
+  </ol>
+</nav>
+<!-- /site:header -->
 
 <main id="main">
 <section class="hero-plain">
@@ -177,7 +193,7 @@
 </section>
 </main>
 
-<!-- SITE FOOTER: same on every page -->
+<!-- site:footer (written by checks/build_menu.py) -->
 <footer class="site-foot">
   <div class="wrap">
     <div class="cols">
@@ -200,6 +216,7 @@
     </div>
   </div>
 </footer>
+<!-- /site:footer -->
 
 <div class="sticky-cta"><a class="btn btn-primary" href="../order.html?product=nutrition_book">Buy this book for <span data-egp="500 EGP" data-usd="$10">500 EGP</span></a></div>
 

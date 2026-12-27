@@ -52,7 +52,7 @@
 <body class="site">
 <a class="skip" href="#main">Skip to content</a>
 
-<!-- SITE HEADER: same on every page, only the ../ depth and aria-current change -->
+<!-- site:header (written by checks/build_menu.py) -->
 <header class="site-head">
   <div class="wrap">
     <a class="brand" href="../index.html">Anas Mo'men</a>
@@ -60,22 +60,37 @@
       <a href="../index.html#coaching">Coaching</a>
       <a href="../app.html">App</a>
       <a href="../books/index.html">Books</a>
-      <a href="../tools/index.html" aria-current="page">Free tools</a>
+      <a href="../tools/index.html" aria-current="true">Free tools</a>
     </nav>
     <a class="login" href="../portal.html">Log in</a>
     <a class="btn btn-line btn-sm" href="https://wa.me/201040796017?text=Hi%20Coach%20Anas%2C%20I%20want%20to%20apply%20for%201-on-1%20coaching." target="_blank" rel="noopener noreferrer">Apply for coaching</a>
-    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteMenu">Menu</button>
   </div>
-  <div class="site-menu" id="siteMenu">
+</header>
+<nav class="phone-bar" aria-label="Sections">
+  <a href="../index.html#coaching">Coaching</a>
+  <a href="../app.html">App</a>
+  <a href="../books/index.html">Books</a>
+  <a href="../tools/index.html" aria-current="true">Free tools</a>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteMenu" hidden>Menu</button>
+</nav>
+<div class="site-menu" id="siteMenu">
+  <nav class="sheet" aria-label="Menu">
     <a href="../index.html#coaching">Coaching</a>
     <a href="../app.html">App</a>
     <a href="../books/index.html">Books</a>
-    <a href="../tools/index.html" aria-current="page">Free tools</a>
+    <a href="../tools/index.html" aria-current="true">Free tools</a>
     <a href="../guides/index.html">Free guides</a>
     <a href="../portal.html">Log in</a>
     <a class="btn btn-primary btn-lg" href="https://wa.me/201040796017?text=Hi%20Coach%20Anas%2C%20I%20want%20to%20apply%20for%201-on-1%20coaching." target="_blank" rel="noopener noreferrer">Apply for coaching</a>
-  </div>
-</header>
+  </nav>
+</div>
+<nav class="trail wrap" aria-label="You are here">
+  <ol>
+    <li><a href="../tools/index.html">Free tools</a></li>
+    <li aria-current="page">My training summary</li>
+  </ol>
+</nav>
+<!-- /site:header -->
 
 <main id="main">
 <section class="tool-head"><div class="wrap">
@@ -102,6 +117,7 @@
 </div></section>
 </main>
 
+<!-- site:footer (written by checks/build_menu.py) -->
 <footer class="site-foot">
   <div class="wrap">
     <div class="cols">
@@ -124,6 +140,7 @@
     </div>
   </div>
 </footer>
+<!-- /site:footer -->
 
 <script src="../assets/js/shell.js"></script>
 <script>
