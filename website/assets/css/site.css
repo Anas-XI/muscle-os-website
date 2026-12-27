@@ -124,6 +124,8 @@ html:has(body.site) { scroll-behavior: smooth; scroll-padding-top: 88px; backgro
   /* The page's own action bar and the cookie notice sit above the bar, never under it. */
   body.site:has(.phone-bar) .sticky-cta { bottom: var(--bar-space); left: 12px; right: 12px; max-width: 560px; margin-inline: auto; padding: 8px; border: 1px solid var(--line); border-radius: var(--mos-radius-panel); }
   body.site:has(.phone-bar) .mos-consent-banner { bottom: var(--bar-space); }
+  /* The open menu goes first; the cookie notice comes back when it closes. */
+  body.site:has(.site-menu.is-open) .mos-consent-banner { display: none; }
 }
 
 /* Photo hero: dark photo on the right that runs into the dark background. */
