@@ -63,6 +63,7 @@
   .gap-row.high span:last-child { color: var(--red); font-weight: 700; }
   @media (max-width: 560px) { .gap-row { grid-template-columns: 1fr 1fr; } .gap-row span:last-child { grid-column: 1 / -1; } }
 </style>
+<link rel="stylesheet" href="css/app-screen.css">
 </head>
 <body class="site">
 <a class="skip" href="#main">Skip to content</a>
@@ -108,11 +109,11 @@
 <!-- /site:header -->
 
 <main id="main">
-<section class="tool-head"><div class="wrap wrap-narrow">
-  <h1>What should I work on first?</h1>
-  <p class="lead">Rate where you are now and where you want to be. You get a short list, in order, and a training split that fits your days.</p>
-</div></section>
-<section class="tool-body"><div class="wrap wrap-narrow" id="app">
+<section class="app-tool"><div class="wrap app-grid">
+  <div class="app-phone">
+  <div class="app-bar"><a class="app-back" href="index.html" aria-label="Back to all free tools"><svg class="app-ico" aria-hidden="true"><use href="../assets/app/icons.svg#chevron-back"></use></svg></a><div><h1>What is holding me back?</h1><p>Rate where you are now, and get a short list in order.</p></div><a class="app-get" href="#get-app">Get the app</a></div>
+  <div class="app-body">
+<div id="app">
   <ol class="stepper" aria-label="Steps">
     <li class="step active" data-step="1" aria-current="step">You</li><li class="step" data-step="2">Training</li><li class="step" data-step="3">Ratings</li><li class="step" data-step="4">Result</li>
   </ol>
@@ -144,6 +145,35 @@
     <p class="actions"><button type="button" class="btn btn-primary btn-lg" id="generateBtn" onclick="generateProgram()" data-main-cta>Show what to work on</button> <button type="button" class="btn btn-line btn-lg" onclick="goStep(3)">Back</button></p></div>
   </div>
   <p class="muted small">Your answers are saved in this browser. This is not medical advice.</p>
+</div>
+  </div>
+  </div>
+  <aside class="app-side" id="get-app" aria-labelledby="getAppTitle">
+    <div>
+      <p class="muted">This tool is made to look like the Muscle OS app. App pictures show sample data.</p>
+      <h2 id="getAppTitle">In the app, you can work on the answer</h2>
+      <ul>
+        <li><svg class="app-ico" aria-hidden="true"><use href="../assets/app/icons.svg#checkmark"></use></svg><span>Get a training program and a daily calorie target in one place.</span></li>
+        <li><svg class="app-ico" aria-hidden="true"><use href="../assets/app/icons.svg#checkmark"></use></svg><span>Answer a short check-in each week and see what changed.</span></li>
+        <li><svg class="app-ico" aria-hidden="true"><use href="../assets/app/icons.svg#checkmark"></use></svg><span>Ask the AI coach when you are stuck.</span></li>
+      </ul>
+      <p><a class="btn btn-primary btn-lg" data-trial href="https://wa.me/201040796017?text=Hi%20Coach%20Anas%2C%20please%20send%20me%20the%20Muscle%20OS%20Mobile%20App%207-Day%20Free%20Trial%20download%20link.%20I%20was%20using%20the%20free%20tool%3A%20What%20is%20holding%20me%20back%3F." target="_blank" rel="noopener noreferrer">Try the app free for 7 days</a></p>
+      <p class="muted small">No card needed. After that it is 300 EGP ($6) a month. The download link comes on WhatsApp. On an iPhone? Ask me there first.</p>
+      <p><a class="link" href="../app.html">See everything in the app</a></p>
+    </div>
+    <img class="app-shot" data-shot="today" src="../assets/app/en-today.webp" width="780" height="1688" alt="The Today screen in the Muscle OS app: today’s workout, food and a tip">
+  </aside>
+</div></section>
+
+<section class="band band-white"><div class="wrap">
+  <div class="band-head"><h2>See the rest of the app</h2></div>
+  <ul class="app-strip">
+    <li><a href="../app.html" data-screen="today"><img class="app-shot" data-shot="today" src="../assets/app/en-today.webp" width="780" height="1688" loading="lazy" alt=""><strong>Today</strong><span>Your workout, food and tips for the day.</span></a></li>
+    <li><a href="../app.html" data-screen="train"><img class="app-shot" data-shot="train" src="../assets/app/en-train.webp" width="780" height="1688" loading="lazy" alt=""><strong>Train</strong><span>Log each set and see what you lifted last time.</span></a></li>
+    <li><a href="../app.html" data-screen="diet"><img class="app-shot" data-shot="diet" src="../assets/app/en-diet.webp" width="780" height="1688" loading="lazy" alt=""><strong>Diet</strong><span>Log your meals and see what is left for today.</span></a></li>
+    <li><a href="../app.html" data-screen="stats"><img class="app-shot" data-shot="stats" src="../assets/app/en-stats.webp" width="780" height="1688" loading="lazy" alt=""><strong>Stats</strong><span>See how strong each muscle is getting.</span></a></li>
+    <li><a href="../app.html" data-screen="tools"><img class="app-shot" data-shot="tools" src="../assets/app/en-tools.webp" width="780" height="1688" loading="lazy" alt=""><strong>Tools</strong><span>Calculators, plans and check-ins.</span></a></li>
+  </ul>
 </div></section>
 </main>
 
@@ -461,6 +491,7 @@ document.getElementById('app').addEventListener('input', saveIntakeDraft);
 document.getElementById('app').addEventListener('change', saveIntakeDraft);
 </script>
 <script src="../assets/js/mos-success.js"></script>
+<script src="js/app-screen.js"></script>
 <script src="../assets/js/mos-consent.js"></script>
 <script src="../assets/tracking.js"></script>
 </body>

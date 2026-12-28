@@ -1,5 +1,5 @@
 // Muscle OS free tools: service worker (v8.0.0)
-const CACHE_NAME = 'mos-science-lab-v8.1.0';
+const CACHE_NAME = 'mos-science-lab-v8.2.0';
 const ASSETS = [
   './index.html',
   './tdee_macro_calculator.html',
@@ -18,6 +18,9 @@ const ASSETS = [
   '../assets/css/mos-consent.css',
   '../assets/js/shell.js',
   '../assets/js/mos-consent.js',
+  './css/app-screen.css',
+  './js/app-screen.js',
+  '../assets/app/icons.svg',
   './css/rpe-calc.css',
   '../assets/js/mos_charts.js',
   './js/controllers/rpe-calc-ui.js'

@@ -44,7 +44,6 @@
   .tool-body { padding-bottom: var(--gap-band); }
   @media (max-width: 860px) { .calc { grid-template-columns: minmax(0,1fr); } .calc .result { position: static; } }
   .calc .big { margin-inline-end: 6px; }
-  @media (min-width: 861px) { #volForm { position: sticky; top: 92px; } }
   .muscle-pick { display: grid; grid-template-columns: minmax(0,1fr) auto auto; align-items: center; gap: 8px; padding: 6px 0; border-top: 1px solid var(--line); }
   .muscle-pick label { position: relative; cursor: pointer; }
   .muscle-pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
@@ -63,6 +62,7 @@
   .vol-band { position: absolute; inset-block: 0; background: var(--silver); }
   .vol-fill { position: absolute; left: 0; top: 4px; height: 4px; background: var(--bg); }
 </style>
+<link rel="stylesheet" href="css/app-screen.css">
 </head>
 <body class="site">
 <a class="skip" href="#main">Skip to content</a>
@@ -108,21 +108,20 @@
 <!-- /site:header -->
 
 <main id="main">
-<section class="tool-head"><div class="wrap">
-  <h1>How many sets should I do?</h1>
-  <p class="lead">Hard sets a week for each muscle, based on your experience, your goal and your days.</p>
-</div></section>
-<section class="tool-body"><div class="wrap calc">
+<section class="app-tool"><div class="wrap app-grid">
+  <div class="app-phone">
+  <div class="app-bar"><a class="app-back" href="index.html" aria-label="Back to all free tools"><svg class="app-ico" aria-hidden="true"><use href="../assets/app/icons.svg#chevron-back"></use></svg></a><div><h1>Sets per muscle</h1><p>How many hard sets each muscle needs a week.</p></div><a class="app-get" href="#get-app">Get the app</a></div>
+  <div class="app-body">
+<div class="calc">
   <form class="panel form-gap" id="volForm" novalidate>
-    <h2>About your training</h2>
-    <div class="field"><label for="trainingAge">How long have you trained?</label><select id="trainingAge"><option value="novice">Less than 1 year</option><option value="intermediate" selected>1 to 3 years</option><option value="advanced">More than 3 years</option></select></div>
-    <div class="pair">
-      <div class="field"><label for="goal">Your goal</label><select id="goal"><option value="hypertrophy" selected>Bigger muscles</option><option value="strength">Strength</option><option value="both">Both</option></select></div>
-      <div class="field"><label for="daysPerWeek">Training days a week</label><select id="daysPerWeek"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></div>
+    <div class="app-card"><h2>About your training</h2>
+    <div class="field"><label for="trainingAge">How long have you trained?</label><select id="trainingAge" data-chips><option value="novice">Less than 1 year</option><option value="intermediate" selected>1 to 3 years</option><option value="advanced">More than 3 years</option></select></div>
+      <div class="field"><label for="goal">Your goal</label><select id="goal" data-chips><option value="hypertrophy" selected>Bigger muscles</option><option value="strength">Strength</option><option value="both">Both</option></select></div>
+      <div class="field"><label for="daysPerWeek">Training days a week</label><select id="daysPerWeek" data-chips><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></div>
     </div>
-    <details class="more" id="pickBox"><summary>Choose which muscles to focus on</summary>
+    <div class="app-card"><details class="more" id="pickBox"><summary>Choose which muscles to focus on</summary>
       <div class="stack"><p>Grow gives a muscle its full sets. Keep gives it about half, enough to hold what you have.</p><div id="priorityGrid"></div></div>
-    </details>
+    </details></div>
     <p id="errorMsg" class="error" role="alert" style="display:none">Set at least one muscle to Grow.</p>
     <button type="submit" id="calcBtn" class="btn btn-primary btn-lg btn-block" data-main-cta>Show my sets</button>
   </form>
@@ -131,15 +130,33 @@
     <div><h3>Sets per training day</h3><ul id="sessionBar" class="days"></ul></div>
     <p class="notice" id="recNote"></p>
     <div><h3>Sets per muscle</h3>
-      <p class="small muted">Dark bar: do this many. Yellow: the good range. End of the line: the most you can recover from.</p>
+      <p class="small muted">Thin line: do this many. White: the good range. End of the line: the most you can recover from.</p>
       <ul id="muscleResults" class="muscles"></ul></div>
   </section>
+</div>
+  </div>
+  </div>
+  <aside class="app-side" id="get-app" aria-labelledby="getAppTitle">
+    <div>
+      <p class="muted">This tool is made to look like the Muscle OS app. App pictures show sample data.</p>
+      <h2 id="getAppTitle">In the app, your sets count themselves</h2>
+      <ul>
+        <li><svg class="app-ico" aria-hidden="true"><use href="../assets/app/icons.svg#checkmark"></use></svg><span>Every set you log is added to the right muscle.</span></li>
+        <li><svg class="app-ico" aria-hidden="true"><use href="../assets/app/icons.svg#checkmark"></use></svg><span>See which muscles are on track and which need more work.</span></li>
+        <li><svg class="app-ico" aria-hidden="true"><use href="../assets/app/icons.svg#checkmark"></use></svg><span>See the muscles you trained on a 3D body.</span></li>
+      </ul>
+      <p><a class="btn btn-primary btn-lg" data-trial href="https://wa.me/201040796017?text=Hi%20Coach%20Anas%2C%20please%20send%20me%20the%20Muscle%20OS%20Mobile%20App%207-Day%20Free%20Trial%20download%20link.%20I%20was%20using%20the%20free%20tool%3A%20Sets%20per%20muscle." target="_blank" rel="noopener noreferrer">Try the app free for 7 days</a></p>
+      <p class="muted small">No card needed. After that it is 300 EGP ($6) a month. The download link comes on WhatsApp. On an iPhone? Ask me there first.</p>
+      <p><a class="link" href="../app.html">See everything in the app</a></p>
+    </div>
+    <img class="app-shot" data-shot="volume" src="../assets/app/en-volume.webp" width="780" height="1688" alt="My training summary in the Muscle OS app: sets for each muscle this week against the target">
+  </aside>
 </div></section>
+
 <section class="band band-white"><div class="wrap split">
   <div class="stack"><h2>What to do next</h2>
     <p>Pick exercises that add up to these sets, then add a little weight or a rep when you can. The free chapter of my training book explains what makes a muscle grow.</p>
     <p class="actions"><a class="btn btn-dark" href="../books/sample_training.html">Read the free training chapter</a></p>
-    <p>Want your sets counted for you? <a class="link" href="../app.html">See the app</a></p>
     <p class="muted">Want me to write your program? <a href="../index.html#coaching">Read about coaching</a></p>
   </div>
   <div class="faq">
@@ -147,6 +164,16 @@
     <details><summary>Where do the numbers come from?</summary><p>Each muscle has three points: the fewest weekly sets that make it grow (called MEV), the range where it grows best (MAV) and the most it can recover from (MRV). The recommended number is the middle between the first two.</p></details>
     <details><summary>Should I start at the full number?</summary><p>If you do far fewer sets now, build up over a few weeks. If your joints hurt or your lifts drop, do fewer.</p></details>
   </div>
+</div></section>
+<section class="band band-white"><div class="wrap">
+  <div class="band-head"><h2>See the rest of the app</h2></div>
+  <ul class="app-strip">
+    <li><a href="../app.html" data-screen="today"><img class="app-shot" data-shot="today" src="../assets/app/en-today.webp" width="780" height="1688" loading="lazy" alt=""><strong>Today</strong><span>Your workout, food and tips for the day.</span></a></li>
+    <li><a href="../app.html" data-screen="train"><img class="app-shot" data-shot="train" src="../assets/app/en-train.webp" width="780" height="1688" loading="lazy" alt=""><strong>Train</strong><span>Log each set and see what you lifted last time.</span></a></li>
+    <li><a href="../app.html" data-screen="diet"><img class="app-shot" data-shot="diet" src="../assets/app/en-diet.webp" width="780" height="1688" loading="lazy" alt=""><strong>Diet</strong><span>Log your meals and see what is left for today.</span></a></li>
+    <li><a href="../app.html" data-screen="stats"><img class="app-shot" data-shot="stats" src="../assets/app/en-stats.webp" width="780" height="1688" loading="lazy" alt=""><strong>Stats</strong><span>See how strong each muscle is getting.</span></a></li>
+    <li><a href="../app.html" data-screen="tools"><img class="app-shot" data-shot="tools" src="../assets/app/en-tools.webp" width="780" height="1688" loading="lazy" alt=""><strong>Tools</strong><span>Calculators, plans and check-ins.</span></a></li>
+  </ul>
 </div></section>
 </main>
 
@@ -359,6 +386,7 @@
   calculateVolume(false);
 })();
 </script>
+<script src="js/app-screen.js"></script>
 <script src="../assets/js/mos-consent.js"></script>
 <script src="../assets/tracking.js"></script>
 </body>

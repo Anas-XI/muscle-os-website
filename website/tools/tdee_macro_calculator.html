@@ -64,6 +64,7 @@
   .lines dd { white-space: nowrap; font-variant-numeric: tabular-nums; }
   .lines .total { font-weight: 800; border-bottom: 0; border-top: 2px solid var(--line); }
 </style>
+<link rel="stylesheet" href="css/app-screen.css">
 </head>
 <body class="site">
 <a class="skip" href="#main">Skip to content</a>
@@ -109,18 +110,19 @@
 <!-- /site:header -->
 
 <main id="main">
-<section class="tool-head"><div class="wrap">
-  <h1 data-i18n="title">How much should I eat?</h1>
-  <p class="lead" data-i18n="subtitle">Your calories, protein, carbs and fat for cutting, maintaining or gaining.</p>
-  <p class="lang"><button type="button" class="btn btn-line btn-sm" onclick="toggleLang()" data-i18n="langBtn">العربية</button></p>
-</div></section>
-<section class="tool-body"><div class="wrap calc">
+<section class="app-tool"><div class="wrap app-grid">
+  <div class="app-phone">
+  <div class="app-bar"><a class="app-back" href="index.html" aria-label="Back to all free tools"><svg class="app-ico" aria-hidden="true"><use href="../assets/app/icons.svg#chevron-back"></use></svg></a><div><h1 data-i18n="title">My daily calories</h1><p data-i18n="subtitle">How much to eat to lose fat, stay the same or gain.</p></div><a class="app-get" href="#get-app" data-i18n="apGet">Get the app</a></div>
+  <div class="app-body">
+  <p class="app-lang"><button type="button" class="btn btn-line btn-sm" onclick="toggleLang()" data-i18n="langBtn">العربية</button></p>
+<div class="calc">
   <form class="panel form-gap" id="tdeeForm" novalidate>
-    <h2 data-i18n="basicInfo">About you</h2>
+    <div class="app-card"><h2 data-i18n="basicInfo">About you</h2>
     <div class="field"><span class="label" id="sexLbl" data-i18n="sexLabel">Sex</span>
       <div class="seg" role="group" aria-labelledby="sexLbl"><button type="button" class="sex-btn active" data-sex="male" aria-pressed="true" data-i18n="male">Man</button><button type="button" class="sex-btn" data-sex="female" aria-pressed="false" data-i18n="female">Woman</button></div></div>
     <div class="pair trio"><div class="field"><label for="weight" data-i18n="weightLabel">Weight (kg)</label><input type="number" id="weight" inputmode="decimal" min="1" step="any" value="75" aria-describedby="weightErr"><p class="error" id="weightErr" data-i18n="need_weight" hidden>Enter your weight in kg.</p></div><div class="field"><label for="height" data-i18n="heightLabel">Height (cm)</label><input type="number" id="height" inputmode="decimal" min="1" step="any" value="175" aria-describedby="heightErr"><p class="error" id="heightErr" data-i18n="need_height" hidden>Enter your height in cm.</p></div><div class="field"><label for="age" data-i18n="ageLabel">Age</label><input type="number" id="age" inputmode="decimal" min="1" step="1" value="25" aria-describedby="ageErr"><p class="error" id="ageErr" data-i18n="need_age" hidden>Enter your age in years.</p></div></div>
-    <div class="field"><label for="goal" data-i18n="goalLabel">Your goal</label><select id="goal">
+    </div>
+    <div class="app-card"><div class="field"><label for="goal" data-i18n="goalLabel">Your goal</label><select id="goal" data-chips>
               <option value="" data-i18n="goalSelect">Select your goal</option>
               <option value="moderate_loss" selected data-i18n="goalModLoss">Lose fat (20% below maintenance)</option>
               <option value="aggressive_loss" data-i18n="goalAggLoss">Lose fat fast (25% below maintenance)</option>
@@ -129,13 +131,14 @@
               <option value="lean_gain" data-i18n="goalLeanGain">Gain slowly (5% above maintenance)</option>
               <option value="aggressive_gain" data-i18n="goalAggGain">Gain fast (15% above maintenance)</option>
               </select></div>
-    <div class="pair"><div class="field"><label for="occupation" data-i18n="occLabel">Your job</label><select id="occupation">
+    </div>
+    <div class="app-card"><div class="field"><label for="occupation" data-i18n="occLabel">Your job</label><select id="occupation" data-chips>
               <option value="bed" data-i18n="occBed">In bed, no movement</option>
               <option value="desk" selected data-i18n="occDesk">Desk job, sitting all day</option>
               <option value="light" data-i18n="occLight">Light movement (teacher, shop)</option>
               <option value="moderate" data-i18n="occModerate">On my feet all day (nurse, waiter)</option>
               <option value="active" data-i18n="occActive">Physical job (building, warehouse)</option>
-              </select></div><div class="field"><label for="steps" data-i18n="stepsLabel">Steps a day</label><select id="steps">
+              </select></div><div class="field"><label for="steps" data-i18n="stepsLabel">Steps a day</label><select id="steps" data-chips>
               <option value="0" data-i18n="step0">Under 3,000</option>
               <option value="1" data-i18n="step1">3,000 to 5,000</option>
               <option value="2" selected data-i18n="step2">5,000 to 7,500</option>
@@ -143,8 +146,8 @@
               <option value="4" data-i18n="step4">10,000 to 12,500</option>
               <option value="5" data-i18n="step5">12,500 to 15,000</option>
               <option value="6" data-i18n="step6">Over 15,000</option>
-              </select></div></div>
-    <div class="field"><label for="rtFreq" data-i18n="liftLabel">Lifting sessions a week</label><select id="rtFreq">
+              </select></div>
+    <div class="field"><label for="rtFreq" data-i18n="liftLabel">Lifting sessions a week</label><select id="rtFreq" data-chips>
               <option value="0">0</option>
               <option value="1">1</option>
               <option value="2">2</option>
@@ -154,7 +157,8 @@
               <option value="6">6</option>
               <option value="7">7</option>
               </select></div>
-    <div>
+    </div>
+    <div class="app-card">
       <details class="more"><summary data-i18n="moreTraining">Add cardio, sport and lifting details</summary><div class="form-gap">
         <div class="pair"><div class="field"><label for="rtDuration" data-i18n="liftMinutes">Minutes per lifting session</label><select id="rtDuration">
               <option value="30">30</option>
@@ -358,7 +362,26 @@
       <div><p class="small"><strong data-i18n="strainLabel">Training strain, on a 0 to 21 scale like WHOOP:</strong> <strong id="whoopStrainVal"></strong></p><p class="small muted" id="whoopStrainDesc"></p></div>
     </div></details>
   </section>
+</div>
+  </div>
+  </div>
+  <aside class="app-side" id="get-app" aria-labelledby="getAppTitle">
+    <div>
+      <p class="muted" data-i18n="apFrom">This tool is made to look like the Muscle OS app. App pictures show sample data.</p>
+      <h2 id="getAppTitle" data-i18n="apTitle">In the app, this number follows your weight</h2>
+      <ul>
+        <li><svg class="app-ico" aria-hidden="true"><use href="../assets/app/icons.svg#checkmark"></use></svg><span data-i18n="ap1">Log your weight, and the app adjusts your calories to match.</span></li>
+        <li><svg class="app-ico" aria-hidden="true"><use href="../assets/app/icons.svg#checkmark"></use></svg><span data-i18n="ap2">Log your food from more than 5,000 foods, with or without internet.</span></li>
+        <li><svg class="app-ico" aria-hidden="true"><use href="../assets/app/icons.svg#checkmark"></use></svg><span data-i18n="ap3">See what is left for today: calories, protein, carbs and fat.</span></li>
+      </ul>
+      <p><a class="btn btn-primary btn-lg" data-trial href="https://wa.me/201040796017?text=Hi%20Coach%20Anas%2C%20please%20send%20me%20the%20Muscle%20OS%20Mobile%20App%207-Day%20Free%20Trial%20download%20link.%20I%20was%20using%20the%20free%20tool%3A%20My%20daily%20calories." target="_blank" rel="noopener noreferrer" data-i18n="apTrial">Try the app free for 7 days</a></p>
+      <p class="muted small" data-i18n="apPrice">No card needed. After that it is 300 EGP ($6) a month. The download link comes on WhatsApp. On an iPhone? Ask me there first.</p>
+      <p><a class="link" href="../app.html" data-i18n="apMore">See everything in the app</a></p>
+    </div>
+    <img class="app-shot" data-shot="diet" src="../assets/app/en-diet.webp" width="780" height="1688" alt="The Diet screen in the Muscle OS app: calories, protein, carbs and fat left for today">
+  </aside>
 </div></section>
+
 
 <section class="band band-white"><div class="wrap split">
   <div class="stack">
@@ -373,6 +396,16 @@
     <details><summary data-i18n="q2">Which formula does it use?</summary><p data-i18n="a2">Mifflin-St Jeor from your weight, height, age and sex. If you enter your body fat it uses Katch-McArdle instead. Your job, steps, training, sleep, dieting and caffeine are then added.</p></details>
     <details><summary data-i18n="q3">Who should not use it?</summary><p data-i18n="a3">Do not use it if you are under 18, pregnant or breastfeeding, or have had an eating disorder. If you have a health condition or take medicine, ask your doctor before you change your diet.</p></details>
   </div>
+</div></section>
+<section class="band"><div class="wrap">
+  <div class="band-head"><h2 data-i18n="apStrip">See the rest of the app</h2></div>
+  <ul class="app-strip">
+    <li><a href="../app.html" data-screen="today"><img class="app-shot" data-shot="today" src="../assets/app/en-today.webp" width="780" height="1688" loading="lazy" alt=""><strong>Today</strong><span>Your workout, food and tips for the day.</span></a></li>
+    <li><a href="../app.html" data-screen="train"><img class="app-shot" data-shot="train" src="../assets/app/en-train.webp" width="780" height="1688" loading="lazy" alt=""><strong>Train</strong><span>Log each set and see what you lifted last time.</span></a></li>
+    <li><a href="../app.html" data-screen="diet"><img class="app-shot" data-shot="diet" src="../assets/app/en-diet.webp" width="780" height="1688" loading="lazy" alt=""><strong>Diet</strong><span>Log your meals and see what is left for today.</span></a></li>
+    <li><a href="../app.html" data-screen="stats"><img class="app-shot" data-shot="stats" src="../assets/app/en-stats.webp" width="780" height="1688" loading="lazy" alt=""><strong>Stats</strong><span>See how strong each muscle is getting.</span></a></li>
+    <li><a href="../app.html" data-screen="tools"><img class="app-shot" data-shot="tools" src="../assets/app/en-tools.webp" width="780" height="1688" loading="lazy" alt=""><strong>Tools</strong><span>Calculators, plans and check-ins.</span></a></li>
+  </ul>
 </div></section>
 </main>
 
@@ -408,7 +441,7 @@
  const I18N = {
  en: {
  liftLabel: 'Lifting sessions a week', liftMinutes: 'Minutes per lifting session', cardioFreqL: 'Cardio sessions a week', cardioMinL: 'Minutes per cardio session', sportFreqL: 'Sport sessions a week', sportMinL: 'Minutes per sport session', moreTraining: 'Add cardio, sport and lifting details', moreYou: 'Add body fat, sleep and diet details', need_weight: 'Enter your weight in kg.', need_height: 'Enter your height in cm.', need_age: 'Enter your age in years.', exampleNote: 'This is an example. Put in your own numbers to change it.', kcal: 'kcal', lowCal: 'This is less than your body burns at rest. Do not eat this little without talking to a doctor or dietitian first.', workings: 'See how this was worked out', burnSplit: 'Where your calories go each day', partRest: 'At rest', partMove: 'Moving', partTrain: 'Training', perWeek: 'a week', minShort: 'min', strainLabel: 'Training strain, on a 0 to 21 scale like WHOOP:', strainText: 'About {kcal} kcal a day from training. A normal range around this is {lo} to {hi}.', strainNone: 'Add lifting, cardio or sport to see this.', nextTitle: 'What to do with these numbers', nextText: 'Eat close to them for two weeks and weigh yourself most mornings. If your weight is not moving the way you want, change the calories a little and repeat. The free chapter from my diet book explains calorie balance and why your body burns less after a long diet.', nextBtn: 'Read the free diet chapter', handoffText: 'Want the target to follow your weight for you?', handoffLink: 'See how the app does it', coachText: 'Want me to set your food and check it every week?', coachLink: 'Read about coaching', q1: 'How accurate is this?', a1: 'It is an estimate from your size and activity. Two people with the same numbers can burn different amounts, so treat it as a starting point and let your weight over the next two weeks correct it.', q2: 'Which formula does it use?', a2: 'Mifflin-St Jeor from your weight, height, age and sex. If you enter your body fat it uses Katch-McArdle instead. Your job, steps, training, sleep, dieting and caffeine are then added.', q3: 'Who should not use it?', a3: 'Do not use it if you are under 18, pregnant or breastfeeding, or have had an eating disorder. If you have a health condition or take medicine, ask your doctor before you change your diet.',
- langBtn: 'العربية', title: 'How much should I eat?', subtitle: 'Your calories, protein, carbs and fat for cutting, maintaining or gaining.',
+ langBtn: 'العربية', title: 'My daily calories', subtitle: 'How much to eat to lose fat, stay the same or gain.', apGet: 'Get the app', apFrom: 'This tool is made to look like the Muscle OS app. App pictures show sample data.', apTitle: 'In the app, this number follows your weight', ap1: 'Log your weight, and the app adjusts your calories to match.', ap2: 'Log your food from more than 5,000 foods, with or without internet.', ap3: 'See what is left for today: calories, protein, carbs and fat.', apTrial: 'Try the app free for 7 days', apPrice: 'No card needed. After that it is 300 EGP ($6) a month. The download link comes on WhatsApp. On an iPhone? Ask me there first.', apMore: 'See everything in the app', apStrip: 'See the rest of the app',
  basicInfo: 'About you', sexLabel: 'Sex', male: 'Man', female: 'Woman',
  weightLabel: 'Weight (kg)', heightLabel: 'Height (cm)', ageLabel: 'Age',
  bfLabel: 'Body fat', bfUnknown: 'I don\'t know', bfTip: 'If you know it, the result uses your lean weight (Katch-McArdle formula).',
@@ -452,7 +485,7 @@
  },
  ar: {
  liftLabel: 'تمارين الحديد في الأسبوع', liftMinutes: 'دقائق تمرين الحديد', cardioFreqL: 'مرات الكارديو في الأسبوع', cardioMinL: 'دقائق الكارديو في المرة', sportFreqL: 'مرات الرياضة في الأسبوع', sportMinL: 'دقائق الرياضة في المرة', moreTraining: 'أضف الكارديو والرياضة وتفاصيل الحديد', moreYou: 'أضف نسبة الدهون والنوم والدايت', need_weight: 'اكتب وزنك بالكيلوجرام.', need_height: 'اكتب طولك بالسنتيمتر.', need_age: 'اكتب عمرك بالسنوات.', exampleNote: 'هذا مثال. اكتب أرقامك ليتغير.', kcal: 'سعرة', lowCal: 'هذا أقل مما يحرقه جسمك وقت الراحة. لا تأكل بهذا القدر القليل قبل أن تسأل طبيباً أو أخصائي تغذية.', workings: 'شاهد كيف حُسبت', burnSplit: 'أين تذهب سعراتك كل يوم', partRest: 'الراحة', partMove: 'الحركة', partTrain: 'التمرين', perWeek: 'في الأسبوع', minShort: 'دقيقة', strainLabel: 'إجهاد التمرين على مقياس من 0 إلى 21 مثل WHOOP:', strainText: 'حوالي {kcal} سعرة في اليوم من التمرين. المدى الطبيعي حوله من {lo} إلى {hi}.', strainNone: 'أضف تمرين حديد أو كارديو أو رياضة لترى هذا.', nextTitle: 'ماذا تفعل بهذه الأرقام', nextText: 'كل قريباً منها لمدة أسبوعين وزن نفسك معظم الأيام صباحاً. إذا لم يتحرك وزنك كما تريد، غيّر السعرات قليلاً وكرر. الفصل المجاني من كتاب الدايت (بالإنجليزية) يشرح توازن السعرات ولماذا يحرق جسمك أقل بعد دايت طويل.', nextBtn: 'اقرأ فصل الدايت المجاني', handoffText: 'تريد أن يتبع الهدف وزنك تلقائياً؟', handoffLink: 'شاهد كيف يفعلها التطبيق', coachText: 'تريدني أن أحدد أكلك وأراجعه كل أسبوع؟', coachLink: 'اقرأ عن التدريب معي', q1: 'ما دقة هذه الأرقام؟', a1: 'هي تقدير من حجمك ونشاطك. قد يحرق شخصان بنفس الأرقام مقادير مختلفة، لذلك اعتبرها نقطة بداية ودع وزنك خلال أسبوعين يصححها.', q2: 'ما المعادلة المستخدمة؟', a2: 'Mifflin-St Jeor من وزنك وطولك وعمرك وجنسك. إذا كتبت نسبة الدهون تُستخدم Katch-McArdle. بعدها يُضاف عملك وخطواتك وتمرينك ونومك والدايت والكافيين.', q3: 'من لا يجب أن يستخدمها؟', a3: 'لا تستخدمها إذا كان عمرك أقل من 18 سنة، أو كنتِ حاملاً أو مرضعاً، أو سبق أن عانيت من اضطراب في الأكل. إذا كان لديك مرض أو تتناول دواء فاسأل طبيبك قبل تغيير أكلك.',
- langBtn: 'English', title: 'كم يجب أن آكل؟', subtitle: 'سعراتك والبروتين والكربوهيدرات والدهون للتنشيف أو الثبات أو الزيادة.',
+ langBtn: 'English', title: 'سعراتي اليومية', subtitle: 'كم تأكل للتنشيف أو الثبات أو الزيادة.', apGet: 'حمّل التطبيق', apFrom: 'هذه الأداة بشكل تطبيق Muscle OS. صور التطبيق ببيانات تجريبية.', apTitle: 'في التطبيق، هذا الرقم يتغير مع وزنك', ap1: 'سجّل وزنك، والتطبيق يعدّل سعراتك حسب التغيّر.', ap2: 'سجّل أكلك من أكثر من 5,000 صنف، بالإنترنت أو بدونه.', ap3: 'اعرف ما تبقى لك اليوم من السعرات والبروتين والكربوهيدرات والدهون.', apTrial: 'جرّب التطبيق مجانًا 7 أيام', apPrice: 'لا تحتاج إلى بطاقة. بعدها الاشتراك 300 جنيه (6 دولار) في الشهر. رابط التحميل يصلك على واتساب. معك آيفون؟ اسألني هناك أولًا.', apMore: 'شاهد كل ما في التطبيق', apStrip: 'شاهد باقي التطبيق',
  basicInfo: 'عنك', sexLabel: 'الجنس', male: 'رجل', female: 'امرأة',
  weightLabel: 'الوزن (كجم)', heightLabel: 'الطول (سم)', ageLabel: 'العمر',
  bfLabel: 'نسبة الدهون', bfUnknown: 'لا أعرف', bfTip: 'إذا كنت تعرفها، تُحسب النتيجة من وزنك الصافي بدون الدهون (معادلة Katch-McArdle).',
@@ -800,6 +833,7 @@
   doCalc(false);
 })();
 </script>
+<script src="js/app-screen.js"></script>
 <script src="../assets/js/mos-consent.js"></script>
 <script src="../assets/tracking.js"></script>
 </body>

@@ -26,11 +26,8 @@
 <link rel="manifest" href="manifest.json">
 <style>
   .also { margin-top: 32px; max-width: 65ch; }
-  .jump { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 40px; }
-  .group + .group { margin-top: 48px; }
-  .site .group-title { margin-bottom: 14px; font-size: 1.5rem; }
-  .row h4 { font-size: 1.2rem; }
 </style>
+<link rel="stylesheet" href="css/app-screen.css">
 </head>
 <body class="site">
 <a class="skip" href="#main">Skip to content</a>
@@ -70,62 +67,76 @@
 <!-- /site:header -->
 
 <main id="main">
-<section class="hero-plain"><div class="wrap">
-  <h1>Free training and food calculators</h1>
-  <p class="lead">Get your calories, weekly sets, next weight or training split. No sign-up, and they work on your phone.</p>
-  <p class="actions"><a class="btn btn-primary btn-lg" href="tdee_macro_calculator.html" data-main-cta>Work out my calories</a></p>
+<section class="app-tool" id="calculators"><div class="wrap app-grid">
+  <div class="app-phone">
+  <div class="app-bar"><a class="app-back" href="../index.html" aria-label="Back to the home page"><svg class="app-ico" aria-hidden="true"><use href="../assets/app/icons.svg#chevron-back"></use></svg></a><div><h1>Free tools</h1><p>Calculators and guides. No sign-up.</p></div><a class="app-get" href="#get-app">Get the app</a></div>
+  <div class="app-body">
+  <h2 class="app-group" id="plan">Plan my training</h2>
+  <ul class="app-list">
+    <li><a href="split_selector_quiz.html"><span class="app-sq"><svg class="app-ico" aria-hidden="true"><use href="../assets/app/icons.svg#grid-outline"></use></svg></span><span class="app-txt"><strong>How to split my week</strong><span>Five questions to find the split that fits you.</span></span><span class="app-tag app-tag-free">Free here</span></a></li>
+    <li><a href="volume_set_calculator.html"><span class="app-sq"><svg class="app-ico" aria-hidden="true"><use href="../assets/app/icons.svg#layers-outline"></use></svg></span><span class="app-txt"><strong>Sets per muscle</strong><span>How many sets each muscle needs a week.</span></span><span class="app-tag app-tag-free">Free here</span></a></li>
+    <li><a href="#get-app"><span class="app-sq"><svg class="app-ico" aria-hidden="true"><use href="../assets/app/icons.svg#flash-outline"></use></svg></span><span class="app-txt"><strong>Make my program</strong><span>A training plan built around your days and goal.</span></span><span class="app-tag">In the app</span></a></li>
+    <li><a href="../guides/train_maxing_quick_start.html"><span class="app-sq"><svg class="app-ico" aria-hidden="true"><use href="../assets/app/icons.svg#book-outline"></use></svg></span><span class="app-txt"><strong>Training quick start</strong><span>Five steps to a program.</span></span><span class="app-tag">Guide</span></a></li>
+  </ul>
+  <h2 class="app-group" id="gym">At the gym</h2>
+  <ul class="app-list">
+    <li><a href="rpe_load_calculator.html"><span class="app-sq"><svg class="app-ico" aria-hidden="true"><use href="../assets/app/icons.svg#speedometer-outline"></use></svg></span><span class="app-txt"><strong>Weight on the bar</strong><span>What weight to lift on your next set.</span></span><span class="app-tag app-tag-free">Free here</span></a></li>
+    <li><a href="#get-app"><span class="app-sq"><svg class="app-ico" aria-hidden="true"><use href="../assets/app/icons.svg#flame-outline"></use></svg></span><span class="app-txt"><strong>Warm-up sets</strong><span>Light sets that lead up to your working weight.</span></span><span class="app-tag">In the app</span></a></li>
+    <li><a href="#get-app"><span class="app-sq"><svg class="app-ico" aria-hidden="true"><use href="../assets/app/icons.svg#barbell-outline"></use></svg></span><span class="app-txt"><strong>Plates on the bar</strong><span>Which plates to put on each side.</span></span><span class="app-tag">In the app</span></a></li>
+    <li><a href="#get-app"><span class="app-sq"><svg class="app-ico" aria-hidden="true"><use href="../assets/app/icons.svg#list-outline"></use></svg></span><span class="app-txt"><strong>Exercise list</strong><span>Find an exercise and how to do it.</span></span><span class="app-tag">In the app</span></a></li>
+  </ul>
+  <h2 class="app-group" id="eat">Eat right</h2>
+  <ul class="app-list">
+    <li><a href="tdee_macro_calculator.html"><span class="app-sq"><svg class="app-ico" aria-hidden="true"><use href="../assets/app/icons.svg#restaurant-outline"></use></svg></span><span class="app-txt"><strong>My daily calories</strong><span>Your calories, protein, carbs and fat.</span></span><span class="app-tag app-tag-free">Free here</span></a></li>
+    <li><a href="#get-app"><span class="app-sq"><svg class="app-ico" aria-hidden="true"><use href="../assets/app/icons.svg#nutrition-outline"></use></svg></span><span class="app-txt"><strong>Meals from my fridge</strong><span>High-protein meals from what you have.</span></span><span class="app-tag">In the app</span></a></li>
+    <li><a href="../guides/diet_maxing_quick_start.html"><span class="app-sq"><svg class="app-ico" aria-hidden="true"><use href="../assets/app/icons.svg#book-outline"></use></svg></span><span class="app-txt"><strong>Diet quick start</strong><span>Calories, macros and meals, step by step.</span></span><span class="app-tag">Guide</span></a></li>
+    <li><a href="../guides/recomp_protocol_cheat_sheet.html"><span class="app-sq"><svg class="app-ico" aria-hidden="true"><use href="../assets/app/icons.svg#sync-outline"></use></svg></span><span class="app-txt"><strong>Lose fat, build muscle</strong><span>Who it works for and the numbers to follow.</span></span><span class="app-tag">Guide</span></a></li>
+  </ul>
+  <h2 class="app-group" id="track">Track my progress</h2>
+  <ul class="app-list">
+    <li><a href="analytics.html"><span class="app-sq"><svg class="app-ico" aria-hidden="true"><use href="../assets/app/icons.svg#analytics-outline"></use></svg></span><span class="app-txt"><strong>My training summary</strong><span>Charts of the sets and weigh-ins saved in this browser.</span></span><span class="app-tag app-tag-free">Free here</span></a></li>
+    <li><a href="#get-app"><span class="app-sq"><svg class="app-ico" aria-hidden="true"><use href="../assets/app/icons.svg#checkmark-done-outline"></use></svg></span><span class="app-txt"><strong>Weekly check-in</strong><span>A few questions about how your week went.</span></span><span class="app-tag">In the app</span></a></li>
+    <li><a href="../guides/consistency_workbook.html"><span class="app-sq"><svg class="app-ico" aria-hidden="true"><use href="../assets/app/icons.svg#checkbox-outline"></use></svg></span><span class="app-txt"><strong>Build the habit</strong><span>Six weeks, one small habit added each week.</span></span><span class="app-tag">Guide</span></a></li>
+  </ul>
+  <h2 class="app-group" id="fix">Fix a problem</h2>
+  <ul class="app-list">
+    <li><a href="pillar_intake.html"><span class="app-sq"><svg class="app-ico" aria-hidden="true"><use href="../assets/app/icons.svg#body-outline"></use></svg></span><span class="app-txt"><strong>What is holding me back?</strong><span>A short check of what to work on first.</span></span><span class="app-tag app-tag-free">Free here</span></a></li>
+    <li><a href="../guides/plateau_decision_tree.html"><span class="app-sq"><svg class="app-ico" aria-hidden="true"><use href="../assets/app/icons.svg#trending-down-outline"></use></svg></span><span class="app-txt"><strong>Why am I stuck?</strong><span>Why your weight loss stopped and what to change.</span></span><span class="app-tag">Guide</span></a></li>
+    <li><a href="../guides/deload_decision_tree.html"><span class="app-sq"><svg class="app-ico" aria-hidden="true"><use href="../assets/app/icons.svg#git-branch-outline"></use></svg></span><span class="app-txt"><strong>Do I need an easier week?</strong><span>Three questions: keep going, ease off or rest.</span></span><span class="app-tag">Guide</span></a></li>
+  </ul>
+  <h2 class="app-group" id="learn">Learn and get help</h2>
+  <ul class="app-list">
+    <li><a href="#get-app"><span class="app-sq"><svg class="app-ico" aria-hidden="true"><use href="../assets/app/icons.svg#chatbubbles-outline"></use></svg></span><span class="app-txt"><strong>Ask the AI coach</strong><span>Ask about your training and food.</span></span><span class="app-tag">In the app</span></a></li>
+    <li><a href="../knowledge-hub/index.html"><span class="app-sq"><svg class="app-ico" aria-hidden="true"><use href="../assets/app/icons.svg#book-outline"></use></svg></span><span class="app-txt"><strong>Guides and books</strong><span>Short answers, guides and books.</span></span></a></li>
+    <li><a href="../quiz/index.html"><span class="app-sq"><svg class="app-ico" aria-hidden="true"><use href="../assets/app/icons.svg#help-circle-outline"></use></svg></span><span class="app-txt"><strong>Which book first?</strong><span>Three questions, then one book.</span></span></a></li>
+  </ul>
+  </div>
+  </div>
+  <aside class="app-side" id="get-app" aria-labelledby="getAppTitle">
+    <div>
+      <p class="muted">This list is made to look like the Tools screen of the Muscle OS app. App pictures show sample data.</p>
+      <h2 id="getAppTitle">All of these tools, in one app</h2>
+      <ul>
+        <li><svg class="app-ico" aria-hidden="true"><use href="../assets/app/icons.svg#checkmark"></use></svg><span>Your calories, sets and program, all in one place.</span></li>
+        <li><svg class="app-ico" aria-hidden="true"><use href="../assets/app/icons.svg#checkmark"></use></svg><span>Log your workouts and food, and see 98 muscles in 3D.</span></li>
+        <li><svg class="app-ico" aria-hidden="true"><use href="../assets/app/icons.svg#checkmark"></use></svg><span>In English and Arabic, with or without internet.</span></li>
+      </ul>
+      <p><a class="btn btn-primary btn-lg" data-trial href="https://wa.me/201040796017?text=Hi%20Coach%20Anas%2C%20please%20send%20me%20the%20Muscle%20OS%20Mobile%20App%207-Day%20Free%20Trial%20download%20link.%20I%20was%20using%20the%20free%20tool%3A%20Free%20tools%20list." target="_blank" rel="noopener noreferrer">Try the app free for 7 days</a></p>
+      <p class="muted small">No card needed. After that it is 300 EGP ($6) a month. The download link comes on WhatsApp. On an iPhone? Ask me there first.</p>
+      <p><a class="link" href="../app.html">See everything in the app</a></p>
+    </div>
+    <img class="app-shot" data-shot="today" src="../assets/app/en-today.webp" width="780" height="1688" alt="The Today screen in the Muscle OS app: today’s workout, food and a tip">
+  </aside>
 </div></section>
-<section class="band band-white" id="calculators"><div class="wrap">
-  <div class="band-head"><h2>What do you want to do?</h2></div>
-  <nav class="jump" aria-label="Groups on this page"><a class="btn btn-line btn-sm" href="#plan">Plan my training</a><a class="btn btn-line btn-sm" href="#gym">At the gym</a><a class="btn btn-line btn-sm" href="#eat">Eat right</a><a class="btn btn-line btn-sm" href="#track">Track my progress</a><a class="btn btn-line btn-sm" href="#fix">Fix a problem</a><a class="btn btn-line btn-sm" href="#learn">Learn and get help</a></nav>
-  <section class="group" id="plan" aria-labelledby="h-plan">
-    <h3 id="h-plan" class="group-title">Plan my training</h3>
-    <div class="rows">
-    <a class="row" href="split_selector_quiz.html"><h4>How to split my week</h4><p>Five questions about your schedule, goal and recovery.</p><span class="link">Take the quiz</span></a>
-    <a class="row" href="volume_set_calculator.html"><h4>Sets per muscle</h4><p>Weekly sets for each muscle, based on your experience and which muscles you want to focus on.</p><span class="link">Calculate</span></a>
-    <a class="row" href="../guides/train_maxing_quick_start.html"><h4>Training quick start</h4><p>Five steps to a program: pick your split, set your sets, track your lifts, deload.</p><span class="link">Open the guide</span></a>
-    </div>
-  </section>
-  <section class="group" id="gym" aria-labelledby="h-gym">
-    <h3 id="h-gym" class="group-title">At the gym</h3>
-    <div class="rows">
-    <a class="row" href="rpe_load_calculator.html"><h4>What weight goes on the bar?</h4><p>Pick your split, log your sets, and get the next weight for each exercise.</p><span class="link">Calculate</span></a>
-    </div>
-  </section>
-  <section class="group" id="eat" aria-labelledby="h-eat">
-    <h3 id="h-eat" class="group-title">Eat right</h3>
-    <div class="rows">
-    <a class="row" href="tdee_macro_calculator.html"><h4>My daily calories</h4><p>Your calories, protein, carbs and fat for cutting, maintaining or gaining.</p><span class="link">Calculate</span></a>
-    <a class="row" href="../guides/diet_maxing_quick_start.html"><h4>Diet quick start</h4><p>Calories, macros and meals for fat loss, maintenance or muscle gain.</p><span class="link">Open the guide</span></a>
-    <a class="row" href="../guides/recomp_protocol_cheat_sheet.html"><h4>Lose fat, build muscle</h4><p>Recomp cheat sheet. Who it works for, the numbers to follow and when to stop.</p><span class="link">Open the guide</span></a>
-    </div>
-  </section>
-  <section class="group" id="track" aria-labelledby="h-track">
-    <h3 id="h-track" class="group-title">Track my progress</h3>
-    <div class="rows">
-    <a class="row" href="analytics.html"><h4>My training summary</h4><p>Charts of the sets and weigh-ins saved in this browser.</p><span class="link">See my charts</span></a>
-    <a class="row" href="../guides/consistency_workbook.html"><h4>Build the habit</h4><p>Consistency workbook. Six weeks, one small habit added each week.</p><span class="link">Open the guide</span></a>
-    </div>
-  </section>
-  <section class="group" id="fix" aria-labelledby="h-fix">
-    <h3 id="h-fix" class="group-title">Fix a problem</h3>
-    <div class="rows">
-    <a class="row" href="../guides/plateau_decision_tree.html"><h4>Why am I stuck?</h4><p>Fat loss plateau check. Work out why your weight loss stopped and what to change first.</p><span class="link">Open the guide</span></a>
-    <a class="row" href="../guides/deload_decision_tree.html"><h4>Do I need an easier week?</h4><p>Deload check. Three questions that tell you to keep training, ease off a little or take a full deload.</p><span class="link">Open the guide</span></a>
-    <a class="row" href="pillar_intake.html"><h4>What is holding me back?</h4><p>A short check of what to work on first.</p><span class="link">Start the check</span></a>
-    </div>
-  </section>
-  <section class="group" id="learn" aria-labelledby="h-learn">
-    <h3 id="h-learn" class="group-title">Learn and get help</h3>
-    <div class="rows">
-    <a class="row" href="../knowledge-hub/index.html"><h4>Guides and books</h4><p>Short answers to the questions people ask most, then the guides, tools and books behind them.</p><span class="link">Open</span></a>
-    <a class="row" href="../quiz/index.html"><h4>Which book first?</h4><p>Answer three questions and I'll point you to one.</p><span class="link">Take the quiz</span></a>
-    </div>
-  </section>
-</div></section>
-<section class="band band-iron"><div class="wrap split">
-  <div class="stack"><h2>Want it all in one place?</h2><p class="lead">The Muscle OS app logs your workouts, tracks your food with 5,000+ foods and shows 98 muscles in 3D. In English and Arabic, with a 7-day trial.</p></div>
-  <p class="actions"><a class="btn btn-line btn-lg" href="../app.html">See the app</a></p>
+<section class="band band-white"><div class="wrap">
+  <div class="band-head"><h2>See the rest of the app</h2></div>
+  <ul class="app-strip">
+    <li><a href="../app.html" data-screen="today"><img class="app-shot" data-shot="today" src="../assets/app/en-today.webp" width="780" height="1688" loading="lazy" alt=""><strong>Today</strong><span>Your workout, food and tips for the day.</span></a></li>
+    <li><a href="../app.html" data-screen="train"><img class="app-shot" data-shot="train" src="../assets/app/en-train.webp" width="780" height="1688" loading="lazy" alt=""><strong>Train</strong><span>Log each set and see what you lifted last time.</span></a></li>
+    <li><a href="../app.html" data-screen="diet"><img class="app-shot" data-shot="diet" src="../assets/app/en-diet.webp" width="780" height="1688" loading="lazy" alt=""><strong>Diet</strong><span>Log your meals and see what is left for today.</span></a></li>
+    <li><a href="../app.html" data-screen="stats"><img class="app-shot" data-shot="stats" src="../assets/app/en-stats.webp" width="780" height="1688" loading="lazy" alt=""><strong>Stats</strong><span>See how strong each muscle is getting.</span></a></li>
+    <li><a href="../app.html" data-screen="tools"><img class="app-shot" data-shot="tools" src="../assets/app/en-tools.webp" width="780" height="1688" loading="lazy" alt=""><strong>Tools</strong><span>Calculators, plans and check-ins.</span></a></li>
+  </ul>
 </div></section>
 <section class="band"><div class="wrap">
   <div class="band-head stack"><h2>Older web tools</h2><p class="lead">These are paid and run in your browser. The app is newer and does more.</p>
@@ -166,6 +177,7 @@
 
 <script src="../assets/js/shell.js"></script>
 
+<script src="js/app-screen.js"></script>
 <script src="../assets/js/mos-consent.js"></script>
 <script src="../assets/tracking.js"></script>
 </body>

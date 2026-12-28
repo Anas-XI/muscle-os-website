@@ -48,6 +48,7 @@
   .chart-table summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
   .chart-table .mos-table-wrap { max-height: 320px; overflow-y: auto; }
 </style>
+<link rel="stylesheet" href="css/app-screen.css">
 </head>
 <body class="site">
 <a class="skip" href="#main">Skip to content</a>
@@ -93,11 +94,11 @@
 <!-- /site:header -->
 
 <main id="main">
-<section class="tool-head"><div class="wrap">
-  <h1>Your training numbers</h1>
-  <p class="lead">From the workouts and weigh-ins saved in this browser.</p>
-</div></section>
-<section class="tool-body"><div class="wrap stats">
+<section class="app-tool"><div class="wrap app-grid">
+  <div class="app-phone">
+  <div class="app-bar"><a class="app-back" href="index.html" aria-label="Back to all free tools"><svg class="app-ico" aria-hidden="true"><use href="../assets/app/icons.svg#chevron-back"></use></svg></a><div><h1>My training summary</h1><p>From the workouts and weigh-ins saved in this browser.</p></div><a class="app-get" href="#get-app">Get the app</a></div>
+  <div class="app-body">
+<div class="stats">
   <div id="analyticsBanner"></div>
   <dl class="facts" id="kpiRow">
     <div><dt class="num" id="kpiSessions">-</dt><dd>Workouts logged</dd></div>
@@ -113,7 +114,35 @@
     <p class="card-note" id="weightNote">Your last 30 weigh-ins.</p><div id="weightBox"></div></div>
   <div class="panel"><h2>Sets each week</h2>
     <p class="card-note" id="volumeNote">Total sets per week, Monday to Sunday.</p><div id="volumeBox"></div></div>
-  <p>Want this on your phone? <a class="link" href="../app.html">See the app</a></p>
+</div>
+  </div>
+  </div>
+  <aside class="app-side" id="get-app" aria-labelledby="getAppTitle">
+    <div>
+      <p class="muted">This tool is made to look like the Muscle OS app. App pictures show sample data.</p>
+      <h2 id="getAppTitle">In the app, these charts fill themselves</h2>
+      <ul>
+        <li><svg class="app-ico" aria-hidden="true"><use href="../assets/app/icons.svg#checkmark"></use></svg><span>Log your sets as you train, and the charts are ready after.</span></li>
+        <li><svg class="app-ico" aria-hidden="true"><use href="../assets/app/icons.svg#checkmark"></use></svg><span>See each muscle get stronger over time.</span></li>
+        <li><svg class="app-ico" aria-hidden="true"><use href="../assets/app/icons.svg#checkmark"></use></svg><span>Your history is backed up to your account, not only to one browser.</span></li>
+      </ul>
+      <p><a class="btn btn-primary btn-lg" data-trial href="https://wa.me/201040796017?text=Hi%20Coach%20Anas%2C%20please%20send%20me%20the%20Muscle%20OS%20Mobile%20App%207-Day%20Free%20Trial%20download%20link.%20I%20was%20using%20the%20free%20tool%3A%20My%20training%20summary." target="_blank" rel="noopener noreferrer">Try the app free for 7 days</a></p>
+      <p class="muted small">No card needed. After that it is 300 EGP ($6) a month. The download link comes on WhatsApp. On an iPhone? Ask me there first.</p>
+      <p><a class="link" href="../app.html">See everything in the app</a></p>
+    </div>
+    <img class="app-shot" data-shot="stats" src="../assets/app/en-stats.webp" width="780" height="1688" alt="The Stats screen in the Muscle OS app: strength of each muscle on a body map">
+  </aside>
+</div></section>
+
+<section class="band band-white"><div class="wrap">
+  <div class="band-head"><h2>See the rest of the app</h2></div>
+  <ul class="app-strip">
+    <li><a href="../app.html" data-screen="today"><img class="app-shot" data-shot="today" src="../assets/app/en-today.webp" width="780" height="1688" loading="lazy" alt=""><strong>Today</strong><span>Your workout, food and tips for the day.</span></a></li>
+    <li><a href="../app.html" data-screen="train"><img class="app-shot" data-shot="train" src="../assets/app/en-train.webp" width="780" height="1688" loading="lazy" alt=""><strong>Train</strong><span>Log each set and see what you lifted last time.</span></a></li>
+    <li><a href="../app.html" data-screen="diet"><img class="app-shot" data-shot="diet" src="../assets/app/en-diet.webp" width="780" height="1688" loading="lazy" alt=""><strong>Diet</strong><span>Log your meals and see what is left for today.</span></a></li>
+    <li><a href="../app.html" data-screen="stats"><img class="app-shot" data-shot="stats" src="../assets/app/en-stats.webp" width="780" height="1688" loading="lazy" alt=""><strong>Stats</strong><span>See how strong each muscle is getting.</span></a></li>
+    <li><a href="../app.html" data-screen="tools"><img class="app-shot" data-shot="tools" src="../assets/app/en-tools.webp" width="780" height="1688" loading="lazy" alt=""><strong>Tools</strong><span>Calculators, plans and check-ins.</span></a></li>
+  </ul>
 </div></section>
 </main>
 
@@ -414,6 +443,7 @@
 
   window.addEventListener('DOMContentLoaded', initAnalytics);
 </script>
+<script src="js/app-screen.js"></script>
 <script src="../assets/js/mos-consent.js"></script>
 <script src="../assets/tracking.js"></script>
 </body>

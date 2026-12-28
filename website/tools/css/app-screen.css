@@ -1,0 +1,101 @@
+/* The free tools, drawn as screens of the Muscle OS app: phone frame, app header, chips, cards and tab bar.
+   Loaded after each page's own styles. Colours and corners come from site.css. */
+.app-tool { padding-block: clamp(16px, 3vw, 40px) var(--gap-band); }
+.app-grid { display: grid; grid-template-columns: 440px minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+.app-phone { min-width: 0; border: 9px solid var(--card-2); outline: 1px solid var(--edge); border-radius: 44px; background: var(--bg); }
+.app-ico { flex: none; width: 22px; height: 22px; fill: currentColor; }
+
+/* App header */
+.app-bar { display: flex; align-items: center; gap: 8px; padding: 14px 16px 12px 8px; border-bottom: 1px solid var(--line); }
+[dir="rtl"] .app-bar { padding: 14px 8px 12px 16px; }
+.app-bar > div { flex: 1; min-width: 0; }
+.site .app-bar h1 { font-size: 1.35rem; line-height: 1.2; letter-spacing: -.01em; }
+.app-bar p { margin-top: 2px; color: var(--text-2); font-size: .9rem; line-height: 1.35; }
+.app-back { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; }
+[dir="rtl"] .app-back .app-ico { transform: scaleX(-1); }
+.site .app-get { flex: none; display: flex; align-items: center; min-height: 44px; padding: 6px 14px; border: 1px solid var(--edge); border-radius: var(--mos-radius-control); background: var(--card-2); font-size: .88rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.app-body { padding: 18px 14px 20px; }
+.app-lang { margin-bottom: 14px; }
+
+/* Cards and fields */
+.app-body .calc { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.app-body .calc .result, .app-body .calc form { position: static; }
+.app-body form.panel { padding: 0; border: 0; border-radius: 0; background: none; }
+.app-body .panel, .app-card { padding: 18px 16px; border-radius: var(--mos-radius-card); }
+.app-card { border: 1px solid var(--line); background: var(--card); }
+.app-body .form-gap > .app-card + .app-card { margin-top: 14px; }
+.app-card > * + *, .app-card > .field + .field { margin-top: 18px; }
+.site .app-body h2 { font-size: 1.15rem; line-height: 1.3; letter-spacing: 0; }
+.app-body .more:first-child { border-top: 0; }
+.app-body .result th { width: 6.2em; }
+.app-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.app-chips label { position: relative; cursor: pointer; }
+.app-chips input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.app-chips span { display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: 8px 14px; border: 1px solid var(--edge); border-radius: var(--mos-radius-pill); font-size: .95rem; font-weight: 600; line-height: 1.2; }
+.app-chips input:checked + span { border-color: var(--silver); background: var(--silver); color: var(--on-silver); }
+.app-chips input:focus-visible + span { outline: 3px solid var(--cyan); outline-offset: 2px; }
+
+/* Tab bar. On phones the site has its own bar in the same place, so this one is hidden there. */
+.app-tabs { position: sticky; bottom: 14px; z-index: 5; display: flex; margin: 0 8px 10px; padding: 6px; border: 1px solid var(--line); border-radius: var(--mos-radius-panel); background: var(--card-2); box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+.app-tabs button { flex: 1; min-width: 0; min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 4px 2px; border: 0; border-radius: 22px; background: none; color: var(--text-2); font-size: .8rem; font-weight: 600; cursor: pointer; }
+.app-tabs button:hover { color: var(--text); }
+.app-tabs [aria-current] { background: var(--line); color: var(--text); }
+
+/* What the app adds to this tool */
+.app-side { position: sticky; top: 92px; display: grid; grid-template-columns: minmax(0, 1fr) 232px; gap: 36px; align-items: center; padding: 32px; border: 1px solid var(--line); border-radius: var(--mos-radius-panel); background: var(--card); scroll-margin-top: 92px; }
+.app-side > div > * + * { margin-top: 18px; }
+.site .app-side h2 { font-size: clamp(1.6rem, 2.4vw, 2.1rem); }
+.app-side li { display: flex; gap: 12px; }
+.app-side li + li { margin-top: 12px; }
+.app-side li .app-ico { color: var(--green); margin-top: 2px; }
+.app-side .btn { width: 100%; }
+.app-shot { display: block; width: 100%; border: 6px solid var(--card-2); outline: 1px solid var(--edge); border-radius: 30px; }
+.site img.app-shot { height: auto; }
+
+/* More app screens */
+.app-strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 22px; }
+.site .app-strip a { display: block; text-decoration: none; }
+.app-strip strong { display: block; margin-top: 14px; font-size: 1.08rem; }
+.app-strip a:hover .app-shot { outline-color: var(--silver); }
+.app-strip a > span { display: block; color: var(--text-2); font-size: .95rem; line-height: 1.45; }
+
+/* One screen, opened from the tab bar or the row above */
+.app-dialog { width: min(400px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 18px; border: 1px solid var(--edge); border-radius: var(--mos-radius-panel); background: var(--card); color: var(--text); }
+.app-dialog::backdrop { background: rgba(0,0,0,.75); }
+.app-dialog header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.app-dialog header button { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--card-2); color: var(--text); cursor: pointer; }
+.app-dialog p { margin: 4px 0 14px; color: var(--text-2); }
+.app-dialog img { width: auto; max-width: 100%; max-height: calc(100dvh - 270px); margin-inline: auto; }
+.app-dialog .btn { width: 100%; margin-top: 16px; }
+
+/* The tool list, as in the app's Tools tab */
+.app-list + h2 { margin-top: 24px; }
+.site .app-body h2.app-group { font-size: .95rem; color: var(--text-2); scroll-margin-top: 92px; }
+.app-list { margin-top: 10px; border: 1px solid var(--line); border-radius: var(--mos-radius-card); background: var(--card); overflow: hidden; }
+.site .app-list a { display: flex; align-items: center; gap: 13px; min-height: 68px; padding: 12px 14px; text-decoration: none; }
+.app-list li + li { border-top: 1px solid var(--line); }
+.app-list a:hover { background: var(--card-2); }
+.app-list a:focus-visible { outline-offset: -4px; border-radius: var(--mos-radius-card); }
+.app-list .app-sq { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 12px; background: var(--card-2); }
+.app-list .app-sq .app-ico { width: 20px; height: 20px; }
+.app-list .app-txt { flex: 1; min-width: 0; }
+.app-list strong { display: block; line-height: 1.3; }
+.app-list .app-txt span { display: block; color: var(--text-2); font-size: .9rem; line-height: 1.4; }
+.app-tag { flex: none; padding: 3px 10px; border: 1px solid var(--line); border-radius: var(--mos-radius-pill); color: var(--text-2); font-size: .8rem; font-weight: 600; white-space: nowrap; }
+.app-tag-free { border-color: var(--green); color: var(--green); }
+
+@media (max-width: 1160px) { .app-side { grid-template-columns: minmax(0, 1fr); } .app-side .app-shot { max-width: 232px; margin-inline: auto; } }
+@media (max-width: 940px) {
+  .app-grid { grid-template-columns: minmax(0, 480px); justify-content: center; }
+  .app-tabs { display: none; }
+  .app-side { position: static; padding: 24px 20px; }
+  .app-strip { display: flex; gap: 16px; overflow-x: auto; margin-inline: calc(var(--pad) * -1); padding: 2px var(--pad) 12px; scroll-snap-type: x proximity; scroll-padding-inline: var(--pad); }
+  .app-strip li { flex: 0 0 190px; scroll-snap-align: start; }
+}
+@media (max-width: 560px) {
+  .app-tool > .wrap { padding-inline: 14px; }
+  .app-phone { border: 0; outline: 0; border-radius: 0; }
+  .app-bar { margin-inline: -14px; }
+  .app-body { padding-inline: 0; }
+}
+@media print { .app-side, .app-tabs, .app-get, .app-strip { display: none !important; } .app-grid { display: block; } .app-phone { border: 0; outline: 0; } }

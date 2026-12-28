@@ -46,6 +46,7 @@
   @media (max-width: 860px) { .calc { grid-template-columns: minmax(0,1fr); } .calc .result { position: static; } }
   .result > * + * { margin-top: 14px; }
 </style>
+<link rel="stylesheet" href="css/app-screen.css">
 </head>
 <body class="site">
 <a class="skip" href="#main">Skip to content</a>
@@ -91,19 +92,20 @@
 <!-- /site:header -->
 
 <main id="main">
-<section class="tool-head"><div class="wrap">
-  <h1>What weight goes on the bar?</h1>
-  <p class="lead">Put in one recent set and get the weight for your next one. Then log your workouts below and get a weight for every exercise.</p>
-</div></section>
-<section class="tool-body"><div class="wrap calc">
+<section class="app-tool"><div class="wrap app-grid">
+  <div class="app-phone">
+  <div class="app-bar"><a class="app-back" href="index.html" aria-label="Back to all free tools"><svg class="app-ico" aria-hidden="true"><use href="../assets/app/icons.svg#chevron-back"></use></svg></a><div><h1>Weight on the bar</h1><p>What weight to lift on your next set.</p></div><a class="app-get" href="#get-app">Get the app</a></div>
+  <div class="app-body">
+<div class="calc">
   <form class="panel form-gap" id="quickForm" novalidate>
-    <h2>A set you did lately</h2>
+    <div class="app-card"><h2>A set you did lately</h2>
     <div class="pair"><div class="field"><label for="qWeight">Weight (kg)</label><input type="number" id="qWeight" inputmode="decimal" min="1" step="any" value="60"></div>
     <div class="field"><label for="qReps">Reps</label><input type="number" id="qReps" inputmode="numeric" min="1" step="1" value="8"></div></div>
-    <div class="field"><label for="qEffort">How hard was it, from 6 to 10?</label><select id="qEffort"><option value="10">10, no reps left</option><option value="9">9, one more rep</option><option value="8" selected>8, two more reps</option><option value="7">7, three more reps</option><option value="6">6, four more reps</option></select></div>
-    <h2>The set you want to do</h2>
-    <div class="pair"><div class="field"><label for="qWant">Reps</label><input type="number" id="qWant" inputmode="numeric" min="1" step="1" value="5"></div>
-    <div class="field"><label for="qTarget">How hard?</label><select id="qTarget"><option value="10">10, no reps left</option><option value="9">9, one more rep</option><option value="8" selected>8, two more reps</option><option value="7">7, three more reps</option><option value="6">6, four more reps</option></select></div></div>
+    <div class="field"><label for="qEffort">How hard was it, from 6 to 10?</label><select id="qEffort" data-chips><option value="10">10, no reps left</option><option value="9">9, one more rep</option><option value="8" selected>8, two more reps</option><option value="7">7, three more reps</option><option value="6">6, four more reps</option></select></div>
+    </div>
+    <div class="app-card"><h2>The set you want to do</h2>
+    <div class="field"><label for="qWant">Reps</label><input type="number" id="qWant" inputmode="numeric" min="1" step="1" value="5"></div>
+    <div class="field"><label for="qTarget">How hard?</label><select id="qTarget" data-chips><option value="10">10, no reps left</option><option value="9">9, one more rep</option><option value="8" selected>8, two more reps</option><option value="7">7, three more reps</option><option value="6">6, four more reps</option></select></div></div>
     <p class="error" id="quickErr" role="alert" hidden>Fill in the weight and both rep boxes with numbers above 0.</p>
   </form>
   <div class="panel panel-line result" aria-live="polite">
@@ -111,7 +113,26 @@
     <div id="quickOut"><p class="big num" id="quickKg"></p><p id="quickNote"></p></div>
     <p class="muted small">Rounded to the nearest 2.5 kg. It is an estimate, so warm up first and go lighter if it feels heavier than it should.</p>
   </div>
+</div>
+  </div>
+  </div>
+  <aside class="app-side" id="get-app" aria-labelledby="getAppTitle">
+    <div>
+      <p class="muted">This tool is made to look like the Muscle OS app. App pictures show sample data.</p>
+      <h2 id="getAppTitle">In the app, your next weight is waiting for you</h2>
+      <ul>
+        <li><svg class="app-ico" aria-hidden="true"><use href="../assets/app/icons.svg#checkmark"></use></svg><span>Log a set with one tap, with your last weight in front of you.</span></li>
+        <li><svg class="app-ico" aria-hidden="true"><use href="../assets/app/icons.svg#checkmark"></use></svg><span>Get a suggested next weight, the plates for each side and a rest timer.</span></li>
+        <li><svg class="app-ico" aria-hidden="true"><use href="../assets/app/icons.svg#checkmark"></use></svg><span>It works with no internet, and your log is backed up to your account.</span></li>
+      </ul>
+      <p><a class="btn btn-primary btn-lg" data-trial href="https://wa.me/201040796017?text=Hi%20Coach%20Anas%2C%20please%20send%20me%20the%20Muscle%20OS%20Mobile%20App%207-Day%20Free%20Trial%20download%20link.%20I%20was%20using%20the%20free%20tool%3A%20Weight%20on%20the%20bar." target="_blank" rel="noopener noreferrer">Try the app free for 7 days</a></p>
+      <p class="muted small">No card needed. After that it is 300 EGP ($6) a month. The download link comes on WhatsApp. On an iPhone? Ask me there first.</p>
+      <p><a class="link" href="../app.html">See everything in the app</a></p>
+    </div>
+    <img class="app-shot" data-shot="train" src="../assets/app/en-train.webp" width="780" height="1688" alt="The Train screen in the Muscle OS app: a bench press set ready to log">
+  </aside>
 </div></section>
+
 
 <section class="band band-white" id="log"><div class="wrap wrap-narrow">
   <div class="stack"><h2>Log your workout</h2>
@@ -166,7 +187,6 @@
   <div class="stack"><h2>What to do next</h2>
     <p>Read why weight on the bar matters for muscle growth in the free chapter of my training book.</p>
     <p class="actions"><a class="btn btn-dark" href="../books/sample_training.html">Read the free training chapter</a></p>
-    <p>Want this on your phone, even offline? <a class="link" href="../app.html">See the app</a></p>
     <p class="muted">Want me to pick your weights? <a href="../index.html#coaching">Read about coaching</a></p>
   </div>
   <div class="faq">
@@ -174,6 +194,16 @@
     <details><summary>Why does it stop me adding more weight?</summary><p>It holds big jumps to 10% of your last weight. Small exercises go up by 5% at most over two weeks, because tendons get stronger more slowly than muscle.</p></details>
     <details><summary>What if something hurts?</summary><p>Press "It hurts" on that exercise. The tool stops giving you a weight for it and suggests another one when it can. See a doctor or physio if the pain does not go away.</p></details>
   </div>
+</div></section>
+<section class="band band-white"><div class="wrap">
+  <div class="band-head"><h2>See the rest of the app</h2></div>
+  <ul class="app-strip">
+    <li><a href="../app.html" data-screen="today"><img class="app-shot" data-shot="today" src="../assets/app/en-today.webp" width="780" height="1688" loading="lazy" alt=""><strong>Today</strong><span>Your workout, food and tips for the day.</span></a></li>
+    <li><a href="../app.html" data-screen="train"><img class="app-shot" data-shot="train" src="../assets/app/en-train.webp" width="780" height="1688" loading="lazy" alt=""><strong>Train</strong><span>Log each set and see what you lifted last time.</span></a></li>
+    <li><a href="../app.html" data-screen="diet"><img class="app-shot" data-shot="diet" src="../assets/app/en-diet.webp" width="780" height="1688" loading="lazy" alt=""><strong>Diet</strong><span>Log your meals and see what is left for today.</span></a></li>
+    <li><a href="../app.html" data-screen="stats"><img class="app-shot" data-shot="stats" src="../assets/app/en-stats.webp" width="780" height="1688" loading="lazy" alt=""><strong>Stats</strong><span>See how strong each muscle is getting.</span></a></li>
+    <li><a href="../app.html" data-screen="tools"><img class="app-shot" data-shot="tools" src="../assets/app/en-tools.webp" width="780" height="1688" loading="lazy" alt=""><strong>Tools</strong><span>Calculators, plans and check-ins.</span></a></li>
+  </ul>
 </div></section>
 </main>
 
@@ -205,6 +235,7 @@
 <script src="../assets/js/shell.js"></script>
 <script src="../assets/js/mos_charts.js"></script>
 <script src="js/controllers/rpe-calc-ui.js"></script>
+<script src="js/app-screen.js"></script>
 <script src="../assets/js/mos-consent.js"></script>
 <script src="../assets/tracking.js"></script>
 </body>
